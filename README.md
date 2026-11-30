@@ -1,5 +1,7 @@
 # Platsuppslag – testbänk och typeahead-API
 
+**Testbänk:** https://bangzulu.github.io/typeahead/
+
 Prototyp för platsuppslag (typeahead) som på sl.se: hållplatser, adresser och platser (POI) i Stockholms län.
 Sökningen körs helt i webbläsaren i testbänken, och samma sökmotor finns som ett litet API i Node.
 

@@ -9,4 +9,6 @@ places = json.load(open(DATA / "places.json", encoding="utf-8"))["places"]
 rows = [[p["name"], round(p["lat"], 5), round(p["lon"], 5), p["weight"], b(p["modes"]), p.get("hint") or 0, p.get("kommun") or 0,
          [[l[0], l[1], b(l[2]), l[3]] for l in p.get("links", [])], round(p.get("rank_weight", p["weight"]))] for p in places]
 (WEB / "places.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n", encoding="utf-8")
-print(f"Skrev web/places.json ({len(rows)} hållplatser)")
+import datetime
+(WEB / "meta.json").write_text(json.dumps({"stops_updated": datetime.date.today().isoformat()}) + "\n", encoding="utf-8")
+print(f"Skrev web/places.json ({len(rows)} hållplatser) och web/meta.json")

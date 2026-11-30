@@ -1,0 +1,34 @@
+# Deployar API:t + testbänken till Fly.io vid varje push till main (efter att testsviten gått igenom).
+# Kräver repository secret FLY_API_TOKEN (fly tokens create deploy -a <app>). Saknas den hoppas deployen över.
+name: Fly
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: fly
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Kontrollera nyckel
+        id: key
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then echo "::warning::Secret FLY_API_TOKEN saknas – deploy hoppas över"; echo "ok=false" >> "$GITHUB_OUTPUT"
+          else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+        if: steps.key.outputs.ok == 'true'
+      - name: Deploy
+        if: steps.key.outputs.ok == 'true'
+        run: flyctl deploy --remote-only

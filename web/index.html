@@ -180,7 +180,6 @@ code{font-size:.92em}.howto li{margin:4px 0}
   </ul>
 </div></section>
 
-<script src="search.js"></script>
 <script>
 {
 const BITS = [["metro",1,"T","tunnelbana"],["train",2,"J","pendeltåg/tåg"],["tram",4,"Spv","spårväg/lokalbana"],["ferry",8,"Båt","båt"],["bus",16,"B","buss"],["other",32,"?","övrigt"]];
@@ -189,7 +188,7 @@ let DEFAULT_TESTS = "";
 
 const $ = id => document.getElementById(id);
 const q = $("q"), lb = $("lb"), status = $("status"), detail = $("detail");
-let records = [], index = null, items = [], active = -1, timer = null, open = false;
+let API = "", items = [], active = -1, timer = null, open = false, ctrl = null, ready = false;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const typeTag = it => it.type === "poi" ? it.cat : it.type === "address" ? "Adress" : it.type === "street" ? "Gata" : "Hållplats";
@@ -216,24 +215,33 @@ function hlName(name, ranges) {
   return out + esc(name.slice(i));
 }
 
-function buildIndex(aliases) {
-  const t = performance.now();
-  index = new PlaceIndex(records, aliases);
-  cfg();
-  return Math.round(performance.now() - t);
+// Sökningen görs av API:t (server.mjs). Prioriteringsreglagen skickas med som parametrar.
+function apiUrl(query, limit, tuned) {
+  const p = new URLSearchParams({ q: query, limit, debug: 1 });
+  if (tuned) {
+    p.set("types", [["stop", "tStop"], ["poi", "tPoi"], ["address", "tAdr"]].filter(([, id]) => $(id).checked).map(([t]) => t).join(",") || "none");
+    p.set("poi_penalty", $("pPoi").value); p.set("address_penalty", $("pAdr").value);
+  }
+  return `${API}/api/places?${p}`;
 }
 
-function search() {
+async function search() {
   const s = q.value;
-  if (!s.trim()) { items = []; open = false; render(); status.textContent = ""; return; }
-  open = true;
+  if (ctrl) ctrl.abort();
+  if (!s.trim() || !ready) { items = []; open = false; render(); status.textContent = ""; return; }
+  if (!["tStop", "tPoi", "tAdr"].some(id => $(id).checked)) { items = []; open = true; active = -1; render(); status.textContent = "Ingen typ vald"; return; }
+  ctrl = new AbortController();
   const t = performance.now();
-  items = index.search(s, +$("lim").value);
-  const ms = performance.now() - t;
-  active = items.length ? 0 : -1;
-  status.textContent = `${items.length} träffar · ${ms.toFixed(1)} ms`;
-  $("live").textContent = items.length ? `${items.length} förslag` : "Inga träffar";
-  render();
+  try {
+    const d = await fetch(apiUrl(s, +$("lim").value, true), { signal: ctrl.signal }).then(r => r.json());
+    if (s !== q.value) return;
+    items = d.results; open = true; active = items.length ? 0 : -1;
+    status.textContent = `${items.length} träffar · API ${d.took_ms} ms · totalt ${Math.round(performance.now() - t)} ms`;
+    $("live").textContent = items.length ? `${items.length} förslag` : "Inga träffar";
+    render();
+  } catch (e) {
+    if (e.name !== "AbortError") status.textContent = "API:t svarar inte: " + e.message;
+  }
 }
 
 function render() {
@@ -286,43 +294,53 @@ $("lim").addEventListener("change", search);
 // prioritering
 const cfg = () => {
   $("vPoi").textContent = $("pPoi").value; $("vAdr").textContent = $("pAdr").value;
-  if (!index) return;
-  index.setOpts({ poiPenalty: +$("pPoi").value, addressPenalty: +$("pAdr").value, 
-    types: { stop: $("tStop").checked, poi: $("tPoi").checked, address: $("tAdr").checked } });
-  search();
+  clearTimeout(timer); timer = setTimeout(search, 120);
 };
 for (const id of ["tStop", "tPoi", "tAdr", "pPoi", "pAdr"]) $(id).addEventListener("input", cfg);
 
-// testsvit
-function runTests() {
+// testsvit – körs mot API:t med standardinställningar
+async function runTests() {
   const cases = DEFAULT_TESTS.split("\n").map(l => l.split("=>").map(s => s.trim())).filter(c => c[0]);
-  let pass = 0; const times = [];
-  const rows = cases.map(([query, exp]) => {
-    const t = performance.now(); const r = index.search(query, 20); const ms = performance.now() - t; times.push(ms);
-    const got = r[0]?.name ?? "–"; const rank = exp ? r.findIndex(x => x.name.toLowerCase() === exp.toLowerCase()) + 1 : 0;
+  let pass = 0; const times = [], server = [];
+  const rows = [];
+  for (const [query, exp] of cases) {
+    const t = performance.now();
+    const d = await fetch(apiUrl(query, 20, false)).then(r => r.json()).catch(() => ({ results: [], took_ms: NaN }));
+    times.push(performance.now() - t); server.push(d.took_ms);
+    const r = d.results, got = r[0]?.name ?? "–";
+    const rank = exp ? r.findIndex(x => x.name.toLowerCase() === exp.toLowerCase()) + 1 : 0;
     const ok = exp && rank === 1; if (ok) pass++;
-    return `<tr><td>${esc(query)}</td><td>${esc(exp || "–")}</td><td class="${ok ? "pass" : "fail"}">${ok ? "✓ " : "✗ "}${esc(got)}</td><td class="n">${rank || "–"}</td><td class="n">${ms.toFixed(1)}</td></tr>`;
-  });
-  times.sort((a, b) => a - b);
+    rows.push(`<tr><td>${esc(query)}</td><td>${esc(exp || "–")}</td><td class="${ok ? "pass" : "fail"}">${ok ? "✓ " : "✗ "}${esc(got)}</td><td class="n">${rank || "–"}</td><td class="n">${Number(d.took_ms).toFixed(1)}</td></tr>`);
+  }
+  const med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
   $("tres").hidden = false; $("tres").tBodies[0].innerHTML = rows.join("");
-  $("tsum").textContent = cases.length ? `${pass} av ${cases.length} rätt · median ${times[times.length >> 1].toFixed(1)} ms, max ${times[times.length - 1].toFixed(1)} ms` : "Inga testfall";
+  $("tsum").textContent = cases.length ? `${pass} av ${cases.length} rätt · API median ${med(server).toFixed(1)} ms · totalt med nätverk median ${Math.round(med(times))} ms` : "Inga testfall";
 }
 
-// alias
-// ladda data
-const getJson = f => fetch(f).then(r => (r.ok ? r.json() : [])).catch(() => []);
+// starta: läs API-adress, vänta in API:t (Fly startar maskinen vid första anropet), kör testsviten
 const getText = f => fetch(f).then(r => (r.ok ? r.text() : "")).catch(() => "");
-Promise.all([getJson("places.json"), getJson("pois.json"), getJson("streets.json"), fetch("aliases.json").then(r => r.json()).catch(() => ({})), getText("tests.txt")])
-.then(([rows, pois, streets, aliases, tests]) => {
-  if (!rows.length) throw new Error("places.json saknas");
-  records = decodeData(rows, pois, streets);
-  DEFAULT_TESTS = tests.split("\n").filter(l => l.trim() && !l.startsWith("#")).join("\n");
-  const ms = buildIndex(aliases);
-  const c = index.counts, n = x => (x || 0).toLocaleString("sv-SE");
-  $("meta").textContent = `${n(c.stop)} hållplatser (SL GTFS Regional 30 nov 2026)` + (c.poi ? ` · ${n(c.poi)} platser` : "") + (c.street ? ` · ${n(c.street)} gator` : "") + (c.poi || c.street ? " (© OpenStreetMap-bidragsgivare, ODbL)" : "") + ` · index byggt på ${ms} ms · allt körs i webbläsaren`;
-  q.disabled = false; q.focus();
-  runTests();
-}).catch(err => { $("meta").textContent = "Kunde inte läsa hållplatsdata: " + err.message; });
+async function health(tries = 8) {
+  for (let i = 0; i < tries; i++) {
+    try { const r = await fetch(`${API}/api/health`); if (r.ok) return r.json(); } catch {}
+    $("meta").textContent = `Startar API:t … (${i + 1})`;
+    await new Promise(r => setTimeout(r, 1500));
+  }
+  throw new Error("ingen kontakt med " + (API || location.origin));
+}
+(async () => {
+  try {
+    const conf = await fetch("config.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+    API = (conf.api || "").replace(/\/$/, "");
+    if (API && new URL(API).origin === location.origin) API = "";
+    if (["localhost", "127.0.0.1"].includes(location.hostname)) API = "";   // lokal utveckling: npm start
+    const [h, tests] = await Promise.all([health(), getText("tests.txt")]);
+    DEFAULT_TESTS = tests.split("\n").filter(l => l.trim() && !l.startsWith("#")).join("\n");
+    const n = x => (x || 0).toLocaleString("sv-SE");
+    $("meta").textContent = `${n(h.stop)} hållplatser (SL GTFS Regional${h.stops_updated ? ", " + h.stops_updated : ""}) · ${n(h.poi)} platser · ${n(h.street)} gator (© OpenStreetMap-bidragsgivare, ODbL) · sökning via API: ${API || location.origin}`;
+    ready = true; q.disabled = false; q.focus();
+    runTests();
+  } catch (err) { $("meta").textContent = "API:t svarar inte: " + err.message; }
+})();
 }
 </script>
 </body>

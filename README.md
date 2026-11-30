@@ -1,11 +1,12 @@
 # Platsuppslag – testbänk och typeahead-API
 
-**Testbänk:** https://bangzulu.github.io/typeahead/
+**Testbänk:** https://bangzulu.github.io/typeahead/ · **API:** https://typeahead-bangzulu.fly.dev/api/places?q=skärh
 
 Prototyp för platsuppslag (typeahead) som på sl.se: hållplatser, adresser och platser (POI) i Stockholms län.
-Sökningen körs helt i webbläsaren i testbänken, och samma sökmotor finns som ett litet API i Node.
+Sökmotorn (`web/search.js`) körs i ett litet Node-API på Fly, och testbänken anropar API:t.
 
-- **Testbänk** (`web/`): sökfält, poängfördelning per träff, testsvit och beskrivning av rankningen.
+- **Testbänk** (`web/`): sökfält, poängfördelning per träff, testsvit och beskrivning av rankningen. API-adressen står i `web/config.json`
+  (lokalt på `localhost` används samma server).
 - **API** (`server.mjs`): `GET /api/places?q=skärh&limit=8&types=stop,poi,address`.
 - **Datapipeline** (`pipeline/`): bygger datafilerna i `web/` från SL:s GTFS, OpenStreetMap, Overture Maps och Skolverket.
 
@@ -31,12 +32,16 @@ Slå sedan på **Settings → Pages → Source: GitHub Actions**. Workflowen `.g
 kör testerna och publicerar `web/` vid varje push till `main`.
 Pages är gratis för publika repon. För privata repon krävs GitHub Pro, och sidan blir publik ändå.
 
-### Fly.io (testbänk + API)
+### Fly.io (API + testbänk)
+
+Deployas automatiskt av `.github/workflows/fly.yml` vid varje push till `main`. Engångsinställning:
 
 ```bash
-fly launch --no-deploy --copy-config --name <eget-app-namn>   # eller ändra app i fly.toml
-fly deploy
+fly apps create typeahead-bangzulu                  # namnet i fly.toml
+fly tokens create deploy -a typeahead-bangzulu      # kopiera nyckeln
 ```
+
+Lägg nyckeln som repository secret **`FLY_API_TOKEN`** (Settings → Secrets and variables → Actions).
 
 `fly.toml` kör i Stockholm (`arn`), stänger av maskinen när den inte används och startar den vid nästa anrop
 (första anropet efter vila tar några sekunder). Indexet använder ~220 MB, så maskinen har 512 MB.
@@ -50,6 +55,8 @@ fly deploy
 | `q` | – | Söksträng (max 100 tecken) |
 | `limit` | 8 | Antal träffar, 1–50 |
 | `types` | alla | Kommaseparerat: `stop`, `poi`, `address` |
+| `poi_penalty`, `address_penalty` | 250, 300 | Typavdrag (för att testa ranking) |
+| `debug` | – | `1` ger alla fält inklusive poängfördelning (`parts`), byten och vikter |
 
 ```json
 {

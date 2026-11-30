@@ -1,5 +1,5 @@
 # Fly.io – byt app-namn innan första deploy (måste vara unikt på Fly).
-app = "sl-typeahead-test"
+app = "typeahead-bangzulu"
 primary_region = "arn"   # Stockholm
 
 [build]

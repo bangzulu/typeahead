@@ -2,6 +2,7 @@
 //
 //   node server.mjs            -> http://localhost:8080
 //   GET /api/places?q=skärh&limit=8&types=stop,poi,address
+//       valfritt: poi_penalty, address_penalty (justera typavdrag), debug=1 (alla fält inkl. poängfördelning)
 //   GET /api/health
 import http from "node:http";
 import { readFile } from "node:fs/promises";
@@ -23,6 +24,8 @@ const t0 = performance.now();
 const [places, pois, streets, aliases] = await Promise.all(
   ["places.json", "pois.json", "streets.json", "aliases.json"].map(f => readJson(f).catch(() => (f === "aliases.json" ? {} : []))));
 const index = new PlaceIndex(decodeData(places, pois, streets), aliases);
+const meta = await readJson("meta.json").catch(() => ({}));
+const DEFAULTS = { poiPenalty: index.opts.poiPenalty, addressPenalty: index.opts.addressPenalty, types: { stop: true, poi: true, address: true } };
 console.log(`Index: ${JSON.stringify(index.counts)} på ${Math.round(performance.now() - t0)} ms`);
 
 // Ortledtråd som i gränssnittet: hållplatser visar kommun (+ närmaste station om namnet finns flera gånger i kommunen)
@@ -34,14 +37,21 @@ function places_(url) {
   const q = (url.searchParams.get("q") || "").slice(0, 100);
   const limit = Math.min(Math.max(parseInt(url.searchParams.get("limit") || "8", 10) || 8, 1), 50);
   const types = (url.searchParams.get("types") || "").split(",").filter(t => TYPES.has(t));
-  const opts = types.length ? { types: { stop: types.includes("stop"), poi: types.includes("poi"), address: types.includes("address") } } : null;
+  const num = (k, d) => { const v = Number(url.searchParams.get(k)); return url.searchParams.has(k) && Number.isFinite(v) ? Math.min(Math.max(v, 0), 2000) : d; };
+  const opts = {
+    poiPenalty: num("poi_penalty", DEFAULTS.poiPenalty), addressPenalty: num("address_penalty", DEFAULTS.addressPenalty),
+    types: types.length ? { stop: types.includes("stop"), poi: types.includes("poi"), address: types.includes("address") } : DEFAULTS.types,
+  };
+  const debug = url.searchParams.get("debug") === "1";
   const t = performance.now();
-  if (opts) index.setOpts(opts);
+  index.setOpts(opts);           // sökningen är synkron, så inställningarna kan inte blandas mellan anrop
   const res = index.search(q, limit);
-  if (opts) index.setOpts({ types: { stop: true, poi: true, address: true } });
+  index.setOpts(DEFAULTS);
+  const took_ms = Math.round((performance.now() - t) * 100) / 100;
+  if (debug) return { query: q, took_ms, results: res };   // samma fält som sökmotorn ger testbänken
   return {
     query: q,
-    took_ms: Math.round((performance.now() - t) * 100) / 100,
+    took_ms,
     results: res.map(r => ({
       id: r.id, type: r.type === "street" ? "address" : r.type, name: r.name, hint: hintOf(r) || null,
       category: r.cat || undefined, modes: r.type === "stop" ? [...r.modes, ...r.sameModes] : undefined,
@@ -62,7 +72,8 @@ http.createServer(async (req, res) => {
     if (url.pathname === "/api/places") {
       return send(res, 200, JSON.stringify(places_(url)), MIME[".json"], { "access-control-allow-origin": "*", "cache-control": "no-store" });
     }
-    if (url.pathname === "/api/health") return send(res, 200, JSON.stringify({ ok: true, ...index.counts }));
+    if (url.pathname === "/api/health") return send(res, 200, JSON.stringify({ ok: true, ...index.counts, ...meta }),
+      MIME[".json"], { "access-control-allow-origin": "*", "cache-control": "no-store" });
     const rel = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, "") || "index.html";
     if (rel.startsWith("..")) return send(res, 400, "bad path", "text/plain");
     const body = await readFile(join(WEB, rel));

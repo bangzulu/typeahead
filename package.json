@@ -1,0 +1,13 @@
+{
+  "name": "sl-typeahead",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Testbänk och typeahead-API för platsuppslag: SL-hållplatser, adresser och platser i Stockholms län",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

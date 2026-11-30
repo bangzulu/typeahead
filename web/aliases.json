@@ -1,0 +1,28 @@
+{
+  "_info": "Alternativa namn per hållplats. Nyckel = namnet som det står i GTFS (skiftläge/å/ä/ö spelar ingen roll). S:t/St/Sankt hanteras automatiskt.",
+  "T-Centralen": [
+    "Centralen",
+    "TC"
+  ],
+  "Stockholms central": [
+    "Stockholm C",
+    "Centralstationen",
+    "Sthlm C",
+    "Centralen"
+  ],
+  "Stockholm City": [
+    "City",
+    "Sthlm City"
+  ],
+  "Tekniska högskolan": [
+    "KTH"
+  ],
+  "Universitetet": [
+    "Stockholms universitet",
+    "SU"
+  ],
+  "Arlanda central": [
+    "Arlanda C",
+    "Arlanda flygplats"
+  ]
+}

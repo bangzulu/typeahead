@@ -1,0 +1,14 @@
+# stora arbetsfiler (PBF, GTFS-zip, TSV-uttag, nodindex) – återskapas med make
+work/
+*.pbf
+*.idx
+sl.zip
+
+# hemligheter
+.env
+*.key
+
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

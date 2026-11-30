@@ -1,0 +1,76 @@
+// Platsuppslag – server utan beroenden: typeahead-API + testbänken (web/).
+//
+//   node server.mjs            -> http://localhost:8080
+//   GET /api/places?q=skärh&limit=8&types=stop,poi,address
+//   GET /api/health
+import http from "node:http";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { PlaceIndex, decodeData } = require("./web/search.js");
+
+const WEB = join(fileURLToPath(new URL(".", import.meta.url)), "web");
+const PORT = Number(process.env.PORT) || 8080;
+const TYPES = new Set(["stop", "poi", "address"]);
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
+
+const readJson = async f => JSON.parse(await readFile(join(WEB, f), "utf8"));
+const t0 = performance.now();
+const [places, pois, streets, aliases] = await Promise.all(
+  ["places.json", "pois.json", "streets.json", "aliases.json"].map(f => readJson(f).catch(() => (f === "aliases.json" ? {} : []))));
+const index = new PlaceIndex(decodeData(places, pois, streets), aliases);
+console.log(`Index: ${JSON.stringify(index.counts)} på ${Math.round(performance.now() - t0)} ms`);
+
+// Ortledtråd som i gränssnittet: hållplatser visar kommun (+ närmaste station om namnet finns flera gånger i kommunen)
+const hintOf = r => r.type === "stop"
+  ? (r.kommun ? r.kommun + (r.hint && r.hint !== r.kommun ? ", vid " + r.hint : "") : r.hint)
+  : r.hint;
+
+function places_(url) {
+  const q = (url.searchParams.get("q") || "").slice(0, 100);
+  const limit = Math.min(Math.max(parseInt(url.searchParams.get("limit") || "8", 10) || 8, 1), 50);
+  const types = (url.searchParams.get("types") || "").split(",").filter(t => TYPES.has(t));
+  const opts = types.length ? { types: { stop: types.includes("stop"), poi: types.includes("poi"), address: types.includes("address") } } : null;
+  const t = performance.now();
+  if (opts) index.setOpts(opts);
+  const res = index.search(q, limit);
+  if (opts) index.setOpts({ types: { stop: true, poi: true, address: true } });
+  return {
+    query: q,
+    took_ms: Math.round((performance.now() - t) * 100) / 100,
+    results: res.map(r => ({
+      id: r.id, type: r.type === "street" ? "address" : r.type, name: r.name, hint: hintOf(r) || null,
+      category: r.cat || undefined, modes: r.type === "stop" ? [...r.modes, ...r.sameModes] : undefined,
+      nearbyModes: r.type === "stop" && r.linkModes.length ? r.linkModes : undefined,
+      lat: r.lat, lon: r.lon, score: r.score, typo: r.typo || undefined,
+    })),
+  };
+}
+
+const send = (res, status, body, type = MIME[".json"], extra = {}) => {
+  res.writeHead(status, { "content-type": type, ...extra });
+  res.end(body);
+};
+
+http.createServer(async (req, res) => {
+  const url = new URL(req.url, "http://x");
+  try {
+    if (url.pathname === "/api/places") {
+      return send(res, 200, JSON.stringify(places_(url)), MIME[".json"], { "access-control-allow-origin": "*", "cache-control": "no-store" });
+    }
+    if (url.pathname === "/api/health") return send(res, 200, JSON.stringify({ ok: true, ...index.counts }));
+    const rel = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, "") || "index.html";
+    if (rel.startsWith("..")) return send(res, 400, "bad path", "text/plain");
+    const body = await readFile(join(WEB, rel));
+    send(res, 200, body, MIME[extname(rel)] || "application/octet-stream",
+      { "cache-control": rel.endsWith(".json") ? "public, max-age=3600" : "public, max-age=300" });
+  } catch (e) {
+    if (e.code === "ENOENT" || e.code === "EISDIR") return send(res, 404, "not found", "text/plain");
+    console.error(e);
+    send(res, 500, "error", "text/plain");
+  }
+}).listen(PORT, () => console.log(`Lyssnar på http://localhost:${PORT}`));

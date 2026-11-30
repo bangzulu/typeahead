@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platsuppslag – testbänk</title>
+<style>
+/* VOICE: arbetsverktyg i SL-webbens formspråk – lugnt, tydligt, tillgängligt
+   IDEA: sökrutan "Vart vill du åka?" på sl.se: vitt formulärkort på ljusgrå botten under ett blått band
+   PICTURE: själva sökfältet med träfflistan
+   COLOUR and TYPE: SL-blå #007BB5, mörk #20252C/#12151A, grå #F1F2F3/#D8DADC/#4C5157; systemets sans-serif
+   LAYOUT: blått huvudband, sökkort + detaljkort, testsvit och alias som kort nedanför */
+:root{color-scheme:light dark;
+ --blue:#007BB5;--blue-d:#006699;--blue-l:#29A3E0;
+ --bg:light-dark(#F1F2F3,#12151A);--card:light-dark(#FFFFFF,#20252C);--ink:light-dark(#000000,#FFFFFF);
+ --mute:light-dark(#4C5157,#C1C2C6);--line:light-dark(#D8DADC,#3A4048);--field:light-dark(#73777D,#8A8F96);
+ --act:var(--blue);--act-ink:#fff;--ok:light-dark(#197E50,#5CC28F);--bad:light-dark(#C4161C,#FF7A7F);
+ --icon-bg:light-dark(#000,#fff);--icon-fg:light-dark(#fff,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:light-dark(var(--blue-d),var(--blue-l))}
+.top{background:var(--blue);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 26px}
+h1{font-weight:700;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+.top .meta{color:#fff;opacity:.92;margin:8px 0 0;font-size:15px}
+h2{font-weight:700;font-size:24px;margin:0 0 6px}
+.band{padding:clamp(20px,3vw,36px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.card{background:var(--card);border-radius:4px;padding:clamp(18px,2.5vw,28px);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.big{display:block;font-weight:700;margin-bottom:6px}
+.wrap{position:relative}
+#q{width:100%;font:17px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:12px 14px;min-height:48px;border:1px solid var(--field);border-radius:4px;background:var(--card);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+#lb{list-style:none;margin:0;padding:0;border:1px solid var(--field);border-top:0;border-radius:0 0 4px 4px;overflow:hidden;background:var(--card);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+#lb:empty{display:none}
+#lb li{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+#lb li[aria-selected=true]{background:var(--act);color:var(--act-ink)}
+#lb li[aria-selected=true] .hint{color:inherit}
+#lb li.none{color:var(--mute);cursor:default}
+.nm{flex:1}.hint{color:inherit;font-weight:400}
+mark{background:none;color:inherit;font-weight:700}
+.modes{display:flex;gap:4px;flex:none;align-items:center}
+/* trafikslagsmärken i SL:s trafikslagsfärger (ungefärliga) */
+.mi{display:inline-block;min-width:26px;padding:3px 6px;border-radius:4px;font:700 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center;color:#fff;background:var(--c)}
+.mi.metro{--c:#007BB5}.mi.train{--c:#E5559A}.mi.tram{--c:#F08A00;color:#000}.mi.ferry{--c:#00868F}.mi.bus{--c:#D71920}.mi.other{--c:#73777D}
+.mi.link{background:transparent;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.mi.tram.link{color:light-dark(#9A5600,#F08A00)}
+#lb li[aria-selected=true] .mi{box-shadow:0 0 0 1.5px #fff}
+#lb li[aria-selected=true] .mi.link{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
+.tag{font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap;opacity:.85}
+.sc{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums;flex:none;text-align:right;min-width:5.5em}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:14px;font-size:15px}
+.ctl label,.cfg label{display:flex;gap:8px;align-items:center;min-height:44px}
+.cfg{display:flex;flex-wrap:wrap;gap:2px 28px;margin-top:4px;font-size:15px}
+.sliders{display:grid;grid-template-columns:max-content minmax(0,1fr) 4ch;gap:0 14px;align-items:center;max-width:520px;font-size:15px}
+.sliders label{min-height:44px;display:flex;align-items:center}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+input[type=range]{flex:1;accent-color:var(--blue);min-height:44px}
+.val{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+select,textarea{font:16px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--field);border-radius:4px}
+select{padding:8px 10px;min-height:44px}
+button{min-height:44px;padding:0 20px;font:700 17px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:4px;cursor:pointer}
+button:hover{background:var(--blue-d)}
+button.sec{background:transparent;color:light-dark(var(--blue),var(--blue-l));box-shadow:inset 0 0 0 1px currentColor}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue-l);outline-offset:2px}
+#status{color:var(--mute);font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums;min-height:1.5em}
+.panel .empty{color:var(--mute)}
+.panel h3{font-size:24px;font-weight:700;margin:0 0 4px;line-height:1.15}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:220px;padding:12px;font-size:15px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}
+.sum{font-size:18px;font-weight:700;margin:12px 0 0}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:900px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.howto{color:var(--mute);font-size:15px;max-width:75ch}
+section .card h3{font-size:18px;font-weight:700;margin:22px 0 6px}
+code{font-size:.92em}.howto li{margin:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scroll{overflow-x:auto}
+.stack-gap>*+*{margin-top:clamp(16px,2.5vw,28px)}
+@media(max-width:600px){.sc{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Platsuppslag – testbänk</h1>
+  <p class="meta" id="meta">Laddar hållplatser …</p>
+</div></header>
+
+<main class="band grid">
+  <section aria-label="Sök" class="card">
+    <label class="big" for="q" id="q-label">Sök hållplats, adress eller plats</label>
+    <div class="wrap">
+      <input id="q" type="text" autocomplete="off" spellcheck="false" disabled
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lb"
+             placeholder="t.ex. skärh, kista galleria, storgatan 12">
+      <ul id="lb" role="listbox" aria-labelledby="q-label"></ul>
+    </div>
+    <div class="sr" aria-live="polite" id="live"></div>
+    <div id="status"></div>
+    <div class="ctl">
+      <label><input type="checkbox" id="dbg"> Visa poäng</label>
+      <label>Antal <select id="lim"><option>5</option><option selected>8</option><option>10</option><option>20</option></select></label>
+    </div>
+    <details open><summary>Prioritering</summary>
+      <div class="cfg">
+        <label><input type="checkbox" id="tStop" checked> Hållplatser</label>
+        <label><input type="checkbox" id="tPoi" checked> Platser (POI)</label>
+        <label><input type="checkbox" id="tAdr" checked> Adresser</label>
+      </div>
+      <div class="sliders">
+        <label for="pPoi">Avdrag POI</label><input type="range" id="pPoi" min="0" max="800" step="10" value="250"><span class="val" id="vPoi">250</span>
+        <label for="pAdr">Avdrag adress</label><input type="range" id="pAdr" min="0" max="800" step="10" value="300"><span class="val" id="vAdr">300</span>
+      </div>
+    </details>
+  </section>
+  <aside class="panel card" id="detail" aria-live="polite"><p class="empty">Välj en träff för att se detaljer: trafikslag, antal avgångar och hur den fick sin poäng.</p></aside>
+</main>
+
+<section class="band" aria-labelledby="t-h"><div class="card">
+  <h2 id="t-h">Testsvit</h2>
+  <p class="howto">En rad per fall: <b>sökning =&gt; förväntad förstaträff</b>. Rätt om den förväntade platsen hamnar först. Raderna sparas i din webbläsare.</p>
+  <div class="tgrid">
+    <div><textarea id="tests" aria-label="Testfall"></textarea>
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><button id="run">Kör testsviten</button><button id="reset" class="sec">Återställ exempel</button></p></div>
+    <div><p class="sum" id="tsum"></p><div class="scroll"><table id="tres" hidden><thead><tr><th>Sökning</th><th>Förväntat</th><th>Fick</th><th>Plats</th><th class="n">ms</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-h" style="padding-bottom:64px"><div class="card">
+  <h2 id="h-h">Så rankas träffarna</h2>
+  <p class="howto">Varje träff får en poäng som är summan av faktorerna nedan. Hållplatser som matchar utan stavfel sorteras alltid före platser och adresser, och inom varje grupp avgör poängen ordningen. Välj en träff i listan, så visar detaljpanelen dess poängfördelning.</p>
+
+  <h3>1. Vad som räknas som träff</h3>
+  <ul class="howto">
+    <li><b>Normalisering:</b> gemener, å/ä/ö matchar a/o och skiljetecken ignoreras. <i>skarh</i> hittar Skärholmen, <i>t-cen</i> hittar T-Centralen.</li>
+    <li><b>Början av ord:</b> varje sökord ska matcha början på ett ord i namnet, i valfri ordning. <i>galleria kista</i> hittar Kista Galleria.</li>
+    <li><b>Ihopskrivet:</b> <i>tcent</i> hittar T-Centralen och <i>kistagalleria</i> hittar Kista Galleria.</li>
+    <li><b>Stavfel:</b> 1 fel tillåts för ord med 3–5 tecken och 2 fel för 6 tecken eller fler, men första bokstaven måste stämma. Stavfelssökningen körs bara när det finns färre än 3 hållplatser som matchar utan stavfel.</li>
+    <li><b>Alias:</b> S:t, St och Sankt likställs, och namn i aliaslistan räknas, till exempel KTH → Tekniska högskolan och Stockholm C → Stockholms central.</li>
+    <li><b>Adresser:</b> gata + nummer (<i>storgatan 12</i>, <i>storg 5 b</i>). Nummerintervall i OSM delas upp, så ”242-248” blir 242, 244, 246 och 248.</li>
+  </ul>
+
+  <h3>2. Poäng</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Faktor</th><th>Hur den räknas</th><th class="n">Poäng</th></tr></thead>
+    <tbody>
+      <tr><td>Textmatchning</td><td>Exakt namn · namnet börjar med sökningen · ihopskrivet · alla ord matchar (+80 om första ordet)</td><td class="n">1000 / 600 / 550 / 300</td></tr>
+      <tr><td>Hela ord</td><td>Per sökord som är ett helt ord i namnet (”lilla” i Lilla Essingen, men inte i Lillängen)</td><td class="n">+20</td></tr>
+      <tr><td>Stavfel</td><td>Per bokstav som skiljer</td><td class="n">−120</td></tr>
+      <tr><td>Å/ä/ö</td><td>Samma bokstäver som i namnet · du skriver a/o där namnet har å/ä/ö (”lilla” mot Lillängen) · du skriver å/ä/ö där namnet har a/o</td><td class="n">+15 / −30 / −150</td></tr>
+      <tr><td>Alias</td><td>Träff via ett alternativt namn istället för det riktiga</td><td class="n">−30</td></tr>
+      <tr><td>Popularitet, hållplats</td><td>Antal avgångar i GTFS-datat (logaritmiskt). Avgångar på samma station räknas fullt, närliggande byten till en fjärdedel</td><td class="n">0 till +200</td></tr>
+      <tr><td>Popularitet, plats</td><td>Kategorivikt 0,5–5: museum, arena och sjukhus 5, köpcentrum 4, park 3, restaurang 1, snabbmat 0,5</td><td class="n">0 till +120</td></tr>
+      <tr><td>Popularitet, gata</td><td>Antal husnummer på gatan</td><td class="n">0 till +80</td></tr>
+      <tr><td>Trafikslag</td><td>T-bana och pendeltåg +40, spårväg/lokalbana +20, båt +10, buss 0. Samma station räknas fullt, byte i närheten ger hälften</td><td class="n">0 till +40</td></tr>
+      <tr><td>Typavdrag</td><td>Plats −250, adress −300 (reglagen under Prioritering)</td><td class="n">−250 / −300</td></tr>
+      <tr><td>Husnummer</td><td>Exakt nummer · numret börjar likadant · gatan finns men inte numret</td><td class="n">+60 / +20 / −40</td></tr>
+      <tr><td>Namnlängd</td><td>Kortare namn före längre vid i övrigt lika</td><td class="n">−0,3 per tecken</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. Sortering</h3>
+  <ul class="howto">
+    <li>Hållplatser utan stavfel kommer först, sedan allt annat efter poäng: felstavade hållplatser, platser och adresser. <i>eker</i> ger därför Ekerö centrum före restaurangen Eker.</li>
+    <li>Vid 1–2 tecken rankas bara de 300 mest trafikerade kandidaterna, för att hålla svarstiden nere.</li>
+  </ul>
+
+  <h3>4. Datat bakom</h3>
+  <ul class="howto">
+    <li><b>Hållplatser:</b> SL:s GTFS Regional. Stopområden med samma namn inom 1 km slås ihop (Slussen T-bana, buss och båt), och kommunen hämtas från OSM:s kommungränser. Byten kommer från <code>transfers.txt</code>. <i>Samma station</i> betyder max 250 m och antingen spår↔spår (T-Centralen ↔ Stockholm City) eller samma namn med tillägg (Kista ↔ Kista centrum). <i>Närliggande</i> är övriga byten inom 700 m (Vaxholm ↔ Västerhamnsplan).</li>
+    <li><b>Platser (POI):</b> OpenStreetMap, begränsat till kategorier som är rimliga resmål. Inaktuella objekt är gallrade utifrån senaste ändring i OSM. Gallrade platser har räddats tillbaka om de bekräftas av Overture Maps, Skolverkets skolenhetsregister eller är välbeskrivna i OSM, och de räddas aldrig om Overture säger permanent stängd.</li>
+    <li><b>Adresser:</b> OpenStreetMap, grupperade per gata och ort. Gatunamn som bara består av gemener (inmatningsfel) är borttagna.</li>
+  </ul>
+</div></section>
+
+<script src="search.js"></script>
+<script>
+{
+const BITS = [["metro",1,"T","tunnelbana"],["train",2,"J","pendeltåg/tåg"],["tram",4,"Spv","spårväg/lokalbana"],["ferry",8,"Båt","båt"],["bus",16,"B","buss"],["other",32,"?","övrigt"]];
+const LONG = Object.fromEntries(BITS.map(b => [b[0], b[3]])), SHORT = Object.fromEntries(BITS.map(b => [b[0], b[2]]));
+let DEFAULT_TESTS = "";
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+const $ = id => document.getElementById(id);
+const q = $("q"), lb = $("lb"), status = $("status"), detail = $("detail");
+let records = [], index = null, items = [], active = -1, timer = null, open = false;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const typeTag = it => it.type === "poi" ? it.cat : it.type === "address" ? "Adress" : it.type === "street" ? "Gata" : "Hållplats";
+const icon = (m, cls, title) => `<span class="mi ${m}${cls}" title="${title}">${SHORT[m]}</span>`;
+const ORDER = ["metro", "train", "tram", "ferry", "bus", "other"];
+const badges = (ms, link = [], links = [], same = []) =>
+  [...ms, ...same].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(m => {
+    const l = same.includes(m) ? links.find(l => l.same && l.modes.includes(m)) : null;
+    return icon(m, "", LONG[m] + (l ? " – samma station: " + esc(l.name) : "")); }).join("")
+  + link.map(m => { const l = links.find(l => !l.same && l.modes.includes(m));
+      return icon(m, " link", `${LONG[m]} – byte vid ${esc(l?.name || "")} (${l?.meters ?? "?"} m)`); }).join("");
+const PART = { match: "textmatchning", typo: "stavfel", words: "hela ord", diac: "å/ä/ö", alias: "via alias", pop: "popularitet", mode: "trafikslag", type: "typavdrag", num: "husnummer", len: "namnlängd", near: "närhet" };
+const breakdown = p => p ? `<span class="hint" style="color:var(--mute);font-size:14px">${Object.entries(p).filter(([, v]) => Math.abs(v) >= 0.5)
+  .map(([k, v]) => `${PART[k] || k} ${v > 0 ? "+" : "−"}${Math.abs(Math.round(v))}`).join(" · ")}</span>` : "";
+const placeHint = it => it.type === "stop"
+  ? (it.kommun ? it.kommun + (it.hint && it.hint !== it.kommun ? ", vid " + it.hint : "") : it.hint)
+  : it.hint;
+function hlName(name, ranges) {
+  let out = "", i = 0;
+  for (const [s, e] of [...ranges].sort((a, b) => a[0] - b[0])) {
+    if (s < i) continue;
+    out += esc(name.slice(i, s)) + "<mark>" + esc(name.slice(s, e)) + "</mark>"; i = e;
+  }
+  return out + esc(name.slice(i));
+}
+
+function buildIndex(aliases) {
+  const t = performance.now();
+  index = new PlaceIndex(records, aliases);
+  cfg();
+  return Math.round(performance.now() - t);
+}
+
+function search() {
+  const s = q.value;
+  if (!s.trim()) { items = []; open = false; render(); status.textContent = ""; return; }
+  open = true;
+  const t = performance.now();
+  items = index.search(s, +$("lim").value);
+  const ms = performance.now() - t;
+  active = items.length ? 0 : -1;
+  status.textContent = `${items.length} träffar · ${ms.toFixed(1)} ms`;
+  $("live").textContent = items.length ? `${items.length} förslag` : "Inga träffar";
+  render();
+}
+
+function render() {
+  if (!open || !q.value.trim()) { lb.innerHTML = ""; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); return; }
+  const dbg = $("dbg").checked;
+  lb.innerHTML = items.length ? items.map((it, i) => `<li role="option" id="o${i}" data-i="${i}" aria-selected="${i === active}">
+      <span class="nm">${hlName(it.name, it.highlights)}${placeHint(it) ? ` <span class="hint">(${esc(placeHint(it))})</span>` : ""}${it.matchedAlias ? ` <span class="hint">· alias ${esc(it.matchedAlias)}</span>` : ""}
+      <span class="sr">, ${it.type === "stop" ? [...it.modes, ...it.sameModes].map(m => LONG[m]).join(", ") + (it.linkModes.length ? ", byte till " + it.linkModes.map(m => LONG[m]).join(", ") : "") : esc(typeTag(it))}</span></span>
+      <span class="modes" aria-hidden="true">${it.type === "stop" ? badges(it.modes, it.linkModes, it.links, it.sameModes) : `<span class="tag">${esc(typeTag(it))}</span>`}</span>
+      ${dbg ? `<span class="sc">${it.score}${it.typo ? " ~" : ""}${it.distanceKm != null ? `<br>${it.distanceKm.toFixed(1)} km` : ""}</span>` : ""}</li>`).join("")
+    : `<li class="none" role="option" aria-disabled="true">Inga träffar</li>`;
+  q.setAttribute("aria-expanded", "true");
+  if (active >= 0) q.setAttribute("aria-activedescendant", "o" + active); else q.removeAttribute("aria-activedescendant");
+}
+
+function setActive(i) {
+  active = i;
+  for (const li of lb.children) li.setAttribute("aria-selected", li.dataset.i == i);
+  q.setAttribute("aria-activedescendant", "o" + i);
+  lb.children[i]?.scrollIntoView({ block: "nearest" });
+}
+
+function choose(it) {
+  const rank = items.indexOf(it) + 1;
+  const isStop = it.type === "stop";
+  detail.innerHTML = `<h3>${esc(it.name)}</h3>${placeHint(it) ? `<div class="hint" style="color:var(--mute)">${esc(placeHint(it))}</div>` : ""}
+    <div class="modes" style="margin-top:10px">${isStop ? badges(it.modes, it.linkModes, it.links, it.sameModes) : `<span class="tag">${esc(typeTag(it))}</span>`}</div>
+    <dl>
+      ${isStop ? `<dt>Trafikslag</dt><dd>${[...it.modes, ...it.sameModes].map(m => LONG[m]).join(", ")}${it.linkModes.length ? `<br><span class="hint">byte till ${it.linkModes.map(m => LONG[m]).join(", ")} i närheten</span>` : ""}</dd>
+      <dt>Avgångar</dt><dd>${it.weight.toLocaleString("sv-SE")} i datasetet${it.rankWeight !== it.weight ? `<br><span class="hint">${Math.round(it.rankWeight).toLocaleString("sv-SE")} inkl. byten (används i rankingen)</span>` : ""}</dd>${it.kommun ? `<dt>Kommun</dt><dd>${esc(it.kommun)}</dd>` : ""}${it.links.length ? `<dt>Byten</dt><dd>${it.links.map(l => `${esc(l.name)} (${l.modes.map(m => LONG[m]).join(", ")}, ${l.meters} m${l.same ? ", samma station" : ""})`).join("<br>")}</dd>` : ""}` : it.type === "poi" ? `<dt>Kategori</dt><dd>${esc(it.cat)} (vikt ${it.weight})</dd>` : `<dt>Husnummer</dt><dd>${it.weight} st på gatan i OSM</dd>`}
+      <dt>Poäng</dt><dd>${it.score} (plats ${rank} för ”${esc(q.value)}”)<br>${breakdown(it.parts)}</dd>
+      <dt>Matchning</dt><dd>${it.matchedAlias ? "via alias ”" + esc(it.matchedAlias) + "”" : "på namnet"}${it.typo ? ", med stavfel" : ""}</dd>
+      <dt>Position</dt><dd><a href="https://www.openstreetmap.org/?mlat=${it.lat}&mlon=${it.lon}#map=17/${it.lat}/${it.lon}" target="_blank" rel="noopener">${it.lat.toFixed(5)}, ${it.lon.toFixed(5)}</a></dd>
+    </dl>`;
+  q.value = it.name; items = []; open = false; status.textContent = ""; render();
+}
+
+q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 40); });
+q.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" && items.length) { e.preventDefault(); setActive((active + 1) % items.length); }
+  else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); setActive((active - 1 + items.length) % items.length); }
+  else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(items[active]); }
+  else if (e.key === "Escape") { open = false; render(); }
+});
+lb.addEventListener("mousedown", e => { const li = e.target.closest("li[data-i]"); if (li) { e.preventDefault(); choose(items[+li.dataset.i]); } });
+lb.addEventListener("mousemove", e => { const li = e.target.closest("li[data-i]"); if (li && +li.dataset.i !== active) setActive(+li.dataset.i); });
+$("dbg").addEventListener("change", render);
+$("lim").addEventListener("change", search);
+
+// prioritering
+const cfg = () => {
+  $("vPoi").textContent = $("pPoi").value; $("vAdr").textContent = $("pAdr").value;
+  if (!index) return;
+  index.setOpts({ poiPenalty: +$("pPoi").value, addressPenalty: +$("pAdr").value, 
+    types: { stop: $("tStop").checked, poi: $("tPoi").checked, address: $("tAdr").checked } });
+  search();
+};
+for (const id of ["tStop", "tPoi", "tAdr", "pPoi", "pAdr"]) $(id).addEventListener("input", cfg);
+
+// testsvit
+const testsEl = $("tests");
+testsEl.value = store.get("tah-tests-v8", DEFAULT_TESTS);
+testsEl.addEventListener("input", () => store.set("tah-tests-v8", testsEl.value));
+$("reset").addEventListener("click", () => { testsEl.value = DEFAULT_TESTS; store.set("tah-tests-v8", DEFAULT_TESTS); runTests(); });
+$("run").addEventListener("click", runTests);
+function runTests() {
+  const cases = testsEl.value.split("\n").map(l => l.split("=>").map(s => s.trim())).filter(c => c[0]);
+  let pass = 0; const times = [];
+  const rows = cases.map(([query, exp]) => {
+    const t = performance.now(); const r = index.search(query, 20); const ms = performance.now() - t; times.push(ms);
+    const got = r[0]?.name ?? "–"; const rank = exp ? r.findIndex(x => x.name.toLowerCase() === exp.toLowerCase()) + 1 : 0;
+    const ok = exp && rank === 1; if (ok) pass++;
+    return `<tr><td>${esc(query)}</td><td>${esc(exp || "–")}</td><td class="${ok ? "pass" : "fail"}">${ok ? "✓ " : "✗ "}${esc(got)}</td><td class="n">${rank || "–"}</td><td class="n">${ms.toFixed(1)}</td></tr>`;
+  });
+  times.sort((a, b) => a - b);
+  $("tres").hidden = false; $("tres").tBodies[0].innerHTML = rows.join("");
+  $("tsum").textContent = cases.length ? `${pass} av ${cases.length} rätt · median ${times[times.length >> 1].toFixed(1)} ms, max ${times[times.length - 1].toFixed(1)} ms` : "Inga testfall";
+}
+
+// alias
+// ladda data
+const getJson = f => fetch(f).then(r => (r.ok ? r.json() : [])).catch(() => []);
+const getText = f => fetch(f).then(r => (r.ok ? r.text() : "")).catch(() => "");
+Promise.all([getJson("places.json"), getJson("pois.json"), getJson("streets.json"), fetch("aliases.json").then(r => r.json()).catch(() => ({})), getText("tests.txt")])
+.then(([rows, pois, streets, aliases, tests]) => {
+  if (!rows.length) throw new Error("places.json saknas");
+  records = decodeData(rows, pois, streets);
+  DEFAULT_TESTS = tests.split("\n").filter(l => l.trim() && !l.startsWith("#")).join("\n");
+  if (!testsEl.value.trim()) testsEl.value = DEFAULT_TESTS;
+  const ms = buildIndex(aliases);
+  const c = index.counts, n = x => (x || 0).toLocaleString("sv-SE");
+  $("meta").textContent = `${n(c.stop)} hållplatser (SL GTFS Regional 30 nov 2026)` + (c.poi ? ` · ${n(c.poi)} platser` : "") + (c.street ? ` · ${n(c.street)} gator` : "") + (c.poi || c.street ? " (© OpenStreetMap-bidragsgivare, ODbL)" : "") + ` · index byggt på ${ms} ms · allt körs i webbläsaren`;
+  q.disabled = false; q.focus();
+  runTests();
+}).catch(err => { $("meta").textContent = "Kunde inte läsa hållplatsdata: " + err.message; });
+}
+</script>
+</body>
+</html>

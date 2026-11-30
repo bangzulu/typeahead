@@ -1,0 +1,6 @@
+{
+  "_info": "Par som ska räknas som samma station trots att transfers.txt saknar koppling eller regeln (max 250 m, spår↔spår eller namn + tillägg) inte slår till. Max 1 km isär.",
+  "pairs": [
+    ["Södra station", "Stockholms södra"]
+  ]
+}

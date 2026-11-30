@@ -1,0 +1,4314 @@
+{
+"Burger King|59.36013|18.00102": {
+"name": "Burger King",
+"dist": 4,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"McDonald's|59.44463|18.06979": {
+"name": "McDonald's",
+"dist": 30,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"McDonald's|59.3126|18.16109": {
+"name": "McDonald's",
+"dist": 22,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"McDonald's|59.26499|17.89716": {
+"name": "McDonald's",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Restaurang Bryggan|59.36125|18.22743": {
+"name": "Restaurang Bryggan",
+"dist": 14,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Örjanskolan|59.06669|17.61617": {
+"name": "Örjanskolan",
+"dist": 40,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Fiskartorpet|59.35881|18.07641": {
+"name": "Fiskartorpet",
+"dist": 5,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Restaurang Thai House|59.49926|17.92675": {
+"name": "Restaurang Thai House",
+"dist": 29,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Tensta Restaurang|59.39427|17.90252": {
+"name": "Tensta vårdcentral",
+"dist": 60,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Timmermansgården|59.31427|18.06117": {
+"name": "Timmermansgården",
+"dist": 2,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Benevento|59.1833|17.81613": {
+"name": "Benevento",
+"dist": 8,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Restaurang Brunna|59.24683|17.83385": {
+"name": "Pizzeria Brunna HB",
+"dist": 17,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Espresso|59.36653|18.1377": {
+"name": "Espresso",
+"dist": 23,
+"confidence": 0.28,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Jernet|59.36601|18.13571": {
+"name": "Brasserie Jernet",
+"dist": 9,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Nockeby Pizzeria|59.32944|17.92894": {
+"name": "Nockeby Pizzeria",
+"dist": 1,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Åsgatan 2|59.09204|17.56642": {
+"name": "Åsgatan 2 Kafé",
+"dist": 4,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Lilla Maräng|59.0908|17.56525": {
+"name": "Lilla Maräng",
+"dist": 17,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2023-11-27"
+},
+"Enebybergs gård|59.43403|18.02925": {
+"name": "Enebybergs gård",
+"dist": 10,
+"confidence": 0.79,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Brevik Pizzeria & Grill|59.3485|18.20383": {
+"name": "Lidingöbanan-Brevik",
+"dist": 30,
+"confidence": 0.71,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Restaurang Il Poste|59.49885|17.94035": {
+"name": "Restaurang Il Poste",
+"dist": 9,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Waxholms Gästhamn Café|59.40059|18.35032": {
+"name": "Waxholms Gästhamn",
+"dist": 66,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Lemon|59.2647|17.9298": {
+"name": "Lemon",
+"dist": 13,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Vreta Grill & Pizza|59.73372|18.79116": {
+"name": "Vreta Pizzeria & Grill",
+"dist": 7,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"DG's|59.75914|18.70235": {
+"name": "DG's Bar & Restaurant",
+"dist": 14,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Roslagens Sparbank|59.75858|18.70234": {
+"name": "Roslagens Sparbank",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Roslagens Sparbank|60.04904|18.59702": {
+"name": "Roslagens Sparbank",
+"dist": 1,
+"confidence": 0.98,
+"status": "open",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Sibylla|59.39753|18.09039": {
+"name": "Sibylla",
+"dist": 11,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Sibylla|59.21533|17.82919": {
+"name": "Sibylla",
+"dist": 22,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Kafé Ansgar|59.36553|18.13259": {
+"name": "Ansgar Church",
+"dist": 6,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Texas Longhorn|59.51777|17.90955": {
+"name": "Texas Longhorn",
+"dist": 13,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "Microsoft",
+"updated": "2021-07-09"
+},
+"Texas Longhorn|59.28011|18.00389": {
+"name": "Texas Longhorn",
+"dist": 7,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Näset restaurang och pizzeria|59.37372|18.14389": {
+"name": "ICA Näset",
+"dist": 42,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"STF Bogesunds Vandrarhem|59.39471|18.28781": {
+"name": "Bogesunds Slottsvandrarhem",
+"dist": 63,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Café Parkvillan|59.39462|18.28893": {
+"name": "Café Parkvillan",
+"dist": 7,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Breviks Båtsällskap|59.34311|18.20854": {
+"name": "Breviks Båtsällskap",
+"dist": 7,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Delantina|59.34424|18.09247": {
+"name": "Café Delantina",
+"dist": 5,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Ljungbergsgården|59.36676|18.40621": {
+"name": "Ljungbergsgården Konferens",
+"dist": 9,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Il Conte's bakficka|59.33294|18.08379": {
+"name": "Il Conte",
+"dist": 21,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"WTC restaurang|59.33317|18.05484": {
+"name": "WTC Restaurang",
+"dist": 8,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2026-04-08"
+},
+"Coffee Stop|59.32442|18.07093": {
+"name": "Coffee Stop",
+"dist": 2,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Corner Sushi|59.32322|18.07166": {
+"name": "Corner Bar",
+"dist": 13,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Solberga restaurang|59.28693|18.01044": {
+"name": "Solberga pizzeria",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Marinan|60.10149|18.80039": {
+"name": "Marinan Grisslehamn",
+"dist": 45,
+"confidence": 0.73,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bagarboden|60.1005|18.80851": {
+"name": "Cafe Bagarboden",
+"dist": 17,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Mon Ami|59.42362|17.82216": {
+"name": "Mon Ami",
+"dist": 10,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Korfu Kolgrill|59.42265|17.83384": {
+"name": "Korfu Restaurang & Bar",
+"dist": 13,
+"confidence": 0.89,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Blidö Hamnkrog|59.63559|18.92286": {
+"name": "Blidö Hamnkrog",
+"dist": 1,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"La Campana|59.61601|17.82819": {
+"name": "La Campana",
+"dist": 13,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2023-07-06"
+},
+"Stensängsskola|59.24965|18.01391": {
+"name": "Stensängsskolan",
+"dist": 5,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Malmens konditori|59.17032|18.14492": {
+"name": "Malmens Konditori",
+"dist": 7,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Texas Longhoorn|59.17018|18.14468": {
+"name": "Texas Longhorn",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Café Garden|59.14649|18.19744": {
+"name": "Garden Aquatica",
+"dist": 48,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Pizzeria Georges|59.39459|17.91186": {
+"name": "Georges Pizzeria",
+"dist": 29,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Balderslundens servering|59.32745|18.10785": {
+"name": "Balderslunden",
+"dist": 19,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Södra Bar|59.31837|18.07426": {
+"name": "Södra Teatern",
+"dist": 14,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Sakana|59.34623|18.0998": {
+"name": "Sakana Restaurang AB",
+"dist": 11,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Mariaplan Pizzeria|59.32117|18.39044": {
+"name": "Restaurang Mariaplan",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizza Hut|59.26728|17.91033": {
+"name": "Pizza Hut Heron City",
+"dist": 12,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Muskö sjökrog|59.01785|18.13276": {
+"name": "Muskö Sjökrog",
+"dist": 7,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Steam|59.34625|18.04027": {
+"name": "Steam / Francis & Francis",
+"dist": 11,
+"confidence": 0.82,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Uttrans skola|59.19093|17.80612": {
+"name": "Uttrans skola",
+"dist": 28,
+"confidence": 0.48,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria Arena|59.48196|18.28192": {
+"name": "Pizzeria Arena",
+"dist": 13,
+"confidence": 0.87,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Golden West|59.48114|18.29827": {
+"name": "Pizzeria Golden West",
+"dist": 3,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Länsmansgården|59.49325|18.32849": {
+"name": "Länsmansgården - Österåkers Konsthall",
+"dist": 47,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Mandarin Paradis|59.41753|17.83423": {
+"name": "Mandarin Paradis",
+"dist": 13,
+"confidence": 0.86,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria Roma|59.48653|18.29647": {
+"name": "Pizzeria Roma",
+"dist": 51,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Harö Krog|59.32827|18.0795": {
+"name": "Harö Krog",
+"dist": 3,
+"confidence": 0.77,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Upper East|59.40645|17.95559": {
+"name": "Upper East",
+"dist": 14,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2026-01-29"
+},
+"Wayne's Coffee|59.36348|17.87296": {
+"name": "Waynes Coffee",
+"dist": 25,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Wayne's Coffee|59.51842|17.91122": {
+"name": "Waynes Coffee",
+"dist": 23,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-09-14"
+},
+"Tandoori Köket|59.23817|17.97946": {
+"name": "Tandoori Köket",
+"dist": 13,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kallhälls sushi|59.45473|17.80517": {
+"name": "Apotek Hjärtat Kallhälls Centrum",
+"dist": 36,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Pizzeria La Famiglia|59.42193|17.81921": {
+"name": "Pizzeria La Famiglia",
+"dist": 11,
+"confidence": 0.67,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Glashyttan|59.1578|17.65879": {
+"name": "Glashyttans Värdshus",
+"dist": 14,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria Royal|59.36512|18.12313": {
+"name": "Pizzeria Royal",
+"dist": 8,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Sörgården Pizzeria|59.53614|18.06622": {
+"name": "Sörgårdens Pizzeria",
+"dist": 14,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Tegelbruket|59.30205|18.01535": {
+"name": "Bistro Tegelbruket",
+"dist": 5,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Subway|59.49939|17.92618": {
+"name": "Subway",
+"dist": 22,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Livingroom|59.34378|18.03526": {
+"name": "Livingroom",
+"dist": 14,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2023-05-04"
+},
+"Oishi Food Sushi Wok|59.5601|18.22651": {
+"name": "Oishi Sushi Wok",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Tonys pub|59.32648|18.25742": {
+"name": "Tonys Bar & Restaurant",
+"dist": 16,
+"confidence": 0.96,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Casa Buongiorno|59.23479|17.98367": {
+"name": "Casa Buongiorno",
+"dist": 10,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Hongthai|59.35562|17.98867": {
+"name": "Hongthai",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Fortune House|59.74471|18.36672": {
+"name": "Fortune House",
+"dist": 2,
+"confidence": 0.96,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Culinar|59.75111|18.67497": {
+"name": "Culinar Kok & Catering",
+"dist": 13,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Landet|59.29917|17.99627": {
+"name": "Landet",
+"dist": 3,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Purpurn|59.33029|18.00356": {
+"name": "Förskolan Purpurn",
+"dist": 15,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Gröndals grill & pizza|59.3158|18.00959": {
+"name": "Gröndals Gatukök & Pizza",
+"dist": 12,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Vaskos Pub och Pizzeria|59.10285|18.04393": {
+"name": "Vaskos Pizzeria",
+"dist": 13,
+"confidence": 0.85,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Lasse-Maja|59.40529|17.87139": {
+"name": "Wärdshuset Lasse Maja",
+"dist": 21,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Yonago|59.33993|18.08019": {
+"name": "Yonago Sushi Bar",
+"dist": 11,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Farstagrillen|59.24346|18.09322": {
+"name": "Farsta Grillen",
+"dist": 1,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Pizzeria Lilla Bas|59.24479|18.09411": {
+"name": "Lilla Bas Pizzeria",
+"dist": 11,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Jesses Krog|59.2859|18.11812": {
+"name": "Jesses Krog",
+"dist": 7,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Hjulstaskolan|59.39672|17.8898": {
+"name": "Hjulstaskolan parkering",
+"dist": 47,
+"confidence": 0.98,
+"status": "open",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Nygårds värdshus|59.4971|18.04459": {
+"name": "Nygårds Värdshus",
+"dist": 13,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Skänkstugan|59.49722|18.04526": {
+"name": "Skänkstugan",
+"dist": 8,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2024-07-16"
+},
+"Bullens bageri och konditori|59.35586|17.98967": {
+"name": "Bullens Bageri och Konditori",
+"dist": 17,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Råstagaraget Restaurang|59.37976|17.97721": {
+"name": "Råstagaraget Arriva",
+"dist": 11,
+"confidence": 0.34,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Punjabi Masala|59.39577|17.90035": {
+"name": "Punjabi Masala",
+"dist": 11,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Nordic Forum|59.40631|17.95072": {
+"name": "Nordic Forum",
+"dist": 9,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"World Class|59.40608|17.94845": {
+"name": "World Class Kista",
+"dist": 37,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2023-07-31"
+},
+"Tuk-Tuk|59.4172|17.92035": {
+"name": "Tuk-Tuk Restaurang",
+"dist": 10,
+"confidence": 0.52,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Akalla Apartments Hotell|59.41759|17.91873": {
+"name": "Akalla Hotel Apartments",
+"dist": 5,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Gateau|59.3419|17.90596": {
+"name": "Gateau Södra Ängby",
+"dist": 9,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Microspice|59.41653|17.92274": {
+"name": "Microspice",
+"dist": 8,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kroken|58.90048|17.9519": {
+"name": "Restaurang Kroken",
+"dist": 4,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-10-12"
+},
+"Tellus Restaurang|59.2992|17.99244": {
+"name": "Tellusgången",
+"dist": 30,
+"confidence": 0.8,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Svartsö skola|59.44787|18.69054": {
+"name": "Svartsö skola",
+"dist": 11,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria Rhodos|59.29684|18.0931": {
+"name": "Pizzeria Rhodos",
+"dist": 8,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Momiji Sushiköket|59.29672|18.09371": {
+"name": "Momiji Sushikoket",
+"dist": 18,
+"confidence": 0.93,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Kullens|59.33533|17.97951": {
+"name": "Kullens Bar & Kök",
+"dist": 24,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria Flygfältet|59.74919|18.69755": {
+"name": "Flygfältets Pizzeria",
+"dist": 13,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Doz Apotek|59.33985|18.03796": {
+"name": "DOZ Apotek",
+"dist": 7,
+"confidence": 0.95,
+"status": "permanently_closed",
+"datasets": "BrightQuery,PinMeTo",
+"updated": "2026-11-11"
+},
+"J & J Public Bar|59.27968|17.94375": {
+"name": "J&J Public Bar",
+"dist": 11,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"House We|59.46196|17.82189": {
+"name": "Nya House We",
+"dist": 2,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Kurdistan|59.34965|17.98631": {
+"name": "Kebabkhan Kurdistan",
+"dist": 10,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Nattis cafe|59.34996|17.98698": {
+"name": "Nattis Café",
+"dist": 16,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bella Donna|59.28532|17.96314": {
+"name": "Pizzeria Donna Bella",
+"dist": 15,
+"confidence": 0.96,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Bigges|59.28526|17.96464": {
+"name": "Bigges Grill",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Pepe Nero|59.2951|18.00485": {
+"name": "Pepe Nero",
+"dist": 5,
+"confidence": 0.92,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Brants Grill|59.41314|18.03471": {
+"name": "Brants Grill",
+"dist": 12,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Nickstabadet|58.90723|17.93848": {
+"name": "First Camp Nickstabadet Nynäshamn",
+"dist": 18,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Stocksunds Wärdshus|59.38491|18.05825": {
+"name": "Stocksunds Wärdshus",
+"dist": 40,
+"confidence": 0.96,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"New Haven Cafe|59.3976|18.09005": {
+"name": "New Haven Café",
+"dist": 25,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-12-11"
+},
+"Mat för dagen|59.43501|18.07661": {
+"name": "Mfd Mat För Dagen",
+"dist": 12,
+"confidence": 0.71,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Sushikungen|59.27009|17.92143": {
+"name": "Sushikungen",
+"dist": 74,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Idalagården|59.38524|18.05803": {
+"name": "Idalagården Dagcentral",
+"dist": 21,
+"confidence": 0.65,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Restaurang 88|59.40141|17.96228": {
+"name": "Restaurang 88",
+"dist": 19,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2026-02-09"
+},
+"Café Mezzo|59.3652|17.99619": {
+"name": "Caffe Mezzo",
+"dist": 5,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Djursholms Värdshus|59.39666|18.09157": {
+"name": "Djursholms Värdshus",
+"dist": 6,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Restaurang Björken|59.3151|18.23111": {
+"name": "Björken Sushi & Wok",
+"dist": 16,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Restaurang Herrgårn|59.31576|18.22928": {
+"name": "Restaurang Herrgår´n",
+"dist": 2,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Feel|59.34744|18.11333": {
+"name": "Café Feel",
+"dist": 9,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Enhörna Pizzeria & Restaurang|59.25275|17.51455": {
+"name": "Enhörna Cafe AB",
+"dist": 5,
+"confidence": 0.97,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Grill|59.339|18.05612": {
+"name": "Grill",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Resturang Granpark|59.16644|17.63742": {
+"name": "Restaurang Granpark",
+"dist": 26,
+"confidence": 0.86,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Coppola|59.33231|18.06668": {
+"name": "Coppola Caffé",
+"dist": 48,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-05-20"
+},
+"Gärdets kaffebar|59.34722|18.09785": {
+"name": "Gärdets Kaffebar",
+"dist": 6,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Denna Restaurang|59.41233|18.03385": {
+"name": "Dena Restaurang",
+"dist": 16,
+"confidence": 0.55,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Café Bojan|59.36472|18.0551": {
+"name": "Café Bojan",
+"dist": 9,
+"confidence": 0.9,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Handlar'n|59.21032|17.90416": {
+"name": "Handlarn",
+"dist": 12,
+"confidence": 0.69,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Enebybergs vårdcentral|59.43248|18.03959": {
+"name": "Enebybergs Vårdcentral",
+"dist": 27,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Ristorante Barolo|59.19481|17.63044": {
+"name": "Barolo Restaurang",
+"dist": 5,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Lycky Asian|59.23733|18.11107": {
+"name": "Restaurang Lucky Asian",
+"dist": 12,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Stenhamra Hälsocentral|59.33472|17.68029": {
+"name": "Stenhamra Hälsocentral",
+"dist": 25,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Sollentuna Kraftsportsklubb|59.44972|17.96907": {
+"name": "Sollentuna Kraftsportklubb",
+"dist": 24,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Enskede Sushi|59.28394|18.0898": {
+"name": "Tomatis ENSKEDE",
+"dist": 59,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Backstreet|59.29471|18.07359": {
+"name": "Backstreet Pub och Restaurang",
+"dist": 15,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Grekiska kolgrillsbaren|59.29491|18.08044": {
+"name": "GREKISKA grill & bar",
+"dist": 24,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Il Conte|59.29474|18.08046": {
+"name": "Il Conte Globen",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria Tallkrogen|59.27212|18.08367": {
+"name": "Pizzeria Tallkrogen",
+"dist": 4,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria Maestro|59.27696|17.93302": {
+"name": "Maestro pizzeria segeltorp 1",
+"dist": 7,
+"confidence": 0.81,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Classic Café|59.32372|18.09842": {
+"name": "Classic Cafe",
+"dist": 11,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2024-08-18"
+},
+"Brisket & friends|59.29943|18.02164": {
+"name": "Brisket & Friends",
+"dist": 4,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria Stureby|59.27505|18.04917": {
+"name": "Stureby Tunnelbana",
+"dist": 53,
+"confidence": 0.66,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Abbes Grillbar|59.27966|18.10847": {
+"name": "Abbes Grillbar",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Ernesto Restaurang|59.44483|18.12179": {
+"name": "Ernesto",
+"dist": 26,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hallsta's|60.04993|18.59696": {
+"name": "Hallsta's Pizzeria & Grill",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Restaurang Pont|59.44594|18.13594": {
+"name": "Restaurang Pont",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Corner|59.62774|17.85793": {
+"name": "Corner Pub",
+"dist": 3,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Magazin 2|59.34344|18.11966": {
+"name": "Magasin 2",
+"dist": 11,
+"confidence": 0.89,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-09-14"
+},
+"Gällnö|59.39651|18.64505": {
+"name": "Gällnö Handelsbod",
+"dist": 57,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Venezia Rest. Pizzeria & Pub|59.44738|18.09701": {
+"name": "Pizzeria Venezia",
+"dist": 25,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Alléplans Pizzeria|59.22292|18.20096": {
+"name": "Alléplans Pizzeria",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Torpedverkstan|59.32754|18.08339": {
+"name": "Torpedverkstan",
+"dist": 16,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Capio Vårdcentral Väsby|59.51969|17.90977": {
+"name": "Capio Vasby",
+"dist": 43,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Märtas|59.29929|18.03392": {
+"name": "Märtas Krog & Pizzeria",
+"dist": 10,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Peking|59.22198|18.2006": {
+"name": "Restaurang Peking",
+"dist": 6,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Restaurang Skutan|59.17545|17.65746": {
+"name": "Scania Skutan, Connected And Autonomous Systems",
+"dist": 60,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kattfoten|59.21957|18.23043": {
+"name": "Förskolan Kattfoten",
+"dist": 36,
+"confidence": 0.83,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Solbrännan|59.45601|18.31078": {
+"name": "Solbrannan",
+"dist": 2,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Restaurang Hjulet|59.34508|18.02403": {
+"name": "Restaurang Hjulet",
+"dist": 39,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Den Glada Restaurangen|59.35126|18.02999": {
+"name": "Den Glada Restaurangen",
+"dist": 6,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Jöns Jacob Sodexo|59.34684|18.02462": {
+"name": "Restaurang Jöns Jacob",
+"dist": 17,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Café Delta|59.35039|18.02264": {
+"name": "Café Delta",
+"dist": 26,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Cafe Veddesta|59.40678|17.85269": {
+"name": "Veddestavallen Idrottsplats",
+"dist": 70,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Cafe Stockan|59.3892|18.06859": {
+"name": "Cafe Stockan",
+"dist": 36,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kyrkbyn sushi|59.49289|18.06506": {
+"name": "Kyrkby Sushi",
+"dist": 10,
+"confidence": 0.97,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Orangeriet|58.95585|17.57838": {
+"name": "Orangeriet",
+"dist": 37,
+"confidence": 0.69,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Appetito|59.32884|17.93867": {
+"name": "Appetito Pizza Delikatess",
+"dist": 18,
+"confidence": 0.77,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Staybar|59.30735|18.07707": {
+"name": "Staybar Nightclub",
+"dist": 36,
+"confidence": 0.6,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria La Bella|59.33398|17.9478": {
+"name": "Pizzeria La Bella",
+"dist": 5,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Krogen Tre Byttor|59.32507|18.10333": {
+"name": "Tre Byttor",
+"dist": 7,
+"confidence": 0.83,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Trollkrogen|59.23435|18.20261": {
+"name": "Restaurang Trollkrogen",
+"dist": 5,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Förskolan Pilen|59.32756|18.03879": {
+"name": "Förskolan Pilen",
+"dist": 10,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Sparbanken i Enköping|59.47905|17.75023": {
+"name": "Sparbanken i Enköping",
+"dist": 21,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Knalleborgs förskola|59.27769|17.81306": {
+"name": "Knalleborgs förskola",
+"dist": 29,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Väringgården|59.27478|17.7853": {
+"name": "Väringgården's Kök & Bar",
+"dist": 10,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bergfotens förskola|59.23698|18.22011": {
+"name": "Bergfotens skola",
+"dist": 34,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria La Casa Gialo|59.27971|17.7894": {
+"name": "Pizzeria La Casa Gialo",
+"dist": 8,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Matmekka|59.33234|18.12066": {
+"name": "Matmekka",
+"dist": 19,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Solna TennisCenter Café|59.37544|17.98649": {
+"name": "Solna Tenniscenter",
+"dist": 16,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"FilmStadens kök & bar|59.36857|17.97947": {
+"name": "Filmstadens Kök & Bar",
+"dist": 20,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Thai Take Away|58.89276|17.93058": {
+"name": "Siam Sushi & Thai Take Away",
+"dist": 7,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Restaurang Lotsvillan|59.87133|19.07709": {
+"name": "Lotsvillan Kok och Bar",
+"dist": 20,
+"confidence": 0.98,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria La Vita|59.26599|18.03622": {
+"name": "Restaurang La Vita",
+"dist": 9,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Skarpnäcks Sushi|59.26714|18.12812": {
+"name": "Pizzeria Skarpnäck",
+"dist": 5,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Grisslehamns Förskola|60.09605|18.80391": {
+"name": "Grisslehamn förskola",
+"dist": 6,
+"confidence": 0.98,
+"status": "open",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Östanå sjökrog|59.54824|18.57389": {
+"name": "Östanå Sjökrog",
+"dist": 22,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Tolvan|59.34767|18.07314": {
+"name": "Tolvan",
+"dist": 5,
+"confidence": 0.93,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Gråttan|59.34743|18.07293": {
+"name": "Gråttan",
+"dist": 4,
+"confidence": 0.91,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Anderssons båtvarv|59.40843|18.77755": {
+"name": "Anderssons Båtvarv Ab",
+"dist": 62,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Jerntorgith|59.32287|18.07335": {
+"name": "Jerntorgith Bistro",
+"dist": 1,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Restaurang Figaro|59.34559|17.89384": {
+"name": "Figaro",
+"dist": 4,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Lomsak thaiwok|59.35697|17.90991": {
+"name": "Lomsak Thaiwok",
+"dist": 1,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"New Mill Grill|59.17789|17.43118": {
+"name": "New Mill Grill",
+"dist": 29,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Café Blomma|59.34155|17.92697": {
+"name": "Café Blomma",
+"dist": 3,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Lilla Roma|58.9121|17.95166": {
+"name": "Lilla roma i nynäshamn",
+"dist": 4,
+"confidence": 0.54,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Cafe capri|59.39728|17.94834": {
+"name": "Cafe Capri",
+"dist": 17,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Körunda Golf & Konferenshotel|59.00977|17.88338": {
+"name": "Körunda Golf & Conference Hotel",
+"dist": 1,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bangolf cafe|59.37071|17.97589": {
+"name": "Sundbybergs Bangolfklubb",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Coop Nära Minneberg|59.33933|17.98948": {
+"name": "Coop Minneberg",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"La Planche|59.30264|18.11467": {
+"name": "La Planche",
+"dist": 39,
+"confidence": 0.48,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Joe & The Juice|59.33253|17.98305": {
+"name": "Joe & The Juice",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Joe & The Juice|59.36591|18.13485": {
+"name": "Joe & The Juice",
+"dist": 19,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Niji|59.34347|18.1108": {
+"name": "Niji Sushi",
+"dist": 7,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Timone pizza|59.25688|18.10754": {
+"name": "Pizzeria Timone",
+"dist": 6,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"rbg Bar and Grill|59.30157|18.10552": {
+"name": "RBG Bar and Grill",
+"dist": 11,
+"confidence": 0.82,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria Lugnet|59.33409|18.39117": {
+"name": "Lugnet Pizza and Bar",
+"dist": 4,
+"confidence": 0.97,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Delfin|59.31512|18.01498": {
+"name": "Delfin Asiatisk Wok",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Pirlo pizza|59.3099|18.22867": {
+"name": "Pirlo Pizza",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Runby Vårdcentral|59.52022|17.89276": {
+"name": "Runby Vårdcentral",
+"dist": 42,
+"confidence": 0.81,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Väsby Pizzeria Express|59.52054|17.89479": {
+"name": "Väsby Pizzeria Express",
+"dist": 8,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Väsby Kolgrill|59.52105|17.90314": {
+"name": "Väsby Kolgrill",
+"dist": 29,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Moderna bar|59.32614|18.08508": {
+"name": "Moderna Bar",
+"dist": 14,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hölö IP|59.02411|17.54308": {
+"name": "Hölö IP",
+"dist": 64,
+"confidence": 0.84,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Långbro Pizzeria|59.28093|17.98607": {
+"name": "Långbro Pizzeria HB",
+"dist": 6,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Matöppet|59.18727|17.61461": {
+"name": "Matöppet Södertälje",
+"dist": 9,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Keruben & kompani|59.34239|18.09554": {
+"name": "Förskolan Keruben & Kompani",
+"dist": 13,
+"confidence": 0.75,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria Korall|59.28491|17.92171": {
+"name": "Pizzeria Korall",
+"dist": 44,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Bredängs bar & kök|59.29496|17.93417": {
+"name": "Bredängs Grill",
+"dist": 57,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Förskolan Gläntan|59.28861|17.92163": {
+"name": "Förskolan Gläntan",
+"dist": 58,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bergshamra Macken|59.64415|18.67219": {
+"name": "Bergshamra Macken AB",
+"dist": 8,
+"confidence": 0.88,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria Lunden|59.43001|17.81749": {
+"name": "Pizzeria Lunden",
+"dist": 6,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Mariaskolan|59.08562|17.5593": {
+"name": "Mariaskolan",
+"dist": 22,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Djurgymnasiet|59.29478|18.01058": {
+"name": "Djurgymnasiet Hundcenter",
+"dist": 8,
+"confidence": 0.66,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Täby Gymnasiesärskola|59.43366|18.0884": {
+"name": "Täby gymnasiesärskola",
+"dist": 35,
+"confidence": 0.83,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bakstugan i Västertorp|59.29454|17.96684": {
+"name": "Bakstugan",
+"dist": 5,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2024-02-24"
+},
+"ICA Åkersberga|59.47966|18.30007": {
+"name": "ICA Supermarket Åkersberga",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"The Public|59.48021|18.29926": {
+"name": "Best Western The Public Hotel",
+"dist": 40,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Christers Matsal|59.30096|18.09548": {
+"name": "Christers Matsal",
+"dist": 16,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Grosshandlargården|59.68442|18.7787": {
+"name": "Grosshandlargården",
+"dist": 26,
+"confidence": 0.89,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Gräddö Brygg Café|59.76775|19.03226": {
+"name": "Gräddö Bryggkafe",
+"dist": 1,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Bullandö Krog|59.29785|18.65016": {
+"name": "Bullandö Krog",
+"dist": 11,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2026-01-16"
+},
+"Sandtorps förskola|59.18219|17.41089": {
+"name": "Sandtorps Förskola",
+"dist": 2,
+"confidence": 0.86,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hökmossens Förskola|59.17456|17.41526": {
+"name": "Hökmossens förskola",
+"dist": 17,
+"confidence": 0.8,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"7 Bitar Sushibar|59.35001|17.98577": {
+"name": "7 Bitar Sushibar",
+"dist": 15,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Lavalhallen|59.30599|18.15186": {
+"name": "Lavalhallen",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Holmen Kök & Bar|59.2759|18.31538": {
+"name": "Holmen Kök & Bar",
+"dist": 62,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Täby kyrkbys öppna förskola|59.49264|18.06455": {
+"name": "Öppna förskolan Täby kyrkby",
+"dist": 4,
+"confidence": 0.99,
+"status": "open",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Tallen|59.49432|18.06351": {
+"name": "Tallens förskola",
+"dist": 47,
+"confidence": 0.57,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Mä Thai|59.29586|17.92309": {
+"name": "MäThai restaurang",
+"dist": 1,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Enzos|59.29071|18.08434": {
+"name": "Enzo's",
+"dist": 37,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Ur och skur|59.36434|17.95255": {
+"name": "I Ur & Skur Trollsländan",
+"dist": 24,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Tasty7|59.23452|17.85192": {
+"name": "Tasty7",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Din Mat|59.12764|18.10259": {
+"name": "Din Mat",
+"dist": 7,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Björknäs Spel och Service|59.31596|18.22856": {
+"name": "Björknäs spel & Service",
+"dist": 9,
+"confidence": 0.91,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Alhamra|59.19994|17.84995": {
+"name": "Restaurang Alhamra",
+"dist": 10,
+"confidence": 0.85,
+"status": "okänd",
+"datasets": "Microsoft",
+"updated": "2025-04-23"
+},
+"Pizzeria Knuten|59.76777|18.69674": {
+"name": "Pizzeria Knuten",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Kantin|59.35359|17.97104": {
+"name": "Solna Strands Kantin",
+"dist": 42,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Apotek|59.4933|18.06539": {
+"name": "Kronans Apotek",
+"dist": 20,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Apotek|59.29409|18.07964": {
+"name": "Kronans Apotek",
+"dist": 51,
+"confidence": 0.9,
+"status": "open",
+"datasets": "AllThePlaces,BrightQuery",
+"updated": "2026-11-11"
+},
+"Apotek|59.75758|18.70269": {
+"name": "Apoteket",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "Uberall,meta",
+"updated": "2026-11-09"
+},
+"Lilla Wiki Bar & Burger's|59.17196|18.17024": {
+"name": "Wiki bar/Lilla wiki bar",
+"dist": 17,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Haninges Eko Barn|59.17061|18.17676": {
+"name": "Haninges Leko Barn AB",
+"dist": 63,
+"confidence": 0.89,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Rosersbergs slottshotell|59.57423|17.84414": {
+"name": "Rosersbergs Slottshotell",
+"dist": 27,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizza Sallad Handen|59.16882|18.1441": {
+"name": "Pizzeria Handen",
+"dist": 11,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Mejram|59.29814|18.01056": {
+"name": "Restaurang Mejram",
+"dist": 13,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Asian Garden|59.29801|18.01044": {
+"name": "Asian Garden",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Västbergakällan|59.29593|18.01768": {
+"name": "Västbergakällaren",
+"dist": 13,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Västberga Grillen|59.29913|18.01609": {
+"name": "Västberga Grillen",
+"dist": 11,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Skåvsjöholm konferens & möten|59.43394|18.26118": {
+"name": "Skåvsjöholm AB",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Gustavsbergs Konsthall|59.32455|18.38326": {
+"name": "Gustavsbergs Konsthall",
+"dist": 41,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2023-07-04"
+},
+"Scandic Södertälje|59.17444|17.64431": {
+"name": "Scandic Södertälje",
+"dist": 40,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hamnkrog|59.12074|18.30631": {
+"name": "Karlslunds Hamnkrog",
+"dist": 17,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Burek Fittja|59.24749|17.86201": {
+"name": "Burek Fittja",
+"dist": 4,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Felice Café Napolitano|59.34112|18.03323": {
+"name": "Felice Cafè Napulitano",
+"dist": 23,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Kallhälls restaurang|59.4544|17.80572": {
+"name": "Direkten Kallhälls Spel",
+"dist": 13,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Restaurang Nanna Svartz|59.34867|18.02778": {
+"name": "Nanna Svartz",
+"dist": 32,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Svarta Räfven|59.34859|18.02771": {
+"name": "Restaurang Svarta Räfven",
+"dist": 15,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Café Erik Jorpes|59.34852|18.02719": {
+"name": "Café Erik Jorpes",
+"dist": 41,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Alfreds Restaurang & Café|59.21953|17.94052": {
+"name": "Alfreds Café & Restaurang",
+"dist": 19,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kastellets Bed & Breakfast|59.40383|18.35847": {
+"name": "Kastellet Bed & Breakfast",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Solsidan|59.1357|18.40303": {
+"name": "Bistro Solsidan, Dalarö",
+"dist": 23,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Kungliga Motorbåt Klubben|59.33157|18.09522": {
+"name": "Kungliga Motorbåt Klubben",
+"dist": 7,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Klintan|59.53872|18.75042": {
+"name": "Klintan",
+"dist": 60,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-09-14"
+},
+"Ljusterö Post och Café|59.52361|18.60898": {
+"name": "Pizzeria Ljusterö",
+"dist": 28,
+"confidence": 0.92,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Ljusterö Post och Café|59.52362|18.60905": {
+"name": "Pizzeria Ljusterö",
+"dist": 28,
+"confidence": 0.92,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Stora Blecktornet|59.30749|18.0851": {
+"name": "Stora Blecktornet Café Och Konferens",
+"dist": 13,
+"confidence": 0.93,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bandy Café|59.26197|18.06964": {
+"name": "Gubbängen Skridsko- och Bandyhall",
+"dist": 53,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Tiger bar|59.52144|17.90241": {
+"name": "Tiger Lounge Bar",
+"dist": 14,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Fejans Skärgårdskrog|59.74349|19.16632": {
+"name": "Fejans skärgårdskrog & vandrarhem",
+"dist": 58,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2024-07-26"
+},
+"Pizzeria Ancelo|59.36759|17.90069": {
+"name": "Ancelo Pizzeria (hemkörning)",
+"dist": 3,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Café|59.31863|18.06162": {
+"name": "Café",
+"dist": 15,
+"confidence": 0.76,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria Valentino|59.52154|17.90395": {
+"name": "Pizzeria Valentino",
+"dist": 14,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Pizza Del Mondo|59.26575|17.96332": {
+"name": "Pizza Delmondo",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Sushi by Kyoto|59.40704|17.95661": {
+"name": "Sushi By Kyoto",
+"dist": 19,
+"confidence": 0.62,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Fitness world|59.27948|17.94345": {
+"name": "Fitness World Segeltorp",
+"dist": 9,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Melanders Alvik|59.33244|17.98371": {
+"name": "Melanders Alvik",
+"dist": 9,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Asknäs Gård|59.27261|17.7495": {
+"name": "Asknäs",
+"dist": 42,
+"confidence": 0.91,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"ICA to go|59.35837|17.98089": {
+"name": "ICA To Go",
+"dist": 40,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2024-12-17"
+},
+"Grande Pizzeria|59.35452|18.00026": {
+"name": "Grande Pizzeria",
+"dist": 2,
+"confidence": 0.79,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Fritidsgården Morris|59.25337|18.07857": {
+"name": "Fritidsgården Morris",
+"dist": 9,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Kallhälls Atletklubb|59.45572|17.81006": {
+"name": "Kallhälls Atletklubb",
+"dist": 24,
+"confidence": 0.75,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Kallhälls Centrum Tandläkarpraktik|59.45426|17.80669": {
+"name": "Restaurang & Pizzeria Kallhäll",
+"dist": 62,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Trumman|59.16899|18.16834": {
+"name": "Trummans förskola",
+"dist": 47,
+"confidence": 0.46,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Folktandvården Gustavsberg|59.32617|18.39283": {
+"name": "Folktandvården Gustavsberg",
+"dist": 11,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Café Petissan|59.32616|18.1009": {
+"name": "Café Petissan",
+"dist": 12,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Prego Studenthuset|59.36239|18.05853": {
+"name": "Studenthuset",
+"dist": 10,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Factory|59.40413|17.95478": {
+"name": "The Factory",
+"dist": 25,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Örtagården|59.28016|17.9954": {
+"name": "Förskola Örtagården",
+"dist": 22,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Skogås Grill & Pizzeria|59.21779|18.15376": {
+"name": "Apoteket Skogås Centrum",
+"dist": 27,
+"confidence": 1.0,
+"status": "open",
+"datasets": "Uberall",
+"updated": "2026-11-09"
+},
+"Föreningsgården Larsberg|59.34858|18.14541": {
+"name": "Nya Föreningsgården",
+"dist": 6,
+"confidence": 0.89,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Tempo Hallstavik Skäret|60.05072|18.58829": {
+"name": "Tempo",
+"dist": 12,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Saengchan|59.28404|18.11476": {
+"name": "Saengchan Thai Wok",
+"dist": 15,
+"confidence": 0.6,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"east india|59.33682|18.0882": {
+"name": "East India",
+"dist": 8,
+"confidence": 0.89,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Hammargrillen|59.34908|17.96078": {
+"name": "Hammargrillen",
+"dist": 54,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Café Maja|59.24255|18.09133": {
+"name": "Café Maja",
+"dist": 35,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Montesoriförskolan Fredsduvan|59.14492|18.1431": {
+"name": "Montessoriskolan Fredsduvan",
+"dist": 18,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Norrtälje Grill|59.76432|18.69437": {
+"name": "Sportringen Norrtälje",
+"dist": 75,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hellas tennisklubb|59.30467|18.07032": {
+"name": "Hellas Tennisklubb",
+"dist": 19,
+"confidence": 0.98,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Wiggo|59.33421|18.03351": {
+"name": "Wiggo Wraps",
+"dist": 11,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Brandbergens bibliotek|59.17215|18.17092": {
+"name": "Brandbergens bibliotek",
+"dist": 14,
+"confidence": 0.83,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria Vita Huset|59.17191|18.17065": {
+"name": "Pizzeria Vita Huset",
+"dist": 40,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "Microsoft",
+"updated": "2024-04-04"
+},
+"Brandbergens Vandrarhem|59.17163|18.16831": {
+"name": "Brandbergens Vandrarhem",
+"dist": 9,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Silvias kök & bar|59.2746|17.90549": {
+"name": "Silvias Kök & Bar",
+"dist": 9,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Matmagasinet|59.44539|17.92368": {
+"name": "Matmagasinet",
+"dist": 7,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"itrim|59.24191|18.08996": {
+"name": "Itrim",
+"dist": 5,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Solna Sushi & Dumpling|59.36491|18.00439": {
+"name": "Sushi & Dumpling",
+"dist": 9,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Gullviva gymnasium|59.20547|17.90684": {
+"name": "Gullvivagymnasium",
+"dist": 24,
+"confidence": 0.78,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Restaurang Tullen|59.20565|17.90685": {
+"name": "Tullen Restaurang",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kanaans Bangolf & Café|59.34947|17.85779": {
+"name": "Kanaans Bangolf",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Peppino|59.50319|17.75022": {
+"name": "Pizzeria Peppino",
+"dist": 7,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Café Tessinparken|59.34311|18.09571": {
+"name": "Café Tessinparken",
+"dist": 9,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Topkapi|59.74442|18.36584": {
+"name": "Restaurang Topkapi",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Prins Henry's|59.74352|18.36569": {
+"name": "Henry's",
+"dist": 0,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Hökeriet|59.59388|18.0983": {
+"name": "Hökeriet",
+"dist": 57,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bibliotek|60.12792|18.6439": {
+"name": "Herräng bibliotek",
+"dist": 3,
+"confidence": 0.98,
+"status": "open",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Tandläkare|59.32295|18.38193": {
+"name": "Tandläkare Anders Wahlberg",
+"dist": 23,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Tandläkare|59.25704|18.02782": {
+"name": "Tandläkare Shahriar Gharibnavaz",
+"dist": 1,
+"confidence": 0.97,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Café Kvarnholmen|59.31699|18.13888": {
+"name": "Coop Kvarnholmen",
+"dist": 45,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Restaurang P|59.36346|18.02086": {
+"name": "Restaurang P",
+"dist": 17,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Restaurang Sabis Haga|59.36497|18.02063": {
+"name": "Sabis Haga",
+"dist": 41,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Robert E:S Choklad|59.34671|17.8846": {
+"name": "Robert E's Choklad",
+"dist": 8,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Johannesberg Golf & Country Club|59.73463|18.18807": {
+"name": "Johannesberg Golf",
+"dist": 53,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Löfgren Café och Deli|59.19794|18.13655": {
+"name": "Lövgrens Café & Deli",
+"dist": 16,
+"confidence": 0.38,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Aleppo Kebab|59.26912|17.92332": {
+"name": "Aleppo kebab",
+"dist": 12,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Ektorp Sushi|59.30987|18.20051": {
+"name": "Ektorp Sushi",
+"dist": 26,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Hällsboskolan|59.32913|18.0098": {
+"name": "Hällsboskolan",
+"dist": 68,
+"confidence": 0.88,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-09-14"
+},
+"Hökarängens Pizzeria|59.25698|18.07666": {
+"name": "Hökarängens Pizzeria",
+"dist": 12,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Nacka Naturskola|59.34548|18.32622": {
+"name": "Naturskola",
+"dist": 29,
+"confidence": 0.72,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Eatalia|59.34371|18.08701": {
+"name": "Eatalia",
+"dist": 2,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"IKKI Sushi|59.33942|18.09119": {
+"name": "Ikki Sushi Bar",
+"dist": 60,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Spånga Folkan (Spånga Folkets Hus)|59.37299|17.89978": {
+"name": "Spånga Folkets Hus",
+"dist": 13,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Restaurang Eskader|59.43086|18.09501": {
+"name": "Restaurang Eskader",
+"dist": 36,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Wik Inn|58.9625|17.98566": {
+"name": "Wik-Inn Marina",
+"dist": 12,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Tempo Vätö|59.8102|18.95668": {
+"name": "Tempo",
+"dist": 7,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Duduk|59.35088|18.00373": {
+"name": "Duduk Restaurang",
+"dist": 3,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kafe Kvarnudden|59.76661|19.02747": {
+"name": "Kvarnudden Café",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Roros Pizzeria Grill & Kebab|59.20623|17.59936": {
+"name": "Roros Pizzeria Grill & Kebab",
+"dist": 22,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Tigerungen|59.37631|17.93489": {
+"name": "Montessoriförskolan Tigerungen",
+"dist": 38,
+"confidence": 0.7,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Koloni|59.32439|18.10584": {
+"name": "Koloni Skansen",
+"dist": 7,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2023-07-20"
+},
+"Bra Mat|59.39514|18.05153": {
+"name": "Bra mat",
+"dist": 10,
+"confidence": 0.89,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Värmdö musteri|59.26451|18.50356": {
+"name": "Varmdo Musteri",
+"dist": 14,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Blueberry|59.33922|18.09117": {
+"name": "Blueberry Lifestyle Ab",
+"dist": 38,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"EAT by Miyabi|59.36574|18.13427": {
+"name": "Eat By Miyabi",
+"dist": 8,
+"confidence": 0.75,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Meadna|59.41608|17.91024": {
+"name": "Meadna Restaurant & Bar",
+"dist": 14,
+"confidence": 0.97,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pixel|59.35177|18.00512": {
+"name": "Lilla Pixel",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Turinge Ost & Vin|59.19433|17.4464": {
+"name": "Turinge Ost & Vin",
+"dist": 63,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"New Bowl Center|59.2999|18.07928": {
+"name": "New Bowl Center Gullmarsplan",
+"dist": 26,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Forenom|59.34968|17.98669": {
+"name": "Forenom Aparthotel Solna",
+"dist": 13,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Garros Bistro|59.33221|17.98168": {
+"name": "Bistro Garros",
+"dist": 27,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Mama Viêt|59.35928|18.00106": {
+"name": "Mama Viêt",
+"dist": 31,
+"confidence": 0.67,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Melodybox|59.29358|17.98948": {
+"name": "Melodybox",
+"dist": 11,
+"confidence": 0.89,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Ronis Pizzeria|60.05111|18.595": {
+"name": "Ronis Pizzeria",
+"dist": 11,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Vuxenutbildningscentrum|59.31178|18.05672": {
+"name": "Vuxenutbildning Stockholm",
+"dist": 1,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"SkinDoc|59.40031|18.03462": {
+"name": "Capio Skindoc Danderyd",
+"dist": 15,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Café Cul-De-Sac|59.31632|18.01637": {
+"name": "Café Cul de Sac",
+"dist": 11,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Rådmansö Bygdegård|59.76735|19.03243": {
+"name": "Rådmansö bygdegård",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Café Två Bönor|59.35842|18.08744": {
+"name": "Café Två Bönor",
+"dist": 7,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Café Middlepoint|59.40611|17.95454": {
+"name": "Middlepoint Café Kista +",
+"dist": 43,
+"confidence": 0.5,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Huddinge Tandvårdscenter|59.23661|17.98292": {
+"name": "Huddinge Tandvårdscenter",
+"dist": 2,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria Pomodoro|59.62536|17.85863": {
+"name": "Pomodoro pizzeria",
+"dist": 13,
+"confidence": 0.86,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Karlagrillen|59.3372|18.08912": {
+"name": "Karlagrillen",
+"dist": 28,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Pizzahuset|60.05085|18.59881": {
+"name": "Pizzahuset",
+"dist": 20,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Brasserie Greta|59.39778|18.08787": {
+"name": "Brasserie Greta",
+"dist": 11,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Bakom hörnet|59.29953|18.00537": {
+"name": "Bakom Hörnet",
+"dist": 7,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Sky Grill|59.64968|17.92941": {
+"name": "Sky Grill",
+"dist": 12,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Ösmo Krog|58.98271|17.90396": {
+"name": "Ösmo Krog Hb",
+"dist": 13,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Backdoor|59.29082|18.08394": {
+"name": "Club Backdoor",
+"dist": 22,
+"confidence": 0.97,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Bistro Fiesta|59.28261|17.93119": {
+"name": "Bistro Fiesta",
+"dist": 13,
+"confidence": 0.89,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Café villa Ed|59.50923|17.86648": {
+"name": "Café Villa Ed",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Biltema Café|59.49678|17.73916": {
+"name": "Biltema Kungsängen",
+"dist": 34,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Brandbergens seniorcenter|59.1718|18.1695": {
+"name": "Brandbergens Seniorcentrum",
+"dist": 29,
+"confidence": 0.83,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Berga Sushi|59.48564|18.27624": {
+"name": "Berga Sushi",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Anatolia Kolgrill|59.40953|17.92633": {
+"name": "Kolgrill",
+"dist": 33,
+"confidence": 0.79,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Boston Grill|59.29154|18.08325": {
+"name": "Boston Grill Tolv",
+"dist": 20,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Kristet center|59.36294|18.00935": {
+"name": "Kristet Center",
+"dist": 8,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Thai & Sushi|59.36863|17.90092": {
+"name": "Sombat Thai & Sushi",
+"dist": 7,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Amigos|59.40207|17.80186": {
+"name": "Amigos Pizzeria Deli Pasta",
+"dist": 38,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Wild Chili|59.40219|17.80196": {
+"name": "Wild Chili Viksjö",
+"dist": 25,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Sushi Centralen|59.34926|18.04768": {
+"name": "Sushi Centralen - Restaurang",
+"dist": 15,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Sultan Café & Bar|59.26387|18.10013": {
+"name": "Sultan Cafe & Bar",
+"dist": 11,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Husman|59.40302|17.94438": {
+"name": "Husman",
+"dist": 6,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"noodle house|59.40291|17.9438": {
+"name": "Noodle House By Pong",
+"dist": 37,
+"confidence": 0.97,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Beeg Gallery|59.3463|18.0387": {
+"name": "Berg Gallery",
+"dist": 74,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Mariehälls Pizzeria|59.36069|17.94941": {
+"name": "Mariehälls Pizzeria",
+"dist": 8,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Obsans Parklek|59.34182|18.05595": {
+"name": "Obsan",
+"dist": 73,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Galerie Nordenhake|59.3458|18.03775": {
+"name": "Galerie Nordenhake",
+"dist": 19,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-06-24"
+},
+"Cliff Barnes uteservering|59.34573|18.04743": {
+"name": "Cliff Barnes",
+"dist": 31,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria Domino|59.24656|18.08969": {
+"name": "Domino Farsta",
+"dist": 14,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-09-14"
+},
+"Xi'an Köket|59.30241|17.99427": {
+"name": "Xi'an-köket",
+"dist": 3,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Bistro Solsidan|59.13571|18.4028": {
+"name": "Bistro Solsidan, Dalarö",
+"dist": 16,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"ISOT|59.24259|18.08938": {
+"name": "ISOT Charcoal Grill & Meze",
+"dist": 27,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"La piazza|59.39793|18.08704": {
+"name": "La Piazza Djursholm",
+"dist": 6,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Lagoona|59.19617|17.58911": {
+"name": "Lagoona Restaurang & Café",
+"dist": 38,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Tandvård|59.28024|18.03371": {
+"name": "Örby Tandvård AB",
+"dist": 4,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Storvretens Grill|59.19406|17.83901": {
+"name": "Storvretens Öppna Förskola",
+"dist": 69,
+"confidence": 0.84,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Arena Pizzeria|59.32182|18.38033": {
+"name": "Arena Kolgrill and Bar",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Futuraskolan|59.34836|18.09377": {
+"name": "Futuraskolan International",
+"dist": 24,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Åby Förskola|59.13117|18.09396": {
+"name": "Åby förskola",
+"dist": 23,
+"confidence": 0.5,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Kumla herrgård|59.21663|18.19248": {
+"name": "Kumla Herrgård",
+"dist": 5,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Midsommargården|59.29893|17.99658": {
+"name": "Svennes Dansklubb Midsommargården",
+"dist": 5,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Förskolan Ebba|59.47703|17.90803": {
+"name": "Ebbas Förskola",
+"dist": 40,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Myggan|59.48335|17.89513": {
+"name": "Myggans Montessori Förskola",
+"dist": 8,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Café Spiltan|59.50576|17.98101": {
+"name": "Cafe Spiltan",
+"dist": 5,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Vendelsö vårdcentral|59.19304|18.19632": {
+"name": "Vendelsö vårdcentral",
+"dist": 25,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Kunskapsskolan|59.38634|17.88928": {
+"name": "Kunskapsskolan Spånga",
+"dist": 34,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hamburgarprinsen|59.28536|17.95613": {
+"name": "Hamburgarprinsen",
+"dist": 17,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-07-21"
+},
+"Ruci|59.43893|18.05173": {
+"name": "Ruci",
+"dist": 17,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Bredängsgrillen|59.29474|17.93457": {
+"name": "Bredängs Grill",
+"dist": 50,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Myntan|59.24772|18.06379": {
+"name": "Pizzeria Myntan",
+"dist": 3,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Skogsgläntan|59.28419|18.00985": {
+"name": "Förskolan Skogsgläntan",
+"dist": 40,
+"confidence": 0.92,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Blåsutgården|59.29026|18.08969": {
+"name": "Blåsut",
+"dist": 71,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Vigelsjö gård|59.76134|18.67049": {
+"name": "Vigelsjö gård förskola",
+"dist": 5,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Förskolan Plantan|59.28734|18.07667": {
+"name": "Musikförskolan Plantan",
+"dist": 24,
+"confidence": 0.73,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Eds förskola|59.50717|17.86874": {
+"name": "Eds Förskola",
+"dist": 28,
+"confidence": 0.83,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Montessoriförskolan Klinten|59.22698|18.19887": {
+"name": "Montessoriförskolan Klinten",
+"dist": 15,
+"confidence": 0.58,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Trollebo|59.21766|18.20282": {
+"name": "Trollebo Föräldrakooperativ",
+"dist": 24,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Pizzeria La Fleur|59.21843|18.21022": {
+"name": "Pizzeria La Fleur Ab",
+"dist": 5,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Nockebygrillen|59.32918|17.92777": {
+"name": "Nockeby Pizzeria",
+"dist": 73,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Grillholken|59.21886|17.9063": {
+"name": "Grill Holken HB",
+"dist": 12,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Energikällan|59.23695|18.19224": {
+"name": "Restaurang Nya Energikällan",
+"dist": 10,
+"confidence": 0.97,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"The Nut House|59.55123|17.92882": {
+"name": "The Nut House",
+"dist": 13,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Regnbågen|59.27338|18.07977": {
+"name": "Förskola Regnbågen",
+"dist": 11,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-12-11"
+},
+"Förskolan Regnbågen|59.28496|17.98746": {
+"name": "Montessoriförskolan Regnbågen",
+"dist": 22,
+"confidence": 0.87,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Loket|59.24005|18.22483": {
+"name": "Förskolan Loket",
+"dist": 13,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bergsholmstorpet|59.2709|18.13027": {
+"name": "Bergholmstorpet",
+"dist": 8,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Växhuset|59.48804|17.9261": {
+"name": "Förskola Växhuset",
+"dist": 5,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2026-03-11"
+},
+"Zetas trädgårdskafé|59.27614|17.92523": {
+"name": "Zetas café",
+"dist": 30,
+"confidence": 0.87,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Kulingen|59.27871|18.11474": {
+"name": "Förskolan Kulingen",
+"dist": 15,
+"confidence": 0.69,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Gula pizzeria|59.27659|18.13774": {
+"name": "Gula Pizzeria",
+"dist": 9,
+"confidence": 0.99,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Förskolan Bullerbyn|59.27213|18.07648": {
+"name": "Förskola Bullerbyn",
+"dist": 16,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-12-11"
+},
+"Skogsbo|59.31415|17.96204": {
+"name": "Skogsbo Gård Ab",
+"dist": 4,
+"confidence": 0.89,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Skogsnibble Förskola|58.98069|17.89052": {
+"name": "Skogsnibble",
+"dist": 23,
+"confidence": 0.28,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Vansta förskola|58.98674|17.89484": {
+"name": "Vansta Förskola",
+"dist": 20,
+"confidence": 0.89,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Peppes Restaurant|59.22282|18.14421": {
+"name": "Peppes Restaurant",
+"dist": 14,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Fasanen|59.17061|18.19368": {
+"name": "Förskolan Fasanen",
+"dist": 4,
+"confidence": 0.73,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bagarmossens vårdcentral|59.27638|18.13544": {
+"name": "Din Vårdcentral Bagarmossen",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Pizzeria flygbaronen|59.28134|18.42628": {
+"name": "Pizzeria Flygbaronen",
+"dist": 16,
+"confidence": 0.95,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Förskolan Grindstugan|59.33158|18.40564": {
+"name": "Grindstugans Förskola",
+"dist": 12,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Blomkulans förskola|59.32672|18.38472": {
+"name": "Förskolan Blomkulan",
+"dist": 27,
+"confidence": 0.72,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Dalstugan|59.23587|18.24107": {
+"name": "Förskola Dalstugan",
+"dist": 9,
+"confidence": 0.68,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Neglinge Pizzeria|59.28855|18.29141": {
+"name": "Neglinge Pizza",
+"dist": 50,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Förskolan Äppelgården|59.24892|18.05465": {
+"name": "Äppelgårdens förskola",
+"dist": 35,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"32 rum & kök|59.61413|17.71313": {
+"name": "32 Rum And Kök",
+"dist": 8,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Hölö förskola|59.0217|17.5431": {
+"name": "Hölö förskola",
+"dist": 23,
+"confidence": 0.79,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hölö Allaktivitetshall|59.02265|17.54315": {
+"name": "Hölö Allaktivitetshall",
+"dist": 19,
+"confidence": 0.91,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Sagoträdet|59.28093|17.99029": {
+"name": "Förskola Sagoträdet",
+"dist": 42,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Åkerögränd 5|59.27309|18.02199": {
+"name": "Förskolan Åkerögränd",
+"dist": 18,
+"confidence": 0.53,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Skansbergets förskola|59.27738|17.92559": {
+"name": "Skansbergets förskola",
+"dist": 16,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Torshäll|59.31634|18.48308": {
+"name": "Torshälls Förskola",
+"dist": 23,
+"confidence": 0.89,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Blåsippans förskola|59.32251|18.49473": {
+"name": "Blåsippans Förskola",
+"dist": 27,
+"confidence": 0.87,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Leklabbet|59.30607|18.13299": {
+"name": "Förskolan Leklabbet",
+"dist": 39,
+"confidence": 0.9,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Restaurang Millas|59.11605|18.1075": {
+"name": "Millas Krog Hb",
+"dist": 9,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Freja|58.89961|17.95102": {
+"name": "Restaurang M/S Freja",
+"dist": 32,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Skärsätragården|59.34524|18.1707": {
+"name": "Skärsätragården Fritidsgård",
+"dist": 20,
+"confidence": 0.83,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Ciao bella|59.30952|18.2836": {
+"name": "Ciao Bella",
+"dist": 11,
+"confidence": 0.89,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Krokhöjdens Grill & Pizza|59.32795|18.24782": {
+"name": "Krokhöjdens Pizzeria",
+"dist": 12,
+"confidence": 0.89,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Futurum|59.09142|17.56544": {
+"name": "Futurum",
+"dist": 35,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Dagsvärmaren|59.24416|18.02509": {
+"name": "Dagsvärmaren Förskola",
+"dist": 15,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Björkbacken|59.37693|17.87369": {
+"name": "Björkbackens Förskola",
+"dist": 29,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Frasses|59.76801|18.68898": {
+"name": "Frasses Norrtälje",
+"dist": 7,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Harspåret|59.3777|17.89103": {
+"name": "Förskolan Harspåret",
+"dist": 20,
+"confidence": 0.75,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Lär|59.32065|18.40511": {
+"name": "Förskolan Lär",
+"dist": 2,
+"confidence": 1.0,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Montessorieförskolan Svanen|59.27403|18.16973": {
+"name": "Montessoriförskolan Svanen",
+"dist": 8,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Solängens förskola|59.26957|18.18034": {
+"name": "Solängen Förskola",
+"dist": 11,
+"confidence": 0.88,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Nykrog|59.26692|17.77693": {
+"name": "Nykrog",
+"dist": 20,
+"confidence": 0.88,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Sjötorpsskolan|59.21249|18.1514": {
+"name": "Sjötorpsskolan",
+"dist": 33,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hembygdsgården|59.51862|17.89516": {
+"name": "Hembygdsgården Upplands Väsby",
+"dist": 67,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Blomstermåla|59.34804|17.90005": {
+"name": "Blomstermåla Förskola",
+"dist": 33,
+"confidence": 0.91,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Eklunda|59.31273|18.23324": {
+"name": "Eklunda Förskola",
+"dist": 18,
+"confidence": 0.81,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Hökarbodens förskola|59.41098|17.95844": {
+"name": "Hökarbodens Förskola",
+"dist": 22,
+"confidence": 0.73,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Giraffen|59.37489|17.82012": {
+"name": "Förskola Giraffen",
+"dist": 20,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Älgen|59.38827|17.80554": {
+"name": "Förskolan Älgen Hässelby",
+"dist": 10,
+"confidence": 0.8,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Sjöfågeln|59.37321|17.80817": {
+"name": "Förskola Sjöfågeln",
+"dist": 29,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Solens förskola|59.38611|17.84579": {
+"name": "Solens Förskola",
+"dist": 36,
+"confidence": 0.98,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Ljusglimten|59.27953|18.13961": {
+"name": "Förskola Ljusglimten",
+"dist": 68,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-12-11"
+},
+"Förskolan Fridhem|59.24562|17.98635": {
+"name": "Förskolan Fridhem",
+"dist": 67,
+"confidence": 0.7,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Solhemsängens skola|59.38582|17.88715": {
+"name": "Solhemsängens skola",
+"dist": 9,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Förskolan Morellen|59.19538|17.65207": {
+"name": "Förskolan Morellen",
+"dist": 30,
+"confidence": 0.8,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Marielunds förskola|59.4653|18.05224": {
+"name": "Marielunds Förskola",
+"dist": 13,
+"confidence": 0.76,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Galaxen|59.20101|17.76511": {
+"name": "Förskolan Galaxen",
+"dist": 40,
+"confidence": 0.91,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Vindivil|59.38485|17.81533": {
+"name": "Förskolan Vindivil AB",
+"dist": 20,
+"confidence": 0.94,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-10-12"
+},
+"Solsidans skola|59.26775|18.29745": {
+"name": "Solsidans Skola",
+"dist": 27,
+"confidence": 0.42,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Strandrågen|59.37638|17.80014": {
+"name": "Förskolan Strandrågen",
+"dist": 10,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-12-11"
+},
+"Arlanda Hotellby|59.6209|17.87359": {
+"name": "Best Western Arlanda Hotellby",
+"dist": 14,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Förskolan AB Zebror|59.21817|18.15922": {
+"name": "Förskolan AB Zebror",
+"dist": 26,
+"confidence": 0.67,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Rickardsvik|59.21857|18.15882": {
+"name": "Rickardsviksparken",
+"dist": 7,
+"confidence": 0.96,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"davidathome|59.37405|18.08802": {
+"name": "Davidathome",
+"dist": 4,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Hemsö|59.13712|18.13421": {
+"name": "Hemsö förskola",
+"dist": 27,
+"confidence": 0.9,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Almdungens förskola|59.25654|18.17959": {
+"name": "Pysslingen Förskolor - Almdungens förskola",
+"dist": 23,
+"confidence": 0.78,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Kullerbyttan förskola|59.38667|17.8518": {
+"name": "Förskolan Kullerbyttan",
+"dist": 52,
+"confidence": 0.74,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskola Ulvsunda Slottsväg 19|59.33623|17.96857": {
+"name": "Förskola Ulvsunda Slottsväg 19",
+"dist": 17,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2025-12-11"
+},
+"Förskolan Björksätravägen 53|59.28507|17.9131": {
+"name": "Förskolan Björksätravägen parkering",
+"dist": 71,
+"confidence": 0.9,
+"status": "open",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Slottsparkens förskola|59.24156|17.30287": {
+"name": "Slottsparkens Förskola Nykvarn",
+"dist": 11,
+"confidence": 0.86,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-09-14"
+},
+"Östnora Camping|59.05388|18.05664": {
+"name": "Östnora Camping",
+"dist": 43,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "Microsoft",
+"updated": "2022-05-28"
+},
+"Gribby förskola|59.45635|18.09071": {
+"name": "Gribby Förskola",
+"dist": 33,
+"confidence": 0.97,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Skogsbackens förskola|59.4653|18.07989": {
+"name": "Skogsbackens Förskola",
+"dist": 32,
+"confidence": 0.97,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Hästängens förskola|59.45143|18.10364": {
+"name": "Hästängens förskola",
+"dist": 23,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Rödkulla Förskola|59.27432|17.97027": {
+"name": "Rödkulla förskola",
+"dist": 20,
+"confidence": 0.92,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskola Ekudden|59.28751|17.80671": {
+"name": "Ekuddens förskola",
+"dist": 38,
+"confidence": 0.84,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Sushistugan|59.20502|18.19796": {
+"name": "Sushistugan",
+"dist": 28,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Ametisten Förskola|59.1968|17.8431": {
+"name": "Förskolan Ametisten",
+"dist": 64,
+"confidence": 0.89,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Bredängs allé 46|59.29161|17.93107": {
+"name": "Förskolan Bredängs Allé parkering",
+"dist": 36,
+"confidence": 0.9,
+"status": "open",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Förskolan Bredängstorget 29|59.29382|17.93435": {
+"name": "Förskolan Bredängstorget 29",
+"dist": 18,
+"confidence": 0.81,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Visätraskolan|59.21535|17.94822": {
+"name": "Visättraskolan",
+"dist": 64,
+"confidence": 0.99,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Greken|59.19823|17.43557": {
+"name": "Greken",
+"dist": 16,
+"confidence": 0.37,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Restaurang Jungfrusund|59.27462|17.8483": {
+"name": "Restaurang Jungfrusund",
+"dist": 10,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "Foursquare",
+"updated": "2026-02-07"
+},
+"Lekplatsvägen|59.36653|17.96744": {
+"name": "Lekplatsvägens Förskola",
+"dist": 20,
+"confidence": 0.95,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Förskolan Våga Vilja|59.2659|17.9764": {
+"name": "Förskolan Våga Vilja",
+"dist": 31,
+"confidence": 0.9,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Traktor förskola|59.4096|17.80297": {
+"name": "Traktorns förskola",
+"dist": 57,
+"confidence": 0.77,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Mockasinen Solbergaskolan|59.29014|18.00602": {
+"name": "Solbergaskolan",
+"dist": 10,
+"confidence": 1.0,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Ramsmora Varv & Marina|59.46061|18.57175": {
+"name": "Ramsmora Varv & Marina",
+"dist": 70,
+"confidence": 0.85,
+"status": "okänd",
+"datasets": "Microsoft",
+"updated": "2024-05-14"
+},
+"Stäket Marina|59.48951|17.79672": {
+"name": "Stäket Marina AB",
+"dist": 29,
+"confidence": 0.71,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+},
+"Skälby Pizzeria|59.38648|17.83706": {
+"name": "Skälby Pizzeria",
+"dist": 12,
+"confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Årsta havsbads Grillen|59.08271|18.17341": {
+"name": "Årsta Havsbads Grillen",
+"dist": 13,
+"confidence": 0.83,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-09-14"
+},
+"Källtorps trädgårds Café|59.28722|18.17328": {
+"name": "Källtorps Trädgård",
+"dist": 9,
+"confidence": 0.96,
+"status": "okänd",
+"datasets": "meta",
+"updated": "2026-11-02"
+}
+}

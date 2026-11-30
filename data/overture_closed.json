@@ -1,0 +1,586 @@
+{
+"Handelsbanken|59.34865|18.10101": {
+"name": "Handelsbanken",
+"dist": 9,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Handelsbanken|59.33274|17.98262": {
+"name": "Handelsbanken",
+"dist": 13,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"SEB|59.29426|18.08036": {
+"name": "SEB",
+"dist": 15,
+"confidence": 0.98,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Apotek Hjärtat|59.23811|17.84552": {
+"name": "Apotek Hjärtat",
+"dist": 14,
+"confidence": 0.99,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Tanka-Åkersberga|59.48165|18.28068": {
+"name": "Tanka",
+"dist": 6,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Sibylla|59.53211|18.07966": {
+"name": "Sibylla",
+"dist": 3,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Nordea|59.42299|17.83515": {
+"name": "Nordea",
+"dist": 10,
+"confidence": 0.91,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Gnarly|59.33124|18.02728": {
+"name": "Gnarly Burger And Grill Fridhemsplan",
+"dist": 4,
+"confidence": 0.89,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Wok & Sushi|59.31737|18.05151": {
+"name": "Xing Long Sushi&wok",
+"dist": 5,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Café Gott & Gulligt|59.50403|17.81296": {
+"name": "Cafe Gott Och Gulligt",
+"dist": 61,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kasper|59.33056|18.0597": {
+"name": "Kasper Restaurang & Bar",
+"dist": 8,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Jerusalem kebab|59.62816|17.86104": {
+"name": "Jerusalem Kebab",
+"dist": 13,
+"confidence": 0.93,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"7-Eleven|59.65142|17.93109": {
+"name": "7-Eleven",
+"dist": 24,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Indian Curry House|59.32943|18.0436": {
+"name": "Indian Curry House",
+"dist": 8,
+"confidence": 0.89,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Senshi Sushibar|59.33114|18.03018": {
+"name": "Senshi Sushibar",
+"dist": 8,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Sankt Görans Grillen|59.33757|18.01607": {
+"name": "S:t Görans Grillen",
+"dist": 0,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Södra hörnan|59.31374|18.06484": {
+"name": "Södra Hörnan",
+"dist": 12,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Östberga pizza & grill|59.28878|18.03322": {
+"name": "Östberga Pizza & Grill",
+"dist": 10,
+"confidence": 0.82,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Sushi Yama|59.3141|18.07117": {
+"name": "Sushi Yama",
+"dist": 10,
+"confidence": 0.98,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Sushi Yama|59.2437|18.23077": {
+"name": "Sushi Yama",
+"dist": 43,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Sushi Yama|59.47986|18.29936": {
+"name": "Sushi Yama",
+"dist": 7,
+"confidence": 0.98,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Sushi Yama|59.3536|17.95708": {
+"name": "Sushi Yama",
+"dist": 18,
+"confidence": 0.98,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"JP café|59.40256|17.9511": {
+"name": "Jp Café & Catering Ab",
+"dist": 4,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Shun Xin|59.34553|18.05884": {
+"name": "Shun Xin Wok",
+"dist": 3,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Touch of Bombay|59.48132|18.29959": {
+"name": "Touch Of Bombay",
+"dist": 6,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Dignity|59.33515|17.96872": {
+"name": "Restaurang Dignity",
+"dist": 11,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Djuret|59.32442|18.06781": {
+"name": "Bakfickan Djuret",
+"dist": 6,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Joe & The Juice|59.648|17.92488": {
+"name": "Joe & The Juice",
+"dist": 28,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
+"Falstaff|59.34133|18.11342": {
+"name": "Stekhuset Falstaff",
+"dist": 5,
+"confidence": 0.97,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Florabaren|59.33812|18.06865": {
+"name": "Florabaren Stockholm",
+"dist": 20,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Koja|59.33856|18.067": {
+"name": "Koja Bar",
+"dist": 14,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Vätö sushi & wok|59.81043|18.89421": {
+"name": "Vätö Sushi & Wok",
+"dist": 12,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Cinnamon Kitchen|59.30469|18.11322": {
+"name": "Cinnamon Kitchen",
+"dist": 10,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Isas Spis|59.40219|17.95038": {
+"name": "Isas Spis",
+"dist": 24,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Hammarby sjöstads Husläkare|59.30428|18.09364": {
+"name": "Hammarby Sjöstads Husläkare",
+"dist": 26,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Marco's|59.34428|18.03366": {
+"name": "Restaurang Marco's",
+"dist": 2,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Mr Bowl|59.31027|18.05847": {
+"name": "Mr. Bowl",
+"dist": 52,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Maharajah|59.32869|18.04625": {
+"name": "Restaurang Maharajah",
+"dist": 17,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Island Hoppers|59.30556|17.98265": {
+"name": "Island Hoppers",
+"dist": 4,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Grisslinge Båtsällskap|59.31302|18.44558": {
+"name": "Grisslinge Båtsällskap",
+"dist": 37,
+"confidence": 0.99,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Kagges|59.32337|18.0695": {
+"name": "Kagges",
+"dist": 5,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Hemköp Saltsjö-boo Lännersta|59.3145|18.2595": {
+"name": "Hemköp",
+"dist": 19,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Jungle Juice Bar|59.37074|18.0039": {
+"name": "Jungle Juice Bar",
+"dist": 37,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Nattsvart verkstad|59.26205|18.05727": {
+"name": "Nattsvart Verkstad",
+"dist": 14,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Waipo|59.31426|18.07146": {
+"name": "Waipo South",
+"dist": 46,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"La Barra|59.33386|18.07113": {
+"name": "La Barra",
+"dist": 5,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Changemaker Educations|59.30129|18.10346": {
+"name": "Changemaker Educations Ab",
+"dist": 64,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Taki's thai kitchen|59.81083|18.89303": {
+"name": "Taki's Thai Kitchen",
+"dist": 6,
+"confidence": 0.91,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Nila Indisk restaurang|59.19741|17.79919": {
+"name": "Nila Uttran Indisk Restaurang",
+"dist": 14,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Ericofood|59.40495|17.95329": {
+"name": "Ericofood",
+"dist": 31,
+"confidence": 0.94,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Lovise|59.19432|17.62459": {
+"name": "Lovise Bar & Kök",
+"dist": 11,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Subeki Sushi|59.25612|18.08335": {
+"name": "Subeki Sushi",
+"dist": 11,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Danshe Hostel|59.28542|17.92015": {
+"name": "Danshe Hostel",
+"dist": 6,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Capio Vårdcentral Barnavårdcentral|59.27622|17.88985": {
+"name": "Capio",
+"dist": 28,
+"confidence": 0.98,
+"status": "permanently_closed",
+"datasets": "PinMeTo",
+"updated": "2026-11-09"
+},
+"Kebab Huset|59.27683|17.90698": {
+"name": "Kebab Huset",
+"dist": 35,
+"confidence": 0.99,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Hi Lua|59.33957|18.00555": {
+"name": "Hi Lúa",
+"dist": 3,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Farsta Husläkarmottagning|59.24271|18.08969": {
+"name": "Farsta Husläkarmottagning",
+"dist": 14,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Eat Greenii|59.24255|18.09262": {
+"name": "Eatgreenii",
+"dist": 2,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Maritza Fixar|59.28025|18.01304": {
+"name": "Maritza Fixar Medicinsk Fotvård",
+"dist": 6,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Cleopatra|59.34411|18.16895": {
+"name": "Restaurang Cleopatra",
+"dist": 12,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Dropin|59.5169|17.90103": {
+"name": "Pizzeria Dropin",
+"dist": 6,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Gous Garden|59.29283|18.08935": {
+"name": "Restaurang Gous Garden",
+"dist": 9,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Café Atlantique|59.34031|18.06326": {
+"name": "Café Atlantique",
+"dist": 3,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Damaskus Grill|59.33569|18.06339": {
+"name": "Damaskus Grill (in The Subway)",
+"dist": 39,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Sparbankshallen|59.74831|18.35432": {
+"name": "Sparbankshallen",
+"dist": 40,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Möjaström Gästhamn|59.40607|18.87139": {
+"name": "Gästhamn Möja Ström",
+"dist": 67,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Josefins Glass & Café|59.32536|18.02081": {
+"name": "Josefins Glass Och Café",
+"dist": 42,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Stureplans Vårdcentral|59.33495|18.07476": {
+"name": "Stureplans Vårdcentral",
+"dist": 6,
+"confidence": 0.99,
+"status": "permanently_closed",
+"datasets": "BrightQuery,PinMeTo",
+"updated": "2026-11-11"
+},
+"Hedvig Eleonora kyrka|59.33526|18.08037": {
+"name": "Hedvig Eleonora kyrka",
+"dist": 2,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Söderhallarna|59.3144|18.07095": {
+"name": "Söderhallarna",
+"dist": 29,
+"confidence": 0.99,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Bredängs Vandrarhem|59.29464|17.92494": {
+"name": "Bredängs Vandrarhem",
+"dist": 11,
+"confidence": 0.5,
+"status": "permanently_closed",
+"datasets": "BrightQuery",
+"updated": "2026-11-11"
+},
+"Kungsträdgårdens isbana|59.33144|18.07133": {
+"name": "Kungsträdgården",
+"dist": 13,
+"confidence": 0.98,
+"status": "permanently_closed",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Förskolan Färjan|59.34169|17.90696": {
+"name": "Förskola Färjan",
+"dist": 33,
+"confidence": 1.0,
+"status": "permanently_closed",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+}
+}

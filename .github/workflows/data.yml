@@ -1,0 +1,83 @@
+# Uppdaterar datan automatiskt och publicerar om testbänken om något ändrats.
+#  - Varje natt: hållplatser från SL:s GTFS Regional (kräver secret TL = Trafiklab-nyckel för statisk GTFS Regional)
+#  - Söndagar (eller manuellt med "full"): även kommungränser, adresser och POI från OpenStreetMap
+#    samt POI-kontrollen mot Overture Maps och Skolverket (~40 min)
+name: Uppdatera data
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # varje natt (UTC)
+    - cron: "43 2 * * 0"   # söndagar: full uppdatering
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Kör även OSM, adresser och POI-kontroll (~40 min)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TRAFIKLAB_KEY: ${{ secrets.TL }}
+      FULL: ${{ github.event.schedule == '43 2 * * 0' || inputs.full == true }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r pipeline/requirements.txt
+
+      - name: Hållplatser (GTFS Regional)
+        run: |
+          test -n "$TRAFIKLAB_KEY" || { echo "::error::Secret TL saknas"; exit 1; }
+          python pipeline/build_index.py --download
+          python pipeline/export_web.py
+
+      - name: OSM, adresser och POI
+        if: env.FULL == 'true'
+        run: |
+          mkdir -p work
+          curl -fsSL -o work/sweden.pbf https://download.geofabrik.de/europe/sweden-latest.osm.pbf
+          python pipeline/extract_kommuner.py;  rm -f work/*.idx
+          python pipeline/build_index.py --gtfs work/sl.zip   # kommun på hållplatser med nya gränser
+          python pipeline/export_web.py
+          python pipeline/extract_osm.py;       rm -f work/*.idx
+          python pipeline/build_osm.py
+          python pipeline/poi_quality.py;       rm -f work/*.idx
+          python pipeline/gallra_poi.py
+          python pipeline/poi_neighbourhood.py; rm -f work/*.idx
+          python pipeline/overture_fetch.py
+          python pipeline/skolverket_match.py
+          python pipeline/match_overture.py
+          python pipeline/verify_poi.py
+
+      - name: Testsviten
+        run: npm test
+
+      - name: Committa och publicera om datan ändrats
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web data
+          if git diff --cached --quiet; then echo "Ingen ändring i datan"; exit 0; fi
+          git commit -m "Data uppdaterad $(date -u +%Y-%m-%d)"
+          git push
+          # push med GITHUB_TOKEN startar inte andra workflows, så Pages startas uttryckligen
+          gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"

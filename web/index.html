@@ -127,10 +127,8 @@ code{font-size:.92em}.howto li{margin:4px 0}
 
 <section class="band" aria-labelledby="t-h"><div class="card">
   <h2 id="t-h">Testsvit</h2>
-  <p class="howto">En rad per fall: <b>sökning =&gt; förväntad förstaträff</b>. Rätt om den förväntade platsen hamnar först. Raderna sparas i din webbläsare.</p>
+  <p class="howto">Varje fall är en sökning och den plats som ska komma först. Testsviten körs automatiskt när sidan laddas. Fallen ligger i <code>web/tests.txt</code> i repot och körs även vid varje publicering.</p>
   <div class="tgrid">
-    <div><textarea id="tests" aria-label="Testfall"></textarea>
-      <p style="display:flex;gap:10px;flex-wrap:wrap"><button id="run">Kör testsviten</button><button id="reset" class="sec">Återställ exempel</button></p></div>
     <div><p class="sum" id="tsum"></p><div class="scroll"><table id="tres" hidden><thead><tr><th>Sökning</th><th>Förväntat</th><th>Fick</th><th>Plats</th><th class="n">ms</th></tr></thead><tbody></tbody></table></div></div>
   </div>
 </div></section>
@@ -188,8 +186,6 @@ code{font-size:.92em}.howto li{margin:4px 0}
 const BITS = [["metro",1,"T","tunnelbana"],["train",2,"J","pendeltåg/tåg"],["tram",4,"Spv","spårväg/lokalbana"],["ferry",8,"Båt","båt"],["bus",16,"B","buss"],["other",32,"?","övrigt"]];
 const LONG = Object.fromEntries(BITS.map(b => [b[0], b[3]])), SHORT = Object.fromEntries(BITS.map(b => [b[0], b[2]]));
 let DEFAULT_TESTS = "";
-const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } },
-                set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
 const $ = id => document.getElementById(id);
 const q = $("q"), lb = $("lb"), status = $("status"), detail = $("detail");
@@ -298,13 +294,8 @@ const cfg = () => {
 for (const id of ["tStop", "tPoi", "tAdr", "pPoi", "pAdr"]) $(id).addEventListener("input", cfg);
 
 // testsvit
-const testsEl = $("tests");
-testsEl.value = store.get("tah-tests-v8", DEFAULT_TESTS);
-testsEl.addEventListener("input", () => store.set("tah-tests-v8", testsEl.value));
-$("reset").addEventListener("click", () => { testsEl.value = DEFAULT_TESTS; store.set("tah-tests-v8", DEFAULT_TESTS); runTests(); });
-$("run").addEventListener("click", runTests);
 function runTests() {
-  const cases = testsEl.value.split("\n").map(l => l.split("=>").map(s => s.trim())).filter(c => c[0]);
+  const cases = DEFAULT_TESTS.split("\n").map(l => l.split("=>").map(s => s.trim())).filter(c => c[0]);
   let pass = 0; const times = [];
   const rows = cases.map(([query, exp]) => {
     const t = performance.now(); const r = index.search(query, 20); const ms = performance.now() - t; times.push(ms);
@@ -326,7 +317,6 @@ Promise.all([getJson("places.json"), getJson("pois.json"), getJson("streets.json
   if (!rows.length) throw new Error("places.json saknas");
   records = decodeData(rows, pois, streets);
   DEFAULT_TESTS = tests.split("\n").filter(l => l.trim() && !l.startsWith("#")).join("\n");
-  if (!testsEl.value.trim()) testsEl.value = DEFAULT_TESTS;
   const ms = buildIndex(aliases);
   const c = index.counts, n = x => (x || 0).toLocaleString("sv-SE");
   $("meta").textContent = `${n(c.stop)} hållplatser (SL GTFS Regional 30 nov 2026)` + (c.poi ? ` · ${n(c.poi)} platser` : "") + (c.street ? ` · ${n(c.street)} gator` : "") + (c.poi || c.street ? " (© OpenStreetMap-bidragsgivare, ODbL)" : "") + ` · index byggt på ${ms} ms · allt körs i webbläsaren`;

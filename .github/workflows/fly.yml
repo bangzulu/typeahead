@@ -1,5 +1,5 @@
 # Deployar API:t + testbänken till Fly.io vid varje push till main (efter att testsviten gått igenom).
-# Kräver repository secret FLY_API_TOKEN (fly tokens create deploy -a <app>). Saknas den hoppas deployen över.
+# Kräver repository secret FLY (Fly-nyckel; en organisationsnyckel kan även skapa appen första gången). Saknas den hoppas deployen över.
 name: Fly
 
 on:
@@ -15,7 +15,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      FLY_API_TOKEN: ${{ secrets.FLY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,10 +25,15 @@ jobs:
       - name: Kontrollera nyckel
         id: key
         run: |
-          if [ -z "$FLY_API_TOKEN" ]; then echo "::warning::Secret FLY_API_TOKEN saknas – deploy hoppas över"; echo "ok=false" >> "$GITHUB_OUTPUT"
+          if [ -z "$FLY_API_TOKEN" ]; then echo "::warning::Secret FLY saknas – deploy hoppas över"; echo "ok=false" >> "$GITHUB_OUTPUT"
           else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
       - uses: superfly/flyctl-actions/setup-flyctl@master
         if: steps.key.outputs.ok == 'true'
+      - name: Skapa appen om den saknas
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          APP=$(sed -n 's/^app = "\(.*\)"/\1/p' fly.toml)
+          flyctl status --app "$APP" >/dev/null 2>&1 || flyctl apps create "$APP" --org personal
       - name: Deploy
         if: steps.key.outputs.ok == 'true'
         run: flyctl deploy --remote-only

@@ -34,14 +34,9 @@ Pages är gratis för publika repon. För privata repon krävs GitHub Pro, och s
 
 ### Fly.io (API + testbänk)
 
-Deployas automatiskt av `.github/workflows/fly.yml` vid varje push till `main`. Engångsinställning:
-
-```bash
-fly apps create typeahead-bangzulu                  # namnet i fly.toml
-fly tokens create deploy -a typeahead-bangzulu      # kopiera nyckeln
-```
-
-Lägg nyckeln som repository secret **`FLY_API_TOKEN`** (Settings → Secrets and variables → Actions).
+Deployas automatiskt av `.github/workflows/fly.yml` vid varje push till `main`. Kräver repository secret **`FLY`**
+(Settings → Secrets and variables → Actions) med en Fly-organisationsnyckel (`fly tokens create org`).
+Appen (`app` i `fly.toml`) skapas automatiskt första gången.
 
 `fly.toml` kör i Stockholm (`arn`), stänger av maskinen när den inte används och startar den vid nästa anrop
 (första anropet efter vila tar några sekunder). Indexet använder ~220 MB, så maskinen har 512 MB.

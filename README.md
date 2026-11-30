@@ -1,9 +1,9 @@
 # Platsuppslag – testbänk och typeahead-API
 
-**Testbänk:** https://bangzulu.github.io/typeahead/ · **API:** https://typeahead-bangzulu.fly.dev/api/places?q=skärh
+**Testbänk:** https://platsuppslag.fly.dev/ · **API:** https://platsuppslag.fly.dev/api/places?q=skärh
 
 Prototyp för platsuppslag (typeahead) som på sl.se: hållplatser, adresser och platser (POI) i Stockholms län.
-Sökmotorn (`web/search.js`) körs i ett litet Node-API på Fly, och testbänken anropar API:t.
+Sökmotorn (`web/search.js`) körs i ett litet Node-API på Fly, som också serverar testbänken.
 
 - **Testbänk** (`web/`): sökfält, poängfördelning per träff, testsvit och beskrivning av rankningen. API-adressen står i `web/config.json`
   (lokalt på `localhost` används samma server).
@@ -21,18 +21,7 @@ npm test           # testsviten i web/tests.txt mot sökmotorn
 
 ## Publicera
 
-### GitHub Pages (bara testbänken, statisk)
-
-```bash
-git init && git add . && git commit -m "Platsuppslag: testbänk och API"
-gh repo create typeahead --public --source . --push
-```
-
-Slå sedan på **Settings → Pages → Source: GitHub Actions**. Workflowen `.github/workflows/pages.yml`
-kör testerna och publicerar `web/` vid varje push till `main`.
-Pages är gratis för publika repon. För privata repon krävs GitHub Pro, och sidan blir publik ändå.
-
-### Fly.io (API + testbänk)
+### Fly.io (testbänk + API)
 
 Deployas automatiskt av `.github/workflows/fly.yml` vid varje push till `main`. Kräver repository secret **`FLY`**
 (Settings → Secrets and variables → Actions) med en Fly-organisationsnyckel (`fly tokens create org`).
@@ -83,7 +72,7 @@ Par av hållplatser som ska räknas som samma station läggs i `pipeline/same_st
 ### Automatiskt (GitHub Actions)
 
 `.github/workflows/data.yml` uppdaterar hållplatserna varje natt och allt (OSM, adresser, POI-kontroll) på söndagar,
-kör testsviten och committar bara om datan ändrats. Därefter publiceras Pages om.
+kör testsviten och committar bara om datan ändrats. Därefter deployas Fly om.
 Kräver repository secret **`TL`** med en Trafiklab-nyckel för statisk GTFS Regional.
 Kör manuellt under **Actions → Uppdatera data → Run workflow** (kryssa i *full* för allt).
 

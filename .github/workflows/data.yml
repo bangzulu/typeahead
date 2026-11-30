@@ -1,4 +1,4 @@
-# Uppdaterar datan automatiskt och publicerar om testbänken (Pages) och API:t (Fly) om något ändrats.
+# Uppdaterar datan automatiskt och deployar om testbänken och API:t (Fly) om något ändrats.
 #  - Varje natt: hållplatser från SL:s GTFS Regional (kräver secret TL = Trafiklab-nyckel för statisk GTFS Regional)
 #  - Söndagar (eller manuellt med "full"): även kommungränser, adresser och POI från OpenStreetMap
 #    samt POI-kontrollen mot Overture Maps och Skolverket (~40 min)
@@ -79,6 +79,5 @@ jobs:
           if git diff --cached --quiet; then echo "Ingen ändring i datan"; exit 0; fi
           git commit -m "Data uppdaterad $(date -u +%Y-%m-%d)"
           git push
-          # push med GITHUB_TOKEN startar inte andra workflows, så Pages startas uttryckligen
-          gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"
+          # push med GITHUB_TOKEN startar inte andra workflows, så Fly-deployen startas uttryckligen
           gh workflow run fly.yml --ref "${GITHUB_REF_NAME}"

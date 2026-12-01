@@ -2,90 +2,101 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platsuppslag – testbänk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-/* VOICE: arbetsverktyg i SL-webbens formspråk – lugnt, tydligt, tillgängligt
-   IDEA: sökrutan "Vart vill du åka?" på sl.se: vitt formulärkort på ljusgrå botten under ett blått band
-   PICTURE: själva sökfältet med träfflistan
-   COLOUR and TYPE: SL-blå #007BB5, mörk #20252C/#12151A, grå #F1F2F3/#D8DADC/#4C5157; systemets sans-serif
-   LAYOUT: blått huvudband, sökkort + detaljkort, testsvit och alias som kort nedanför */
-:root{color-scheme:light dark;
- --blue:#007BB5;--blue-d:#006699;--blue-l:#29A3E0;
- --bg:light-dark(#F1F2F3,#12151A);--card:light-dark(#FFFFFF,#20252C);--ink:light-dark(#000000,#FFFFFF);
- --mute:light-dark(#4C5157,#C1C2C6);--line:light-dark(#D8DADC,#3A4048);--field:light-dark(#73777D,#8A8F96);
- --act:var(--blue);--act-ink:#fff;--ok:light-dark(#197E50,#5CC28F);--bad:light-dark(#C4161C,#FF7A7F);
- --icon-bg:light-dark(#000,#fff);--icon-fg:light-dark(#fff,#000)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* SL-stil, mörkt läge: sida #12151a, yta #20252c, text #f1f2f3, länkar #92cff3, CTA #29a3e0, sidhuvud #0d405e, toppfält #0b0d10.
+   Typsnitt Instrument Sans som ersättning för SL Gothic. Radie 4 px, 2 px ramar, minst 44 px klickytor. */
+:root{color-scheme:dark;
+ /* SL-stil, mörkt läge (egen design – sl.se saknar mörkt läge; WCAG AA) */
+ --page:#12151a;--section:#191d23;--surface:#20252c;--topbar:#0b0d10;--header:#0d405e;
+ --text:#f1f2f3;--text-muted:#c1c2c6;--link:#92cff3;--cta:#29a3e0;--cta-ink:#12151a;
+ --border:#4c5157;--field-border:#8a8f96;--focus:#29a3e0;
+ /* aliaser som resten av sidan använder */
+ --bg:var(--page);--card:var(--surface);--ink:var(--text);--mute:var(--text-muted);--line:#3a4048;--field:var(--field-border);
+ --blue:#007bb5;--blue-d:var(--header);--blue-l:var(--cta);--act:var(--header);--act-ink:var(--text);
+ --ok:#5cc28f;--bad:#ff7a7f;
+ /* typografi: SL Gothic om den finns, annars Instrument Sans kalibrerad (vikt 450 text / 625 fet, storlek 87 %/89 %) */
+ --font:"SL Gothic","Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs-body:clamp(13.92px, calc(13.2px + 0.1933vw), 15.66px);   /* 16→18 px × 0,87 */
+ --lh-body:clamp(24px, calc(22.33px + 0.4444vw), 28px);        /* 24→28 px */
+ --fs-small:13.5px;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
-a{color:light-dark(var(--blue-d),var(--blue-l))}
-.top{background:var(--blue);color:#fff}
-.top .in{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 26px}
-h1{font-weight:700;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
-.top .meta{color:#fff;opacity:.92;margin:8px 0 0;font-size:15px}
-h2{font-weight:700;font-size:24px;margin:0 0 6px}
-.band{padding:clamp(20px,3vw,36px) max(5vw,16px);max-width:1240px;margin:0 auto}
-.card{background:var(--card);border-radius:4px;padding:clamp(18px,2.5vw,28px);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 var(--fs-body)/var(--lh-body) var(--font);overflow-x:clip}
+strong,b,mark{font-weight:625}
+.topbar{background:var(--topbar);color:var(--text-muted);font-size:var(--fs-small)}
+.topbar .in{max-width:1200px;margin:0 auto;padding:6px max(5vw,16px)}
+a{color:var(--link)}
+.top{background:var(--header);color:var(--text)}
+.top .in{max-width:1200px;margin:0 auto;padding:22px max(5vw,16px) 26px}
+h1{font-weight:625;font-size:clamp(30.26px, calc(26.7px + 0.949vw), 40.94px);line-height:clamp(38px, calc(33px + 1.333vw), 50px);margin:0;text-wrap:balance}   /* heading-l 34→46 × 0,89 */
+.top .meta{color:var(--text);opacity:.92;margin:8px 0 0;font-size:var(--fs-small)}
+h2{font-weight:625;font-size:clamp(21.36px, calc(20.77px + 0.1582vw), 23.14px);line-height:clamp(28px, calc(27.17px + 0.2222vw), 30px);margin:0 0 8px}   /* heading-s 24→26 × 0,89 */
+.band{padding:clamp(16px,3vw,32px) max(5vw,16px);max-width:1200px;margin:0 auto}
+.card{background:var(--card);border-radius:4px;padding:clamp(16px,2.5vw,32px)}
 .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);align-items:start}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-label.big{display:block;font-weight:700;margin-bottom:6px}
+label.big{display:block;font-weight:625;margin-bottom:6px}
 .wrap{position:relative}
-#q{width:100%;font:17px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:12px 14px;min-height:48px;border:1px solid var(--field);border-radius:4px;background:var(--card);color:var(--ink)}
-#q:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-#lb{list-style:none;margin:0;padding:0;border:1px solid var(--field);border-top:0;border-radius:0 0 4px 4px;overflow:hidden;background:var(--card);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+#q{width:100%;font:450 calc(18px * .87) var(--font);padding:12px 14px;min-height:48px;border:2px solid var(--field);border-radius:4px;background:var(--page);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+#lb{list-style:none;margin:0;padding:0;border:2px solid var(--field);border-top:0;border-radius:0 0 4px 4px;overflow:hidden;background:var(--card);box-shadow:0 4px 10px rgba(0,0,0,.12)}
 #lb:empty{display:none}
 #lb li{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:48px;cursor:pointer}
 #lb li[aria-selected=true]{background:var(--act);color:var(--act-ink)}
 #lb li[aria-selected=true] .hint{color:inherit}
 #lb li.none{color:var(--mute);cursor:default}
 .nm{flex:1}.hint{color:inherit;font-weight:400}
-.sub{display:block;font-size:14px;line-height:1.3;margin-top:2px;color:var(--mute)}
+.sub{display:block;font-size:var(--fs-small);line-height:1.3;margin-top:2px;color:var(--mute)}
 #lb li[aria-selected=true] .sub{color:inherit;opacity:.9}
-mark{background:none;color:inherit;font-weight:700}
+mark{background:none;color:inherit;font-weight:625}
 .modes{display:flex;gap:4px;flex:none;align-items:center}
 /* trafikslagsmärken i SL:s trafikslagsfärger (ungefärliga) */
-.mi{display:inline-block;min-width:26px;padding:3px 6px;border-radius:4px;font:700 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center;color:#fff;background:var(--c)}
+.mi{display:inline-block;min-width:26px;padding:3px 6px;border-radius:4px;font:625 12px/1.2 var(--font);text-align:center;color:#fff;background:var(--c)}
 .mi.metro{--c:#007BB5}.mi.train{--c:#E5559A}.mi.tram{--c:#F08A00;color:#000}.mi.ferry{--c:#00868F}.mi.bus{--c:#D71920}.mi.other{--c:#73777D}
 .mi.link{background:transparent;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
-.mi.tram.link{color:light-dark(#9A5600,#F08A00)}
+.mi.tram.link{color:#F08A00}
 #lb li[aria-selected=true] .mi{box-shadow:0 0 0 1.5px #fff}
 #lb li[aria-selected=true] .mi.link{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
-.tag{font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap;opacity:.85}
+.tag{font-size:13px;font-weight:625;border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap;opacity:.85}
 .sc{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums;flex:none;text-align:right;min-width:5.5em}
-.ctl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:14px;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:14px;font-size:var(--fs-small)}
 .ctl label,.cfg label{display:flex;gap:8px;align-items:center;min-height:44px}
-.cfg{display:flex;flex-wrap:wrap;gap:2px 28px;margin-top:4px;font-size:15px}
-.sliders{display:grid;grid-template-columns:max-content minmax(0,1fr) 4ch;gap:0 14px;align-items:center;max-width:520px;font-size:15px}
+.cfg{display:flex;flex-wrap:wrap;gap:2px 28px;margin-top:4px;font-size:var(--fs-small)}
+.sliders{display:grid;grid-template-columns:max-content minmax(0,1fr) 4ch;gap:0 14px;align-items:center;max-width:520px;font-size:var(--fs-small)}
 .sliders label{min-height:44px;display:flex;align-items:center}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
-input[type=range]{flex:1;accent-color:var(--blue);min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--cta)}
+input[type=range]{flex:1;accent-color:var(--cta);min-height:44px}
 .val{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
-select,textarea{font:16px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--field);border-radius:4px}
+select,textarea{font:16px var(--font);color:var(--ink);background:var(--card);border:1px solid var(--field);border-radius:4px}
 select{padding:8px 10px;min-height:44px}
-button{min-height:44px;padding:0 20px;font:700 17px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:4px;cursor:pointer}
-button:hover{background:var(--blue-d)}
-button.sec{background:transparent;color:light-dark(var(--blue),var(--blue-l));box-shadow:inset 0 0 0 1px currentColor}
-button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue-l);outline-offset:2px}
-#status{color:var(--mute);font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums;min-height:1.5em}
+button{min-height:44px;padding:0 20px;font:625 var(--fs-body) var(--font);background:var(--cta);color:var(--cta-ink);border:0;border-radius:4px;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button.sec{background:transparent;color:var(--blue-l);box-shadow:inset 0 0 0 1px currentColor}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#status{color:var(--mute);font-size:var(--fs-small);margin-top:10px;font-variant-numeric:tabular-nums;min-height:1.5em}
 .panel .empty{color:var(--mute)}
-.panel h3{font-size:24px;font-weight:700;margin:0 0 4px;line-height:1.15}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 0;font-size:15px}
+.panel h3{font-size:clamp(24.92px, calc(22.55px + 0.6329vw), 32.04px);font-weight:625;margin:0 0 4px;line-height:clamp(32px, calc(28.67px + 0.8889vw), 40px)}   /* heading-m 28→36 × 0,89 */
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 0;font-size:var(--fs-small)}
 dt{color:var(--mute)}dd{margin:0;font-variant-numeric:tabular-nums}
-textarea{width:100%;min-height:220px;padding:12px;font-size:15px;line-height:1.5}
-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+textarea{width:100%;min-height:220px;padding:12px;font-size:var(--fs-small);line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-small);margin-top:14px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:700;color:var(--mute)}
+th{font-weight:625;color:var(--mute)}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}
-.sum{font-size:18px;font-weight:700;margin:12px 0 0}
+.pass{color:var(--ok);font-weight:625}.fail{color:var(--bad);font-weight:625}
+.sum{font-size:18px;font-weight:625;margin:12px 0 0}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:900px}
-details{margin-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.howto{color:var(--mute);font-size:15px;max-width:75ch}
-section .card h3{font-size:18px;font-weight:700;margin:22px 0 6px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:625;min-height:44px;display:flex;align-items:center}
+.howto{color:var(--mute);font-size:var(--fs-small);max-width:75ch}
+section .card h3{font-size:clamp(17.8px, calc(17.21px + 0.1582vw), 19.58px);line-height:clamp(24px, calc(23.17px + 0.2222vw), 26px);font-weight:625;margin:24px 0 8px}   /* heading-xs 20→22 × 0,89 */
 code{font-size:.92em}.howto li{margin:4px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scroll{overflow-x:auto}
@@ -95,6 +106,7 @@ code{font-size:.92em}.howto li{margin:4px 0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="topbar"><div class="in">Testmiljö för platsuppslag – inte sl.se</div></div>
 <header class="top"><div class="in">
   <h1>Platsuppslag – testbänk</h1>
   <p class="meta" id="meta">Laddar hållplatser …</p>

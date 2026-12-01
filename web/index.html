@@ -15,7 +15,7 @@
    Typsnitt Instrument Sans som ersättning för SL Gothic. Radie 4 px, 2 px ramar, minst 44 px klickytor. */
 :root{color-scheme:dark;
  /* SL-stil, mörkt läge (egen design – sl.se saknar mörkt läge; WCAG AA) */
- --page:#12151a;--section:#191d23;--surface:#20252c;--topbar:#0b0d10;--header:#0d405e;
+ --page:#12151a;--section:#191d23;--surface:#20252c;--header:#0d405e;
  --text:#f1f2f3;--text-muted:#c1c2c6;--link:#92cff3;--cta:#29a3e0;--cta-ink:#12151a;
  --border:#4c5157;--field-border:#8a8f96;--focus:#29a3e0;
  /* aliaser som resten av sidan använder */
@@ -31,8 +31,6 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:450 var(--fs-body)/var(--lh-body) var(--font);overflow-x:clip}
 strong,b,mark{font-weight:625}
-.topbar{background:var(--topbar);color:var(--text-muted);font-size:var(--fs-small)}
-.topbar .in{max-width:1200px;margin:0 auto;padding:6px max(5vw,16px)}
 a{color:var(--link)}
 .top{background:var(--header);color:var(--text)}
 .top .in{max-width:1200px;margin:0 auto;padding:22px max(5vw,16px) 26px}
@@ -106,7 +104,6 @@ code{font-size:.92em}.howto li{margin:4px 0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="topbar"><div class="in">Testmiljö för platsuppslag – inte sl.se</div></div>
 <header class="top"><div class="in">
   <h1>Platsuppslag – testbänk</h1>
   <p class="meta" id="meta">Laddar hållplatser …</p>

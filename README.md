@@ -38,7 +38,7 @@ Appen (`app` i `fly.toml`) skapas automatiskt första gången.
 |---|---|---|
 | `q` | – | Söksträng (max 100 tecken) |
 | `limit` | 8 | Antal träffar, 1–50 |
-| `types` | alla | Kommaseparerat: `stop`, `poi`, `address` |
+| `types` | `stop,poi,address` | Kommaseparerat: `stop`, `poi` (besöksmål), `address`, `commercial` (restauranger, kaféer, butiker, hotell m.m.) |
 | `poi_penalty`, `address_penalty` | 250, 300 | Typavdrag (för att testa ranking) |
 | `debug` | – | `1` ger alla fält inklusive poängfördelning (`parts`), byten och vikter |
 
@@ -95,7 +95,7 @@ Stegen var för sig, se `Makefile`:
 | Hållplatser | `build_index.py`, `export_web.py` | `data/places.json`, `web/places.json` |
 | Adresser + POI | `extract_osm.py`, `build_osm.py` | `web/streets.json`, `data/pois_all.json` |
 | Gallring | `poi_quality.py`, `gallra_poi.py` | `data/pois_kept.json`, `data/pois_gallrade.json`, `data/gallring.csv` |
-| Kontroll | `poi_neighbourhood.py`, `overture_fetch.py`, `skolverket_match.py`, `match_overture.py`, `verify_poi.py` | `web/pois.json`, `data/poi_review.csv` |
+| Kontroll | `poi_neighbourhood.py`, `overture_fetch.py`, `skolverket_match.py`, `match_overture.py`, `verify_poi.py` | `web/pois.json` (besöksmål), `web/pois_kommersiella.json`, `data/poi_review.csv` |
 
 Stora arbetsfiler (Sverige-PBF ~1 GB, GTFS-zip, nodindex) hamnar i `work/` och versioneras inte.
 `overture_fetch.py` och `skolverket_match.py` kräver nätverksåtkomst till Overtures S3-bucket respektive `api.skolverket.se`.

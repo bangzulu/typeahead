@@ -1,7 +1,7 @@
 // Platsuppslag – server utan beroenden: typeahead-API + testbänken (web/).
 //
 //   node server.mjs            -> http://localhost:8080
-//   GET /api/places?q=skärh&limit=8&types=stop,poi,address
+//   GET /api/places?q=skärh&limit=8&types=stop,poi,address[,commercial]   (commercial = restauranger, butiker m.m., av som standard)
 //       valfritt: poi_penalty, address_penalty (justera typavdrag), debug=1 (alla fält inkl. poängfördelning)
 //   GET /api/health
 import http from "node:http";
@@ -15,17 +15,17 @@ const { PlaceIndex, decodeData } = require("./web/search.js");
 
 const WEB = join(fileURLToPath(new URL(".", import.meta.url)), "web");
 const PORT = Number(process.env.PORT) || 8080;
-const TYPES = new Set(["stop", "poi", "address"]);
+const TYPES = new Set(["stop", "poi", "address", "commercial"]);
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
   ".txt": "text/plain; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
 
 const readJson = async f => JSON.parse(await readFile(join(WEB, f), "utf8"));
 const t0 = performance.now();
-const [places, pois, streets, aliases] = await Promise.all(
-  ["places.json", "pois.json", "streets.json", "aliases.json"].map(f => readJson(f).catch(() => (f === "aliases.json" ? {} : []))));
-const index = new PlaceIndex(decodeData(places, pois, streets), aliases);
+const [places, pois, streets, commercial, aliases] = await Promise.all(
+  ["places.json", "pois.json", "streets.json", "pois_kommersiella.json", "aliases.json"].map(f => readJson(f).catch(() => (f === "aliases.json" ? {} : []))));
+const index = new PlaceIndex(decodeData(places, pois, streets, commercial), aliases);
 const meta = await readJson("meta.json").catch(() => ({}));
-const DEFAULTS = { poiPenalty: index.opts.poiPenalty, addressPenalty: index.opts.addressPenalty, types: { stop: true, poi: true, address: true } };
+const DEFAULTS = { poiPenalty: index.opts.poiPenalty, addressPenalty: index.opts.addressPenalty, types: { stop: true, poi: true, address: true, commercial: false } };
 console.log(`Index: ${JSON.stringify(index.counts)} på ${Math.round(performance.now() - t0)} ms`);
 
 // Ortledtråd som i gränssnittet: hållplatser visar kommun (+ närmaste station om namnet finns flera gånger i kommunen)
@@ -40,7 +40,7 @@ function places_(url) {
   const num = (k, d) => { const v = Number(url.searchParams.get(k)); return url.searchParams.has(k) && Number.isFinite(v) ? Math.min(Math.max(v, 0), 2000) : d; };
   const opts = {
     poiPenalty: num("poi_penalty", DEFAULTS.poiPenalty), addressPenalty: num("address_penalty", DEFAULTS.addressPenalty),
-    types: types.length ? { stop: types.includes("stop"), poi: types.includes("poi"), address: types.includes("address") } : DEFAULTS.types,
+    types: types.length ? { stop: types.includes("stop"), poi: types.includes("poi"), address: types.includes("address"), commercial: types.includes("commercial") } : DEFAULTS.types,
   };
   const debug = url.searchParams.get("debug") === "1";
   const t = performance.now();
@@ -54,7 +54,7 @@ function places_(url) {
     took_ms,
     results: res.map(r => ({
       id: r.id, type: r.type === "street" ? "address" : r.type, name: r.name, hint: hintOf(r) || null,
-      category: r.cat || undefined, modes: r.type === "stop" ? [...r.modes, ...r.sameModes] : undefined,
+      category: r.cat || undefined, commercial: r.commercial || undefined, modes: r.type === "stop" ? [...r.modes, ...r.sameModes] : undefined,
       nearbyModes: r.type === "stop" && r.linkModes.length ? r.linkModes : undefined,
       alias: r.matchedAlias || undefined,
       lat: r.lat, lon: r.lon, score: r.score, typo: r.typo || undefined,

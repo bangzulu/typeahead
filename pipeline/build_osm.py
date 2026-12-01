@@ -50,6 +50,11 @@ POI_CATS = {
 }
 TAG_ORDER = ["tourism", "leisure", "amenity", "healthcare", "shop", "historic"]
 
+# Kommersiella aktörer: sökbara bara när användaren väljer det (web/pois_kommersiella.json).
+# Köpcentrum, varuhus, nöjesparker, arenor m.fl. räknas som självklara besöksmål och ligger kvar i web/pois.json.
+COMMERCIAL = {"Restaurang", "Snabbmat", "Kafé", "Bar", "Pub", "Nattklubb", "Matbutik", "Hotell", "Vandrarhem",
+              "Camping", "Galleri", "Biograf", "Bensinstation", "Bank", "Apotek", "Post", "Tandvård", "Vård"}
+
 
 def expand_housenumber(n: str) -> list[str]:
     """'242-248' -> 242,244,246,248 · '7A-F' -> 7A..7F · '45AB' / '47A&B' -> 45A,45B · '11&13' / '5-7-9' -> 11,13."""

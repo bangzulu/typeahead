@@ -1,6 +1,7 @@
 # Uppdaterar datan automatiskt och deployar om testbänken och API:t (Fly) om något ändrats.
 #  - Varje natt: hållplatser från SL:s GTFS Regional (kräver secret TL = Trafiklab-nyckel för statisk GTFS Regional)
-#  - Söndagar (eller manuellt med "full"): även kommungränser, adresser och POI från OpenStreetMap
+#  - Söndagar (eller manuellt med "full"): även SL:s hållplatsregister (namn, alias), kommungränser,
+#    adresser och POI från OpenStreetMap
 #    samt POI-kontrollen mot Overture Maps och Skolverket (~40 min)
 name: Uppdatera data
 
@@ -41,6 +42,10 @@ jobs:
         with:
           node-version: 22
       - run: pip install -r pipeline/requirements.txt
+
+      - name: SL:s hållplatsregister (veckovis)
+        if: env.FULL == 'true'
+        run: python pipeline/fetch_sl_sites.py
 
       - name: Hållplatser (GTFS Regional)
         run: |

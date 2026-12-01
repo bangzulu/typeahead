@@ -89,6 +89,7 @@ class PlaceIndex {
     for (const [k, v] of Object.entries(aliases)) if (!k.startsWith("_")) al[fold(k).trim()] = v;
     this.places = records.map(r => {
       const p = { modes: [], weight: 0, ...r, variants: [makeVariant(r.name, false)] };
+      p.aliasNames = [...(al[fold(r.name).trim()] || []), ...(r.aliases || [])];
       if (p.type === "stop")
         for (const a of [...autoAliases(r.name), ...(al[fold(r.name).trim()] || []), ...(r.aliases || [])])
           p.variants.push(makeVariant(a, true));
@@ -236,7 +237,8 @@ class PlaceIndex {
       let dist = null;
       if (lat != null && lon != null) { dist = haversineKm(lat, lon, p.lat, p.lon); parts.near = 150 * Math.exp(-dist / 2); }
       const score = Object.values(parts).reduce((a, b) => a + b, 0);
-      out.push({ p, score, parts, hl: nameHl, alias: best.v.isAlias ? best.v.text : null, typo: best.r.edits > 0, dist });
+      out.push({ p, score, parts, hl: nameHl, alias: best.v.isAlias ? best.v.text : null, aliasHl: best.v.isAlias ? best.r.hl : [],
+        typo: best.r.edits > 0, dist });
     }
     return out;
   }
@@ -244,7 +246,8 @@ class PlaceIndex {
   toResult(x, extra = {}) {
     const p = x.p;
     return { id: p.id, type: p.type, name: p.name, hint: p.hint || null, kommun: p.kommun || null, cat: p.cat || null, modes: p.modes, sameModes: p.sameModes || [], linkModes: p.linkModes || [], links: p.links || [], rankWeight: p.rankWeight ?? p.weight, lat: p.lat, lon: p.lon,
-      weight: p.weight, score: Math.round(x.score * 10) / 10, highlights: x.hl, matchedAlias: x.alias, typo: x.typo,
+      weight: p.weight, score: Math.round(x.score * 10) / 10, highlights: x.hl, matchedAlias: x.alias, aliasHighlights: x.aliasHl || [],
+      aliases: p.aliasNames || [], typo: x.typo,
       distanceKm: x.dist, parts: x.parts, ...extra };
   }
 
@@ -291,7 +294,7 @@ function decodeData(places, pois = [], streets = []) {
   return [
     ...places.map((r, i) => {
       const p = { id: "s" + i, type: "stop", name: r[0], lat: r[1], lon: r[2], weight: r[3], modes: bitsToModes(r[4]),
-        hint: r[5] || null, kommun: r[6] || null, rankWeight: r[8] ?? r[3],
+        hint: r[5] || null, kommun: r[6] || null, rankWeight: r[8] ?? r[3], aliases: r[9] || [],
         links: (r[7] || []).map(([n, m, b, same]) => ({ name: n, meters: m, same: !!same, modes: bitsToModes(b) })) };
       const own = new Set(p.modes), other = all.filter(m => !own.has(m));
       p.sameModes = other.filter(m => p.links.some(l => l.same && l.modes.includes(m)));

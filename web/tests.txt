@@ -30,3 +30,5 @@ bredängsvägen 244 => Bredängsvägen 244
 bjö => Björkhagen
 söd => Södra station
 lilla => Lilla Essingen
+vanadisvägen/upp => Vanadisvägen
+arenastaden => Arenastaden

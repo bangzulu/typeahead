@@ -66,12 +66,13 @@ CORS är öppet (`*`) så att API:t kan anropas från andra sidor under test.
 Se sektionen *Så rankas träffarna* i testbänken. Logiken finns i `web/search.js` (`scoreVariant` och `rank`).
 Testfall läggs till i `web/tests.txt` (`sökning => förväntad förstaträff`). Alias finns i `web/aliases.json`.
 Par av hållplatser som ska räknas som samma station läggs i `pipeline/same_stations.json`.
+`pipeline/compare_sl_sites.py` jämför våra hållplatser med SL:s register (`data/sl_jamforelse.csv`).
 
 ## Uppdatera datan
 
 ### Automatiskt (GitHub Actions)
 
-`.github/workflows/data.yml` uppdaterar hållplatserna varje natt och allt (OSM, adresser, POI-kontroll) på söndagar,
+`.github/workflows/data.yml` uppdaterar hållplatserna varje natt och allt (SL:s hållplatsregister, OSM, adresser, POI-kontroll) på söndagar,
 kör testsviten och committar bara om datan ändrats. Därefter deployas Fly om.
 Kräver repository secret **`TL`** med en Trafiklab-nyckel för statisk GTFS Regional.
 Kör manuellt under **Actions → Uppdatera data → Run workflow** (kryssa i *full* för allt).
@@ -90,6 +91,7 @@ Stegen var för sig, se `Makefile`:
 | Steg | Skript | Resultat |
 |---|---|---|
 | Kommungränser | `extract_kommuner.py` | `data/kommuner.geojson` |
+| SL:s hållplatsregister | `fetch_sl_sites.py` (veckovis) | `data/sl_sites.json` |
 | Hållplatser | `build_index.py`, `export_web.py` | `data/places.json`, `web/places.json` |
 | Adresser + POI | `extract_osm.py`, `build_osm.py` | `web/streets.json`, `data/pois_all.json` |
 | Gallring | `poi_quality.py`, `gallra_poi.py` | `data/pois_kept.json`, `data/pois_gallrade.json`, `data/gallring.csv` |

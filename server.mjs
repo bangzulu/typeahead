@@ -56,6 +56,7 @@ function places_(url) {
       id: r.id, type: r.type === "street" ? "address" : r.type, name: r.name, hint: hintOf(r) || null,
       category: r.cat || undefined, modes: r.type === "stop" ? [...r.modes, ...r.sameModes] : undefined,
       nearbyModes: r.type === "stop" && r.linkModes.length ? r.linkModes : undefined,
+      alias: r.matchedAlias || undefined,
       lat: r.lat, lon: r.lon, score: r.score, typo: r.typo || undefined,
     })),
   };

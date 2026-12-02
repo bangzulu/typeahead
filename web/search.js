@@ -68,7 +68,7 @@ function makeVariant(text, isAlias) {
 function autoAliases(name) {
   const out = [];
   if (name.includes("S:t ")) out.push(name.replace("S:t ", "St "), name.replace("S:t ", "Sankt "));
-  if (name.includes("Sankt ")) out.push(name.replace("Sankt ", "S:t "));
+  if (name.includes("Sankt ")) out.push(name.replace("Sankt ", "S:t "), name.replace("Sankt ", "St "));
   return out;
 }
 const numKey = n => fold(n).replace(/ /g, "");

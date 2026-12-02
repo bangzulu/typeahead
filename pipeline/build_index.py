@@ -108,6 +108,8 @@ def build(gtfs_path: Path) -> list[dict]:
     print(f"{n} stop_times på {time.time() - t0:.1f}s")
 
     sl = load_sl_sites()
+    sl, reg = sl if sl else (None, [])
+    by_site_name = site_names(reg)
     sh = h
     areas = []
     for sid, r in stops.items():
@@ -168,19 +170,58 @@ def build(gtfs_path: Path) -> list[dict]:
         m["type"] = "stop"
         m.pop("extra_ids", None)
         m["modes"] = sorted(m["modes"] - {"other"} or ({"other"} if m["weight"] else set()), key=order.index)
-        # SL:s namn och alias för stopområdena (t.ex. Norrtullsgatan -> Vanadisvägen/Norrtullsgatan)
-        if sl or m.get("extra_aliases"):
-            own, al = fold(m["name"]).strip(), []
-            for a in m.pop("extra_aliases", []):
-                if fold(a).strip() != own and fold(a).strip() not in {fold(x).strip() for x in al}:
-                    al.append(a)
-            for gid in m["ids"] if sl else []:
-                site = sl.get(area_num(gid))
-                for a in ([site["name"]] + site["aliases"]) if site and site["name"] else []:
-                    if fold(a).strip() != own and fold(a).strip() not in {fold(x).strip() for x in al}:
-                        al.append(a)
-            if al:
-                m["aliases"] = al
+        # Visningsnamn från SL-registret: siten inom SITE_NAME_KM som heter som platsen eller har
+        # platsens namn som synonym (S:t Eriksplan -> Sankt Eriksplan). GTFS-namnet blir alias.
+        names = m.pop("extra_aliases", [])
+        near = [(haversine_km(m["lat"], m["lon"], s["lat"], s["lon"]), s) for s in by_site_name.get(fold(m["name"]).strip(), [])]
+        near = [x for x in near if x[0] <= SITE_NAME_KM]
+        if near:
+            site = min(near, key=lambda x: (fold(x[1]["name"]).strip() != fold(m["name"]).strip(), x[0]))[1]
+            if fold(site["name"]).strip() != fold(m["name"]).strip():
+                names.insert(0, m["name"])
+                m["name"] = site["name"]
+            names += site["synonyms"]
+            m["site"] = site["number"]
+        for gid in m["ids"] if sl else []:
+            s_ = sl.get(area_num(gid))
+            if s_ and s_["name"]:
+                names += [s_["name"]] + s_["aliases"]
+        own, al = fold(m["name"]).strip(), []
+        for a in names:
+            if fold(a).strip() != own and fold(a).strip() not in {fold(x).strip() for x in al}:
+                al.append(a)
+        if al:
+            m["aliases"] = al
+
+    # platser som hör till samma SL-site blir en rad (Spånga station + Spånga -> Spånga);
+    # de andra platsernas namn blir alias
+    by_site = defaultdict(list)
+    for m in merged:
+        if m.get("site") is not None:
+            by_site[m["site"]].append(m)
+    drop = set()
+    for group in by_site.values():
+        if len(group) < 2:
+            continue
+        group.sort(key=lambda m: -m["weight"])
+        p = group[0]
+        names = p.get("aliases", [])
+        for o in group[1:]:
+            p["weight"] += o["weight"]
+            p["modes"] = sorted(set(p["modes"]) | set(o["modes"]), key=order.index)
+            p["ids"] += o["ids"]
+            names += [o["name"]] + o.get("aliases", [])
+            drop.add(id(o))
+        own, al = fold(p["name"]).strip(), []
+        for a in names:
+            if fold(a).strip() != own and fold(a).strip() not in {fold(x).strip() for x in al}:
+                al.append(a)
+        if al:
+            p["aliases"] = al
+    merged = [m for m in merged if id(m) not in drop]
+    for m in merged:
+        m.pop("site", None)
+    print(f"{len(drop)} platser slogs ihop med en annan plats på samma SL-site")
 
     from kommun import Kommuner
     kom = Kommuner()
@@ -221,29 +262,50 @@ def area_num(gtfs_id: str):
 
 
 def load_sl_sites():
-    """data/sl_sites.json (SL Transport-API /v1/sites) -> {stopområdesnummer: {name, aliases}}. None om filen saknas."""
+    """SL:s hållplatsregister -> ({stopområdesnummer: {name, aliases}}, [siter]). None om registret saknas.
+
+    Namn och synonymer kommer från data/sl_register.json (SL:s egen export, se import_sl_register.py).
+    Vilka stopområden en site omfattar kommer från data/sl_sites.json (SL Transport-API /v1/sites);
+    saknas siten där antas stopområdet ha samma nummer som siten."""
     from paths import DATA
-    p = DATA / "sl_sites.json"
-    if not p.exists():
-        print("data/sl_sites.json saknas – inga SL-alias, hållplatser utan avgångar tas inte med")
+    reg_p, api_p = DATA / "sl_register.json", DATA / "sl_sites.json"
+    if not reg_p.exists():
+        print("data/sl_register.json saknas – inga SL-namn, hållplatser utan avgångar tas inte med")
         return None
-    sites = json.loads(p.read_text(encoding="utf-8"))
-    nums = lambda site: [int(a.get("id") if isinstance(a, dict) else a) for a in site.get("stop_areas") or []
-                         if (a.get("id") if isinstance(a, dict) else a) is not None]
+    reg = json.loads(reg_p.read_text(encoding="utf-8"))
+    api = {s["id"]: s for s in json.loads(api_p.read_text(encoding="utf-8"))} if api_p.exists() else {}
+    def nums(n):
+        areas = [int(a.get("id") if isinstance(a, dict) else a) for a in (api.get(n) or {}).get("stop_areas") or []
+                 if (a.get("id") if isinstance(a, dict) else a) is not None]
+        return areas or [n]
     out = {}
-    # En SL-site kan omfatta flera stopområden (T-Centralen omfattar även Stockholm City, Vattugatan …).
-    # Alla stopområden räknas som kända (för hållplatser utan avgångar), men sitens namn och alias
-    # läggs bara på ett stopområde: det enda, eller det med samma nummer som siten.
-    for site in sites:
-        for n in nums(site):
+    # En SL-site kan omfatta flera stopområden (Sergels torg omfattar även T-Centralen …).
+    # Alla stopområden räknas som kända (för hållplatser utan avgångar), men sitens namn och synonymer
+    # läggs bara som alias på ett stopområde: det enda, eller det med samma nummer som siten.
+    for site in reg:
+        for n in nums(site["number"]):
             out.setdefault(n, {"name": None, "aliases": []})
-    for site in sites:
-        ns = nums(site)
-        target = ns[0] if len(ns) == 1 else (site.get("id") if site.get("id") in ns else None)
+    for site in reg:
+        ns = nums(site["number"])
+        target = ns[0] if len(ns) == 1 else (site["number"] if site["number"] in ns else None)
         if target is not None:
-            out[target] = {"name": site.get("name", ""), "aliases": site.get("alias") or []}
-    print(f"SL-register: {len(out)} stopområden, {sum(1 for v in out.values() if v['name'])} med namn/alias")
-    return out
+            out[target] = {"name": site["name"], "aliases": site["synonyms"]}
+    print(f"SL-register: {len(reg)} siter, {len(out)} stopområden")
+    return out, reg
+
+
+SITE_NAME_KM = 0.5
+
+
+def site_names(reg):
+    """{vikt namn: [siter]} där siten heter så eller har det som synonym."""
+    by = defaultdict(list)
+    for s in reg:
+        if s["lat"] is None:
+            continue
+        for n in {fold(x).strip() for x in [s["name"]] + s["synonyms"]}:
+            by[n].append(s)
+    return by
 
 
 def link_transfers(zf: zipfile.ZipFile, parent_of: dict, merged: list[dict]) -> None:

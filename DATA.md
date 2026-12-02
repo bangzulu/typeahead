@@ -3,7 +3,8 @@
 | Data | Källa | Licens | Används till |
 |---|---|---|---|
 | Hållplatser, trafikslag, avgångar, byten | SL via Trafiklab, GTFS Regional (statisk) | CC0 1.0 (Trafiklabs GTFS-dataset; kontrollera aktuella villkor på trafiklab.se) | `web/places.json` |
-| Hållplatsnamn och alias, hållplatser utan avgångar | SL:s hållplatsregister, Transport-API `/v1/sites` (öppet, via Trafiklab) | SL:s villkor för öppna data (kontrollera på trafiklab.se) | alias och kompletterande hållplatser i `web/places.json` |
+| Hållplatsnamn och synonymer | SL:s hållplatsregister, export av siter och synonymer (`data/sl_register.json`, importeras med `import_sl_register.py`) | SL internt | visningsnamn och alias i `web/places.json` |
+| Stopområden per site, hållplatser utan avgångar | SL:s hållplatsregister, Transport-API `/v1/sites` (öppet, via Trafiklab) | SL:s villkor för öppna data (kontrollera på trafiklab.se) | koppling site–stopområde, kompletterande hållplatser |
 | Adresser och platser (POI) | © OpenStreetMap-bidragsgivare, via Geofabrik | ODbL 1.0 | `web/streets.json`, `web/pois.json` |
 | Kommungränser | © OpenStreetMap-bidragsgivare | ODbL 1.0 | kommun på hållplatser, ort som reserv |
 | Kontroll av POI | Overture Maps Foundation, places-temat | CDLA-Permissive-2.0 (källorna i Overture kan ha egna villkor) | bara för att avgöra om en gallrad POI ska räddas, inga Overture-poster publiceras i `web/` |

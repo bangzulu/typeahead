@@ -91,7 +91,8 @@ Stegen var för sig, se `Makefile`:
 | Steg | Skript | Resultat |
 |---|---|---|
 | Kommungränser | `extract_kommuner.py` | `data/kommuner.geojson` |
-| SL:s hållplatsregister | `fetch_sl_sites.py` (veckovis) | `data/sl_sites.json` |
+| SL:s sitenamn och synonymer | `import_sl_register.py alla_sites.rpt synonymer.rpt` (manuellt, från SL:s export) | `data/sl_register.json` |
+| SL:s stopområden per site | `fetch_sl_sites.py` (veckovis) | `data/sl_sites.json` |
 | Hållplatser | `build_index.py`, `export_web.py` | `data/places.json`, `web/places.json` |
 | Adresser + POI | `extract_osm.py`, `build_osm.py` | `web/streets.json`, `data/pois_all.json` |
 | Gallring | `poi_quality.py`, `gallra_poi.py` | `data/pois_kept.json`, `data/pois_gallrade.json`, `data/gallring.csv` |

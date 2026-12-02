@@ -32,3 +32,4 @@ söd => Södra station
 lilla => Lilla Essingen
 vanadisvägen/upp => Vanadisvägen
 arenastaden => Arenastaden
+alo => Ålö

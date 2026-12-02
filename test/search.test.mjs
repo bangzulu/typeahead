@@ -9,7 +9,9 @@ const { PlaceIndex, decodeData } = require("../web/search.js");
 const read = f => readFileSync(new URL(`../web/${f}`, import.meta.url), "utf8");
 const index = new PlaceIndex(decodeData(...["places", "pois", "streets", "pois_tillval"].map(f => JSON.parse(read(`${f}.json`)))), JSON.parse(read("aliases.json")));
 
-const cases = read("tests.txt").split("\n").filter(l => l.trim() && !l.startsWith("#")).map(l => l.split("=>").map(s => s.trim()));
+const lines = read("tests.txt").split("\n").filter(l => l.trim() && !l.startsWith("#"));
+const cases = lines.filter(l => l.includes("=>")).map(l => l.split("=>").map(s => s.trim()));
+const rankCases = lines.filter(l => l.includes("~>")).map(l => l.split("~>").map(s => s.trim()));
 for (const [q, expected] of cases) {
   test(`${q} => ${expected}`, () => {
     const top = index.search(q, 8)[0];
@@ -17,8 +19,15 @@ for (const [q, expected] of cases) {
   });
 }
 
+test("placeringsfall går att köra (visar plats, räknas inte som fel)", () => {
+  for (const [q, expected] of rankCases) {
+    const rank = index.search(q, 20).findIndex(r => r.name.toLowerCase() === expected.toLowerCase()) + 1;
+    console.log(`  ${q} ~> ${expected}: ${rank || "–"}`);
+  }
+});
+
 test("svarstid under 50 ms per sökning", () => {
-  for (const [q] of cases) {
+  for (const [q] of [...cases, ...rankCases]) {
     const t = performance.now();
     index.search(q, 8);
     assert.ok(performance.now() - t < 50, q);

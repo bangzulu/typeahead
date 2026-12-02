@@ -89,7 +89,7 @@ table{width:100%;border-collapse:collapse;font-size:var(--fs-small);margin-top:1
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:625;color:var(--mute)}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pass{color:var(--ok);font-weight:625}.fail{color:var(--bad);font-weight:625}
+.pass{color:var(--ok);font-weight:625}.fail{color:var(--bad);font-weight:625}.info{color:var(--text)}
 .sum{font-size:18px;font-weight:625;margin:12px 0 0}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:900px}
 details{margin-top:8px}summary{cursor:pointer;font-weight:625;min-height:44px;display:flex;align-items:center}
@@ -142,7 +142,7 @@ code{font-size:.92em}.howto li{margin:4px 0}
 
 <section class="band" aria-labelledby="t-h"><div class="card">
   <h2 id="t-h">Testsvit</h2>
-  <p class="howto">Varje fall är en sökning och den plats som ska komma först. Testsviten körs automatiskt när sidan laddas. Fallen ligger i <code>web/tests.txt</code> i repot och körs även vid varje publicering.</p>
+  <p class="howto">Varje fall är en sökning och den plats som ska komma först. Placeringsfall (<code>~&gt;</code>) visar bara var platsen hamnar och räknas inte som fel. Testsviten körs automatiskt när sidan laddas. Fallen ligger i <code>web/tests.txt</code> i repot och körs även vid varje publicering.</p>
   <div class="tgrid">
     <div><p class="sum" id="tsum"></p><div class="scroll"><table id="tres" hidden><thead><tr><th>Sökning</th><th>Förväntat</th><th>Fick</th><th>Plats</th><th class="n">ms</th></tr></thead><tbody></tbody></table></div></div>
   </div>
@@ -316,21 +316,27 @@ for (const id of ["tStop", "tPoi", "tAdr", "tExtra", "pPoi", "pAdr"]) $(id).addE
 
 // testsvit – körs mot API:t med standardinställningar
 async function runTests() {
-  const cases = DEFAULT_TESTS.split("\n").map(l => l.split("=>").map(s => s.trim())).filter(c => c[0]);
-  let pass = 0; const times = [], server = [];
+  const cases = DEFAULT_TESTS.split("\n").map(l => {
+    const rank = l.includes("~>"), [q, e] = l.split(rank ? "~>" : "=>").map(s => s.trim());
+    return [q, e, rank];
+  }).filter(c => c[0]);
+  let pass = 0, n = 0, top1 = 0; const times = [], server = [];
   const rows = [];
-  for (const [query, exp] of cases) {
+  for (const [query, exp, rankOnly] of cases) {
     const t = performance.now();
     const d = await fetch(apiUrl(query, 20, false)).then(r => r.json()).catch(() => ({ results: [], took_ms: NaN }));
     times.push(performance.now() - t); server.push(d.took_ms);
     const r = d.results, got = r[0]?.name ?? "–";
     const rank = exp ? r.findIndex(x => x.name.toLowerCase() === exp.toLowerCase()) + 1 : 0;
-    const ok = exp && rank === 1; if (ok) pass++;
-    rows.push(`<tr><td>${esc(query)}</td><td>${esc(exp || "–")}</td><td class="${ok ? "pass" : "fail"}">${ok ? "✓ " : "✗ "}${esc(got)}</td><td class="n">${rank || "–"}</td><td class="n">${Number(d.took_ms).toFixed(1)}</td></tr>`);
+    const ok = exp && rank === 1;
+    if (!rankOnly) { n++; if (ok) pass++; } else if (ok) top1++;
+    const cls = rankOnly ? "info" : ok ? "pass" : "fail", mark = rankOnly ? "" : ok ? "✓ " : "✗ ";
+    rows.push(`<tr${rankOnly ? ' class="rankonly"' : ""}><td>${esc(query)}</td><td>${esc(exp || "–")}</td><td class="${cls}">${mark}${esc(got)}</td><td class="n">${rank || "–"}</td><td class="n">${Number(d.took_ms).toFixed(1)}</td></tr>`);
   }
   const med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
+  const nr = cases.length - n;
   $("tres").hidden = false; $("tres").tBodies[0].innerHTML = rows.join("");
-  $("tsum").textContent = cases.length ? `${pass} av ${cases.length} rätt · API median ${med(server).toFixed(1)} ms · totalt med nätverk median ${Math.round(med(times))} ms` : "Inga testfall";
+  $("tsum").textContent = cases.length ? `${pass} av ${n} rätt${nr ? ` · placeringsfall: ${top1} av ${nr} först` : ""} · API median ${med(server).toFixed(1)} ms · totalt med nätverk median ${Math.round(med(times))} ms` : "Inga testfall";
 }
 
 // starta: läs API-adress, vänta in API:t (Fly startar maskinen vid första anropet), kör testsviten

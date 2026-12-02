@@ -1,4 +1,5 @@
 # Testfall för platsuppslaget: sökning => förväntad förstaträff
+# sökning ~> plats  = placeringsfall: visar var platsen hamnar men räknas inte som fel
 t-cen => T-Centralen
 tcent => T-Centralen
 centralen => T-Centralen
@@ -33,3 +34,25 @@ lilla => Lilla Essingen
 vanadisvägen/upp => Vanadisvägen
 arenastaden => Arenastaden
 alo => Ålö
+
+# Vanligaste sökningarna på sl.se (senaste 7 dagarna), två första bokstäverna
+od ~> Odenplan
+sl ~> Slussen
+t- ~> T-Centralen
+da ~> Danderyds sjukhus
+tc ~> T-Centralen
+gu ~> Gullmarsplan
+so ~> Sollentuna
+li ~> Liljeholmen
+äl ~> Älvsjö
+fr ~> Fridhemsplan
+ki ~> Kista
+su ~> Sundbyberg
+so ~> Solna
+mö ~> Mörby centrum
+so ~> Solna centrum
+te ~> Tekniska högskolan
+sk ~> Skanstull
+ga ~> Gamla stan
+ro ~> Ropsten
+sö ~> Södertälje centrum

@@ -129,7 +129,7 @@ code{font-size:.92em}.howto li{margin:4px 0}
         <label><input type="checkbox" id="tStop" checked> Hållplatser</label>
         <label><input type="checkbox" id="tPoi" checked> Platser (POI)</label>
         <label><input type="checkbox" id="tAdr" checked> Adresser</label>
-        <label><input type="checkbox" id="tCom"> Kommersiella platser</label>
+        <label><input type="checkbox" id="tExtra"> Fler platser</label>
       </div>
       <div class="sliders">
         <label for="pPoi">Avdrag POI</label><input type="range" id="pPoi" min="0" max="800" step="10" value="250"><span class="val" id="vPoi">250</span>
@@ -190,7 +190,7 @@ code{font-size:.92em}.howto li{margin:4px 0}
   <h3>4. Datat bakom</h3>
   <ul class="howto">
     <li><b>Hållplatser:</b> SL:s GTFS Regional, kompletterat med SL:s hållplatsregister (uppdateras veckovis). Därifrån kommer alias, som är sökbara och visas som ”Kallas även …” under namnet (Norrtullsgatan = Vanadisvägen/Norrtullsgatan). Där kommer också hållplatser som saknar avgångar i GTFS-perioden, som Arenastaden (evenemang) och säsongsbryggor. Passager där fordonet inte stannar räknas inte som avgångar. Stopområden med samma namn inom 1 km slås ihop (Slussen T-bana, buss och båt), och kommunen hämtas från OSM:s kommungränser. Byten kommer från <code>transfers.txt</code>. <i>Samma station</i> betyder max 250 m och antingen spår↔spår (T-Centralen ↔ Stockholm City) eller samma namn med tillägg (Kista ↔ Kista centrum). <i>Närliggande</i> är övriga byten inom 700 m (Vaxholm ↔ Västerhamnsplan).</li>
-    <li><b>Platser (POI):</b> OpenStreetMap, begränsat till kategorier som är rimliga resmål. Kommersiella aktörer (restauranger, kaféer, butiker, hotell, banker, apotek m.fl.) söks bara när <i>Kommersiella platser</i> är ikryssad. Köpcentrum, varuhus, nöjesparker och arenor räknas som besöksmål och söks alltid. Inaktuella objekt är gallrade utifrån senaste ändring i OSM. Gallrade platser har räddats tillbaka om de bekräftas av Overture Maps, Skolverkets skolenhetsregister eller är välbeskrivna i OSM, och de räddas aldrig om Overture säger permanent stängd.</li>
+    <li><b>Platser (POI):</b> OpenStreetMap. Grundurvalet söks alltid: sjukhus, skolor, universitet, bibliotek, teatrar, kommunhus, myndigheter, mässhallar, museer, sevärdheter, nöjesparker, utsiktsplatser, hotell, stugor, slott, parker, stränder, bad, sporthallar, arenor och köpcentrum. Övriga kategorier (restauranger, kaféer, butiker, kyrkor, vårdcentraler m.fl.) söks bara när <i>Fler platser</i> är ikryssad. Inaktuella objekt är gallrade utifrån senaste ändring i OSM. Gallrade platser har räddats tillbaka om de bekräftas av Overture Maps, Skolverkets skolenhetsregister eller är välbeskrivna i OSM, och de räddas aldrig om Overture säger permanent stängd.</li>
     <li><b>Adresser:</b> OpenStreetMap, grupperade per gata och ort. Gatunamn som bara består av gemener (inmatningsfel) är borttagna.</li>
   </ul>
 </div></section>
@@ -234,7 +234,7 @@ function hlName(name, ranges) {
 function apiUrl(query, limit, tuned) {
   const p = new URLSearchParams({ q: query, limit, debug: 1 });
   if (tuned) {
-    p.set("types", [["stop", "tStop"], ["poi", "tPoi"], ["address", "tAdr"], ["commercial", "tCom"]].filter(([, id]) => $(id).checked).map(([t]) => t).join(",") || "none");
+    p.set("types", [["stop", "tStop"], ["poi", "tPoi"], ["address", "tAdr"], ["extra", "tExtra"]].filter(([, id]) => $(id).checked).map(([t]) => t).join(",") || "none");
     p.set("poi_penalty", $("pPoi").value); p.set("address_penalty", $("pAdr").value);
   }
   return `${API}/api/places?${p}`;
@@ -244,7 +244,7 @@ async function search() {
   const s = q.value;
   if (ctrl) ctrl.abort();
   if (!s.trim() || !ready) { items = []; open = false; render(); status.textContent = ""; return; }
-  if (!["tStop", "tPoi", "tAdr", "tCom"].some(id => $(id).checked)) { items = []; open = true; active = -1; render(); status.textContent = "Ingen typ vald"; return; }
+  if (!["tStop", "tPoi", "tAdr", "tExtra"].some(id => $(id).checked)) { items = []; open = true; active = -1; render(); status.textContent = "Ingen typ vald"; return; }
   ctrl = new AbortController();
   const t = performance.now();
   try {
@@ -312,7 +312,7 @@ const cfg = () => {
   $("vPoi").textContent = $("pPoi").value; $("vAdr").textContent = $("pAdr").value;
   clearTimeout(timer); timer = setTimeout(search, 120);
 };
-for (const id of ["tStop", "tPoi", "tAdr", "tCom", "pPoi", "pAdr"]) $(id).addEventListener("input", cfg);
+for (const id of ["tStop", "tPoi", "tAdr", "tExtra", "pPoi", "pAdr"]) $(id).addEventListener("input", cfg);
 
 // testsvit – körs mot API:t med standardinställningar
 async function runTests() {
@@ -352,7 +352,7 @@ async function health(tries = 8) {
     const [h, tests] = await Promise.all([health(), getText("tests.txt")]);
     DEFAULT_TESTS = tests.split("\n").filter(l => l.trim() && !l.startsWith("#")).join("\n");
     const n = x => (x || 0).toLocaleString("sv-SE");
-    $("meta").textContent = `${n(h.stop)} hållplatser (SL GTFS Regional${h.stops_updated ? ", " + h.stops_updated : ""}) · ${n(h.poi)} platser${h.commercial ? ` (+ ${n(h.commercial)} kommersiella)` : ""} · ${n(h.street)} gator (© OpenStreetMap-bidragsgivare, ODbL) · sökning via API: ${API || location.origin}`;
+    $("meta").textContent = `${n(h.stop)} hållplatser (SL GTFS Regional${h.stops_updated ? ", " + h.stops_updated : ""}) · ${n(h.poi)} platser${h.extra ? ` (+ ${n(h.extra)} fler)` : ""} · ${n(h.street)} gator (© OpenStreetMap-bidragsgivare, ODbL) · sökning via API: ${API || location.origin}`;
     ready = true; q.disabled = false; q.focus();
     runTests();
   } catch (err) { $("meta").textContent = "API:t svarar inte: " + err.message; }

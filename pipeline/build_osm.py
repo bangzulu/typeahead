@@ -31,13 +31,13 @@ POI_CATS = {
         "pharmacy": ("Apotek", 1), "post_office": ("Post", 1), "kindergarten": ("Förskola", 1),
         "restaurant": ("Restaurang", 1), "cafe": ("Kafé", 1), "pub": ("Pub", 1), "bar": ("Bar", 1),
         "nightclub": ("Nattklubb", 1), "fast_food": ("Snabbmat", 0.5), "fuel": ("Bensinstation", 0.5),
-        "bank": ("Bank", 0.5),
+        "bank": ("Bank", 0.5), "exhibition_centre": ("Mässhall", 4),
     },
     "tourism": {
         "museum": ("Museum", 5), "zoo": ("Djurpark", 5), "theme_park": ("Nöjespark", 5),
         "aquarium": ("Akvarium", 4), "attraction": ("Sevärdhet", 4), "hotel": ("Hotell", 2),
         "gallery": ("Galleri", 2), "hostel": ("Vandrarhem", 1), "camp_site": ("Camping", 1),
-        "viewpoint": ("Utsiktsplats", 1),
+        "viewpoint": ("Utsiktsplats", 1), "chalet": ("Stuga", 1),
     },
     "leisure": {
         "stadium": ("Arena", 5), "park": ("Park", 3), "nature_reserve": ("Naturreservat", 2),
@@ -47,13 +47,37 @@ POI_CATS = {
     "shop": {"mall": ("Köpcentrum", 4), "department_store": ("Varuhus", 3), "supermarket": ("Matbutik", 1)},
     "healthcare": {"hospital": ("Sjukhus", 5), "clinic": ("Vårdcentral", 2), "centre": ("Vårdcentral", 2)},
     "historic": {"castle": ("Slott", 4), "manor": ("Herrgård", 2), "church": ("Kyrka", 2), "monument": ("Monument", 1)},
+    "natural": {"beach": ("Strand", 2)},
+    "office": {"government": ("Myndighet", 2)},
+    "sport": {"swimming": ("Bad", 2)},
 }
-TAG_ORDER = ["tourism", "leisure", "amenity", "healthcare", "shop", "historic"]
+TAG_ORDER = ["tourism", "leisure", "amenity", "healthcare", "shop", "historic", "natural", "office", "sport"]
 
-# Kommersiella aktörer: sökbara bara när användaren väljer det (web/pois_kommersiella.json).
-# Köpcentrum, varuhus, nöjesparker, arenor m.fl. räknas som självklara besöksmål och ligger kvar i web/pois.json.
-COMMERCIAL = {"Restaurang", "Snabbmat", "Kafé", "Bar", "Pub", "Nattklubb", "Matbutik", "Hotell", "Vandrarhem",
-              "Camping", "Galleri", "Biograf", "Bensinstation", "Bank", "Apotek", "Post", "Tandvård", "Vård"}
+# Grundurval: POI med någon av dessa taggar är sökbara som standard (web/pois.json).
+# Alla andra kategorier ligger i web/pois_tillval.json och söks bara när användaren väljer det.
+BASE_TAGS = {
+    ("amenity", "exhibition_centre"), ("amenity", "hospital"), ("amenity", "library"), ("amenity", "school"),
+    ("amenity", "theatre"), ("amenity", "townhall"), ("amenity", "university"), ("historic", "castle"),
+    ("leisure", "park"), ("leisure", "sports_centre"), ("leisure", "stadium"), ("leisure", "swimming_pool"),
+    ("natural", "beach"), ("office", "government"), ("shop", "mall"), ("sport", "swimming"),
+    ("tourism", "attraction"), ("tourism", "chalet"), ("tourism", "hotel"), ("tourism", "museum"),
+    ("tourism", "theme_park"), ("tourism", "viewpoint"),
+    ("healthcare", "hospital"),  # samma sak som amenity=hospital
+}
+BASE_LABELS = {POI_CATS[k][v][0] for k, v in BASE_TAGS}
+
+
+def pick_cat(get):
+    """Välj kategori för en POI. Grundurvalets taggar går före, sedan högst vikt."""
+    best = None
+    for tag in TAG_ORDER:
+        v = (get(tag) or "").strip()
+        if v in POI_CATS.get(tag, {}):
+            c = POI_CATS[tag][v]
+            key = ((tag, v) in BASE_TAGS, c[1])
+            if best is None or key > best[0]:
+                best = (key, c)
+    return best[1] if best else None
 
 
 def expand_housenumber(n: str) -> list[str]:
@@ -165,13 +189,7 @@ def build_pois(path: Path, grid: Grid, anchors: Grid, kom):
         name = (r.get("name") or "").strip()
         if not name:
             continue
-        cat = None
-        for tag in TAG_ORDER:
-            v = (r.get(tag) or "").strip()
-            if v in POI_CATS.get(tag, {}):
-                cand = POI_CATS[tag][v]
-                if cat is None or cand[1] > cat[1]:
-                    cat = cand
+        cat = pick_cat(r.get)
         if cat is None:
             continue
         raw.append((name, cat[0], cat[1], r["_lat"], r["_lon"], (r.get("addr:city") or "").strip()))

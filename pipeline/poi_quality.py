@@ -17,13 +17,7 @@ county = prep(unary_union([shape(f["geometry"]) for f in kom["features"] if f["p
 FLAGS = ["wikidata", "website", "opening_hours", "check_date", "phone", "brand", "addr:street"]
 
 def cat(t):
-    best = None
-    for tag in B.TAG_ORDER:
-        v = t.get(tag)
-        if v in B.POI_CATS.get(tag, {}):
-            c = B.POI_CATS[tag][v]
-            if best is None or c[1] > best[1]: best = c
-    return best
+    return B.pick_cat(t.get)
 
 class H(osmium.SimpleHandler):
     def __init__(s, w): super().__init__(); s.w = w

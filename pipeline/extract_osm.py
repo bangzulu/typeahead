@@ -21,7 +21,7 @@ BB = (58.6, 16.9, 60.4, 19.8)  # grov box runt länet
 LEIS = {"park", "stadium", "sports_centre", "swimming_pool", "nature_reserve", "ice_rink", "golf_course", "marina"}
 SHOP = {"mall", "supermarket", "department_store"}
 HIST = {"castle", "monument", "church", "manor"}
-POI_COLS = ["name", "amenity", "shop", "tourism", "leisure", "healthcare", "historic", "addr:city"]
+POI_COLS = ["name", "amenity", "shop", "tourism", "leisure", "healthcare", "historic", "natural", "office", "sport", "addr:city"]
 ADR_COLS = ["addr:street", "addr:housenumber", "addr:postcode", "addr:city"]
 
 
@@ -37,7 +37,8 @@ def is_poi(t):
     if "name" not in t:
         return False
     return ("amenity" in t or "tourism" in t or "healthcare" in t or t.get("leisure") in LEIS
-            or t.get("shop") in SHOP or t.get("historic") in HIST)
+            or t.get("shop") in SHOP or t.get("historic") in HIST
+            or t.get("natural") == "beach" or t.get("office") == "government" or t.get("sport") == "swimming")
 
 
 def clean(v):

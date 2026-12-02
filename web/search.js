@@ -5,7 +5,7 @@ const MAX_PREFIX = 25;
 const MODE_BONUS = { metro: 40, train: 40, tram: 20, ferry: 10, bus: 0 };
 const TYPE_RANK = { stop: 0, poi: 1, street: 2, address: 2 };
 const POP_SCALE = { stop: 200, poi: 120, street: 80 };
-const DEFAULT_OPTS = { poiPenalty: 250, addressPenalty: 300, stopsFirst: "clean", types: { stop: true, poi: true, address: true, commercial: false } };
+const DEFAULT_OPTS = { poiPenalty: 250, addressPenalty: 300, stopsFirst: "clean", types: { stop: true, poi: true, address: true, extra: false } };
 const ALNUM = /[\p{L}\p{N}]/u;
 
 function fold(s) {
@@ -117,7 +117,7 @@ class PlaceIndex {
     this.maxLogW = {};
     for (const p of this.places) this.maxLogW[p.type] = Math.max(this.maxLogW[p.type] || 1, Math.log1p(p.rankWeight ?? p.weight));
     this.cache = new Map();
-    this.counts = this.places.reduce((c, p) => { const k = p.commercial ? "commercial" : p.type; c[k] = (c[k] || 0) + 1; return c; }, {});
+    this.counts = this.places.reduce((c, p) => { const k = p.extra ? "extra" : p.type; c[k] = (c[k] || 0) + 1; return c; }, {});
   }
 
   setOpts(o) { this.opts = { ...this.opts, ...o, types: { ...this.opts.types, ...(o.types || {}) } }; }
@@ -214,7 +214,7 @@ class PlaceIndex {
     if (onlyStreets) cands = cands.filter(i => this.places[i].type === "street");
     cands = cands.filter(i => {
       const p = this.places[i];
-      return p.commercial ? o.types.commercial === true : o.types[p.type === "street" ? "address" : p.type] !== false;
+      return p.extra ? o.types.extra === true : o.types[p.type === "street" ? "address" : p.type] !== false;
     });
     if (cands.length > 300 && qtoks.join("").length <= 2)
       cands = cands.sort((a, b) => TYPE_RANK[this.places[a].type] - TYPE_RANK[this.places[b].type] || (this.places[b].rankWeight ?? this.places[b].weight) - (this.places[a].rankWeight ?? this.places[a].weight)).slice(0, 300);
@@ -248,7 +248,7 @@ class PlaceIndex {
 
   toResult(x, extra = {}) {
     const p = x.p;
-    return { id: p.id, type: p.type, commercial: p.commercial || undefined, name: p.name, hint: p.hint || null, kommun: p.kommun || null, cat: p.cat || null, modes: p.modes, sameModes: p.sameModes || [], linkModes: p.linkModes || [], links: p.links || [], rankWeight: p.rankWeight ?? p.weight, lat: p.lat, lon: p.lon,
+    return { id: p.id, type: p.type, extra: p.extra || undefined, name: p.name, hint: p.hint || null, kommun: p.kommun || null, cat: p.cat || null, modes: p.modes, sameModes: p.sameModes || [], linkModes: p.linkModes || [], links: p.links || [], rankWeight: p.rankWeight ?? p.weight, lat: p.lat, lon: p.lon,
       weight: p.weight, score: Math.round(x.score * 10) / 10, highlights: x.hl, matchedAlias: x.alias, aliasHighlights: x.aliasHl || [],
       aliases: p.aliasNames || [], typo: x.typo,
       distanceKm: x.dist, parts: x.parts, ...extra };
@@ -292,7 +292,7 @@ class PlaceIndex {
 // Avkodar de kompakta datafilerna (places.json, pois.json, streets.json) till poster för PlaceIndex.
 const MODE_BITS = [["metro", 1], ["train", 2], ["tram", 4], ["ferry", 8], ["bus", 16], ["other", 32]];
 const bitsToModes = b => MODE_BITS.filter(([, x]) => b & x).map(([m]) => m);
-function decodeData(places, pois = [], streets = [], commercial = []) {
+function decodeData(places, pois = [], streets = [], extra = []) {
   const all = MODE_BITS.map(([m]) => m).filter(m => m !== "other");
   return [
     ...places.map((r, i) => {
@@ -305,7 +305,7 @@ function decodeData(places, pois = [], streets = [], commercial = []) {
       return p;
     }),
     ...pois.map((r, i) => ({ id: "p" + i, type: "poi", name: r[0], cat: r[1], lat: r[2], lon: r[3], hint: r[4] || null, weight: r[5] })),
-    ...commercial.map((r, i) => ({ id: "k" + i, type: "poi", commercial: true, name: r[0], cat: r[1], lat: r[2], lon: r[3], hint: r[4] || null, weight: r[5] })),
+    ...extra.map((r, i) => ({ id: "k" + i, type: "poi", extra: true, name: r[0], cat: r[1], lat: r[2], lon: r[3], hint: r[4] || null, weight: r[5] })),
     ...streets.map((r, i) => ({ id: "a" + i, type: "street", name: r[0], hint: r[1] || null, weight: r[2], lat: r[3], lon: r[4],
       numbers: r[5].map(([n, dl, dn]) => [n, r[3] + dl / 1e5, r[4] + dn / 1e5]) })),
   ];

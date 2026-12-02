@@ -4,7 +4,10 @@ Apotek,Apotek,Stockholm,namnet är bara kategorin,gallrad,,,,2024-07-03,https://
 Apotek,Apotek,Norrtälje,namnet är bara kategorin,gallrad,,,,2026-08-02,https://www.openstreetmap.org/node/14048790677
 Doz Apotek,Apotek,Stockholm,markerad som nedlagd i OSM (livscykeltagg),gallrad,,"Overture: permanent stängd (”DOZ Apotek”, BrightQuery,PinMeTo)",,2026-05-29,https://www.openstreetmap.org/node/1937952144
 Elefantparken,Bad,Stockholm,aldrig redigerad sedan 2017,gallrad,,,,2017-02-14,https://www.openstreetmap.org/way/474579149
+Gärdsnäs strand,Bad,Norrtälje,aldrig redigerad sedan 2013,gallrad,,,,2013-08-24,https://www.openstreetmap.org/node/2429961630
 Plaskdamm,Bad,Stockholm,aldrig redigerad sedan 2014,gallrad,,,,2014-03-23,https://www.openstreetmap.org/way/268497890
+Svedmyrabadet,Bad,Enskede,markerad som nedlagd i OSM (livscykeltagg),gallrad,,,,2026-10-23,https://www.openstreetmap.org/node/1292091525
+Ängeby brygga,Bad,Vallentuna,aldrig redigerad sedan 2012,gallrad,,,närhet: 5 verksamheter inom 30 m ändrade sedan 2023,2012-10-15,https://www.openstreetmap.org/way/185997279
 American Bar,Bar,Stockholm,"snabbrörlig verksamhet, senast ändrad 2019",gallrad,,,,2019-10-14,https://www.openstreetmap.org/node/2134752229
 Den Galne Kocken,Bar,Sundbyberg,"snabbrörlig verksamhet, senast ändrad 2012",gallrad,,,,2012-07-20,https://www.openstreetmap.org/node/661142083
 Mästarvillans bar,Bar,Lidingö,"snabbrörlig verksamhet, senast ändrad 2018",gallrad,,,,2018-09-14,https://www.openstreetmap.org/node/573422336
@@ -19,7 +22,6 @@ Bibliotek,Bibliotek,Norrtälje,namnet är bara kategorin,gallrad,,,,2016-05-29,h
 Bibliotek,Bibliotek,Herräng,namnet är bara kategorin,gallrad,,,,2026-01-25,https://www.openstreetmap.org/way/168929235
 Caravan Club Storsved,Camping,Värmdö,aldrig redigerad sedan 2018,gallrad,,,,2018-07-28,https://www.openstreetmap.org/way/611713165
 Pliggebo,Camping,Ekerö,aldrig redigerad sedan 2017,gallrad,,,närhet: 5 verksamheter inom 30 m ändrade sedan 2023,2017-08-08,https://www.openstreetmap.org/node/5022360722
-Idö,Färjeterminal,Norrtälje,aldrig redigerad sedan 2018,gallrad,,,,2018-07-01,https://www.openstreetmap.org/node/5731964614
 Marholmen,Färjeterminal,Norrtälje,aldrig redigerad sedan 2013,gallrad,,,,2013-07-10,https://www.openstreetmap.org/node/2380214581
 "Stora Timrarön, Västra",Färjeterminal,Österåker,aldrig redigerad sedan 2016,gallrad,,,,2016-08-01,https://www.openstreetmap.org/node/4330714597
 Ivarsudde kollo,Föreningslokal,Vätö,"snabbrörlig verksamhet, senast ändrad 2020",gallrad,,,,2020-08-17,https://www.openstreetmap.org/way/272288421
@@ -255,7 +257,6 @@ Gamla huset butik & café,Kafé,Ekerö,"snabbrörlig verksamhet, senast ändrad 
 Gilles pizza och konditori,Kafé,Järfälla,"snabbrörlig verksamhet, senast ändrad 2016",gallrad,,,närhet: 3 verksamheter inom 30 m ändrade sedan 2023,2016-09-22,https://www.openstreetmap.org/node/501799751
 Green Alley,Kafé,Stockholm,"snabbrörlig verksamhet, senast ändrad 2020",gallrad,,,,2020-02-20,https://www.openstreetmap.org/node/4524685761
 Gärdets kaffebar,Kafé,Stockholm,"snabbrörlig verksamhet, senast ändrad 2012",gallrad,,,,2012-09-21,https://www.openstreetmap.org/node/1102271323
-Görvälns slott,Kafé,Järfälla,"snabbrörlig verksamhet, senast ändrad 2014",gallrad,,,,2014-08-08,https://www.openstreetmap.org/node/1647326220
 Hamnkrogen Stocksund,Kafé,Danderyd,"snabbrörlig verksamhet, senast ändrad 2011",gallrad,,,,2011-02-05,https://www.openstreetmap.org/node/934867991
 Hannas cafe antik,Kafé,Stockholm,"snabbrörlig verksamhet, senast ändrad 2014",gallrad,,,,2014-04-20,https://www.openstreetmap.org/node/2698671565
 Humlans minicafé,Kafé,Stockholm,"snabbrörlig verksamhet, senast ändrad 2013",gallrad,,,,2013-08-31,https://www.openstreetmap.org/node/1211118826
@@ -305,6 +306,7 @@ Fejans Gästhamn,Marina,Norrtälje,aldrig redigerad sedan 2013,gallrad,,,,2013-0
 Gästhamn,Marina,Värmdö,namnet är bara kategorin,gallrad,,,,2026-07-28,https://www.openstreetmap.org/node/863394993
 Gästhamn,Marina,Täby,namnet är bara kategorin,gallrad,,,,2011-06-16,https://www.openstreetmap.org/node/1327385746
 Gästhamn,Marina,Sigtuna,namnet är bara kategorin,gallrad,,,,2024-09-07,https://www.openstreetmap.org/way/1313928662
+Hummelmora,Marina,Österåker,aldrig redigerad sedan 2013,gallrad,,,,2013-09-05,https://www.openstreetmap.org/node/2447150895
 Hölö båtklubb,Marina,Södertälje,aldrig redigerad sedan 2013,gallrad,,,,2013-05-17,https://www.openstreetmap.org/node/2307324731
 Kanholmsfjärdens marina,Marina,Värmdö,aldrig redigerad sedan 2015,gallrad,,,,2015-07-12,https://www.openstreetmap.org/way/360203126
 Kolbotten Båthamn,Marina,Haninge,aldrig redigerad sedan 2010,gallrad,,,,2010-04-07,https://www.openstreetmap.org/node/687656327
@@ -552,6 +554,7 @@ Najadens fitness center,Sporthall,Haninge,aldrig redigerad sedan 2015,gallrad,,,
 Skinnaråsens IP,Sporthall,Sollentuna,aldrig redigerad sedan 2013,gallrad,,,,2013-06-07,https://www.openstreetmap.org/node/2335727398
 Sporthall,Sporthall,Salem,namnet är bara kategorin,gallrad,,,,2010-06-29,https://www.openstreetmap.org/way/65010561
 Vårbyhallen,Sporthall,Huddinge,aldrig redigerad sedan 2009,gallrad,,,,2009-09-16,https://www.openstreetmap.org/node/497455916
+stuguthyrning,Stuga,Järfälla,aldrig redigerad sedan 2016,gallrad,,,,2016-11-17,https://www.openstreetmap.org/node/4506431479
 Carl Magnus Fahlström,Tandvård,Järfälla,verksamhet ej ändrad sedan 2015,gallrad,,,närhet: 3 verksamheter inom 30 m ändrade sedan 2023,2015-06-04,https://www.openstreetmap.org/node/3571814595
 RunbyTandläkarna,Tandvård,Upplands Väsby,verksamhet ej ändrad sedan 2015,gallrad,,,,2015-06-21,https://www.openstreetmap.org/node/3609339181
 Stockholms dental team,Tandvård,Stockholm,verksamhet ej ändrad sedan 2015,gallrad,,,,2015-01-13,https://www.openstreetmap.org/node/1292046056
@@ -567,7 +570,6 @@ Tandläkarna Stora Gungan,Tandvård,Stockholm,verksamhet ej ändrad sedan 2011,g
 Tandvård,Tandvård,Stockholm,namnet är bara kategorin,gallrad,,,,2024-07-04,https://www.openstreetmap.org/node/12032805097
 Zenio Dental,Tandvård,Norrtälje,verksamhet ej ändrad sedan 2016,gallrad,,,närhet: 7 verksamheter inom 30 m ändrade sedan 2023,2016-05-07,https://www.openstreetmap.org/node/4171743179
 Blidö vandrarhem,Vandrarhem,Norrtälje,verksamhet ej ändrad sedan 2009,gallrad,,,,2009-07-21,https://www.openstreetmap.org/node/444856408
-Ljungbergsgården,Vandrarhem,Vaxholm,verksamhet ej ändrad sedan 2009,gallrad,,,,2009-04-28,https://www.openstreetmap.org/node/386484289
 Rydströmsvarv,Vandrarhem,Värmdö,verksamhet ej ändrad sedan 2012,gallrad,,,,2012-06-05,https://www.openstreetmap.org/node/1777045185
 STF Vandrarhem,Vandrarhem,Värmdö,verksamhet ej ändrad sedan 2018,gallrad,,,,2018-07-02,https://www.openstreetmap.org/node/2316029650
 Vandrarhemmet Lotsen,Vandrarhem,Dalarö,verksamhet ej ändrad sedan 2016,gallrad,,,,2016-08-13,https://www.openstreetmap.org/way/224950705
@@ -577,6 +579,7 @@ Kallhälls vårdcentral,Vårdcentral,Järfälla,verksamhet ej ändrad sedan 2014
 Nykvarns Vårdcentral,Vårdcentral,Nykvarn,verksamhet ej ändrad sedan 2014,gallrad,,,,2014-10-06,https://www.openstreetmap.org/node/440625983
 Tveta Hälsocentral,Vårdcentral,Södertälje,verksamhet ej ändrad sedan 2014,gallrad,,,,2014-10-06,https://www.openstreetmap.org/node/1070748359
 Ösmos Vård,Vårdcentral,Nynäshamn,verksamhet ej ändrad sedan 2014,gallrad,,,,2014-10-06,https://www.openstreetmap.org/way/172547434
+Bergsjön badplats,Bad,Vallentuna,aldrig redigerad sedan 2014,räddad,"Overture: ”Bergsjöns badplats” 9 m, open, conf 0.98, PinMeTo, 2026-11-09",,närhet: 3 verksamheter inom 30 m ändrade sedan 2023,2014-04-19,https://www.openstreetmap.org/node/2801697437
 Roslagens Sparbank,Bank,Norrtälje,verksamhet ej ändrad sedan 2014,räddad,"Overture: ”Roslagens Sparbank” 15 m, open, conf 1.0, PinMeTo,meta, 2026-11-09",,,2014-09-20,https://www.openstreetmap.org/node/288822460
 Roslagens Sparbank,Bank,Norrtälje,verksamhet ej ändrad sedan 2018,räddad,"Overture: ”Roslagens Sparbank” 1 m, open, conf 0.98, PinMeTo, 2026-11-09",,,2018-03-22,https://www.openstreetmap.org/node/1331198364
 Sparbanken i Enköping,Bank,Upplands-Bro,verksamhet ej ändrad sedan 2012,räddad,"Overture: ”Sparbanken i Enköping” 21 m, open, conf 1.0, PinMeTo,meta, 2026-11-09",,närhet: 3 verksamheter inom 30 m ändrade sedan 2023,2012-01-03,https://www.openstreetmap.org/node/1571408966
@@ -773,6 +776,7 @@ Din Mat,Matbutik,Haninge,verksamhet ej ändrad sedan 2015,räddad,"Overture: ”
 Matöppet,Matbutik,Södertälje,verksamhet ej ändrad sedan 2017,räddad,"Overture: ”Matöppet Södertälje” 9 m, okänd, conf 0.96, meta, 2026-11-02",,,2017-12-18,https://www.openstreetmap.org/node/2263122456
 Tempo Hallstavik Skäret,Matbutik,Norrtälje,verksamhet ej ändrad sedan 2015,räddad,"berikad i OSM: webbplats, öppettider, telefon | Overture: ”Tempo” 12 m, okänd, conf 1.0, meta, 2026-11-02",,,2015-09-12,https://www.openstreetmap.org/node/3719744550
 Tempo Vätö,Matbutik,Norrtälje,verksamhet ej ändrad sedan 2017,räddad,"Overture: ”Tempo” 7 m, okänd, conf 1.0, meta, 2026-11-02",,,2017-04-14,https://www.openstreetmap.org/node/4793241334
+Trafikverket,Myndighet,Stockholm,aldrig redigerad sedan 2011,räddad,"Overture: ”Trafikverket” 27 m, open, conf 0.99, PinMeTo,meta, 2026-11-09",,,2011-03-17,https://www.openstreetmap.org/node/1205948904
 Backdoor,Nattklubb,Stockholm,"snabbrörlig verksamhet, senast ändrad 2020",räddad,"Overture: ”Club Backdoor” 22 m, open, conf 0.97, BrightQuery,meta, 2026-11-11",,,2020-05-10,https://www.openstreetmap.org/node/6488829904
 Södra Bar,Nattklubb,Stockholm,"snabbrörlig verksamhet, senast ändrad 2009",räddad,"Overture: ”Södra Teatern” 14 m, open, conf 0.99, BrightQuery,meta, 2026-11-11",,närhet: 10 verksamheter inom 30 m ändrade sedan 2023,2009-08-12,https://www.openstreetmap.org/node/462630509
 Björknäs Spel och Service,Post,Nacka,verksamhet ej ändrad sedan 2013,räddad,"Overture: ”Björknäs spel & Service” 9 m, open, conf 0.91, BrightQuery,meta, 2026-11-11",,,2013-12-24,https://www.openstreetmap.org/node/2593118924

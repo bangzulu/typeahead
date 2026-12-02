@@ -287,14 +287,6 @@
 "datasets": "meta",
 "updated": "2026-11-02"
 },
-"Ljungbergsgården|59.36676|18.40621": {
-"name": "Ljungbergsgården Konferens",
-"dist": 9,
-"confidence": 0.5,
-"status": "open",
-"datasets": "BrightQuery",
-"updated": "2026-11-11"
-},
 "Il Conte's bakficka|59.33294|18.08379": {
 "name": "Il Conte",
 "dist": 21,
@@ -1159,6 +1151,14 @@
 "datasets": "BrightQuery",
 "updated": "2026-11-11"
 },
+"Trafikverket|59.23742|18.11129": {
+"name": "Trafikverket",
+"dist": 27,
+"confidence": 0.99,
+"status": "open",
+"datasets": "PinMeTo,meta",
+"updated": "2026-11-09"
+},
 "Stenhamra Hälsocentral|59.33472|17.68029": {
 "name": "Stenhamra Hälsocentral",
 "dist": 25,
@@ -1203,6 +1203,14 @@
 "name": "Il Conte Globen",
 "dist": 4,
 "confidence": 1.0,
+"status": "open",
+"datasets": "BrightQuery,meta",
+"updated": "2026-11-11"
+},
+"Svedmyrabadet|59.27877|18.07068": {
+"name": "Svedmyrabadet",
+"dist": 7,
+"confidence": 0.99,
 "status": "open",
 "datasets": "BrightQuery,meta",
 "updated": "2026-11-11"
@@ -2109,6 +2117,14 @@
 "confidence": 1.0,
 "status": "open",
 "datasets": "Uberall,meta",
+"updated": "2026-11-09"
+},
+"Bergsjön badplats|59.64949|18.2767": {
+"name": "Bergsjöns badplats",
+"dist": 9,
+"confidence": 0.98,
+"status": "open",
+"datasets": "PinMeTo",
 "updated": "2026-11-09"
 },
 "Lilla Wiki Bar & Burger's|59.17196|18.17024": {

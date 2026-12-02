@@ -25,7 +25,7 @@ from textutil import fold, haversine_km  # noqa: E402
 FAST = {"Restaurang", "Snabbmat", "Kafé", "Bar", "Pub", "Nattklubb", "Galleri", "Föreningslokal"}
 MEDIUM = {"Matbutik", "Apotek", "Bank", "Post", "Tandvård", "Vård", "Vårdcentral", "Vandrarhem", "Biograf", "Förskola"}
 STABLE = {"Naturreservat", "Kyrka", "Kyrka/samfund", "Slott", "Herrgård", "Monument", "Park", "Golfbana", "Museum",
-          "Sevärdhet", "Utsiktsplats", "Arena", "Universitet", "Högskola", "Sjukhus", "Djurpark", "Nöjespark"}
+          "Sevärdhet", "Utsiktsplats", "Arena", "Universitet", "Högskola", "Sjukhus", "Djurpark", "Nöjespark", "Strand", "Mässhall"}
 GENERIC = {
     "Restaurang": {"restaurang", "grill", "pizzeria", "pizza", "sushi", "thai", "kebab", "lunchrestaurang"},
     "Snabbmat": {"grill", "kiosk", "gatukok", "pizzeria", "pizza", "sushi", "kebab", "korvkiosk", "snabbmat"},

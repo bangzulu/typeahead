@@ -3,7 +3,7 @@
 Indata:  data/pois_kept.json + data/pois_gallrade.json (från gallra_poi.py), work/poi_quality.tsv,
          data/narhet_by_key.json (steg 1), data/overture_match_all.json (steg 3, valfri),
          data/skolverket_match.json (steg 4, valfri)
-Utdata:  web/pois.json (besöksmål), web/pois_kommersiella.json (restauranger, butiker m.m.),
+Utdata:  web/pois.json (besöksmål), web/pois_tillval.json (övriga kategorier, valbara),
          data/pois_gallrade_kvar.json, data/poi_review.csv
 
 Räddningsregler (inte för "hårda" orsaker: stängd/nedlagd i namnet, livscykeltagg, bara kategorinamn):
@@ -77,10 +77,10 @@ def main():
 
     out = lambda f, rs: open(f, "w", encoding="utf-8").write(
         "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in rs) + "\n]\n")
-    from build_osm import COMMERCIAL
+    from build_osm import BASE_LABELS
     allp = pois + rescued
-    out(W / "pois.json", [p for p in allp if p[1] not in COMMERCIAL])
-    out(W / "pois_kommersiella.json", [p for p in allp if p[1] in COMMERCIAL])
+    out(W / "pois.json", [p for p in allp if p[1] in BASE_LABELS])
+    out(W / "pois_tillval.json", [p for p in allp if p[1] not in BASE_LABELS])
     out(D / "pois_gallrade_kvar.json", kept_gone)
     with open(D / "poi_review.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)

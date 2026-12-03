@@ -254,6 +254,22 @@ class PlaceIndex {
       distanceKm: x.dist, parts: x.parts, ...extra };
   }
 
+  // Husnummer på en vald gata (efter "fyll i gatan"). numPrefix filtrerar, tomt = alla i nummerordning.
+  streetNumbers(streetId, numPrefix = "", limit = 10) {
+    if (!this._byId) this._byId = new Map(this.places.map(p => [p.id, p]));
+    const p = this._byId.get(streetId);
+    if (!p || p.type !== "street") return [];
+    const pre = fold(numPrefix).replace(/ /g, "");
+    const nums = (p.numbers || []).filter(n => n[1].startsWith(pre));   // redan i nummerordning
+    return nums.slice(0, limit).map(([disp, key, nlat, nlon], i) => {
+      const start = p.name.length + 1;
+      return this.toResult({ p, score: 0, parts: {}, hl: [], alias: null, typo: false, dist: null }, {
+        id: `${p.id}:${key}`, type: "address", name: `${p.name} ${disp}`, lat: nlat, lon: nlon, score: 0,
+        highlights: pre ? [[start, start + Math.min(disp.length, pre.length)]] : [], street: p.id, streetName: p.name, numberCount: (p.numbers || []).length,
+      });
+    });
+  }
+
   search(q, limit = 10, lat = null, lon = null) {
     const qtoks = tokensWithPos(fold(q)).map(t => t[0]);
     if (!qtoks.length) return [];
@@ -272,7 +288,7 @@ class PlaceIndex {
         for (const [disp, key, nlat, nlon] of pick) {
           const name = `${p.name} ${disp}`, start = p.name.length + 1;
           results.push(this.toResult(x, {
-            id: `${p.id}:${key}`, type: "address", name, lat: nlat, lon: nlon,
+            id: `${p.id}:${key}`, type: "address", name, lat: nlat, lon: nlon, street: p.id, streetName: p.name, numberCount: nums.length,
             score: Math.round((x.score + (key === hn.num ? 60 : 20)) * 10) / 10, parts: { ...x.parts, num: key === hn.num ? 60 : 20 },
             highlights: [...x.hl, [start, start + Math.min(disp.length, hn.num.length)]],
           }));

@@ -41,3 +41,10 @@ test("tillvalsplatser visas bara när de väljs", () => {
   index.setOpts({ types: { extra: false } });
   assert.ok(hit);
 });
+
+test("husnummer på en ifylld gata", () => {
+  const st = index.search("ältavägen", 8).find(r => r.type === "street");
+  const all = index.streetNumbers(st.id, "", 100), some = index.streetNumbers(st.id, "17", 100);
+  assert.equal(all.length, st.weight);
+  assert.ok(some.length && some.every(r => r.name.startsWith("Ältavägen 17") && r.street === st.id));
+});

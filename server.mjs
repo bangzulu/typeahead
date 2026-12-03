@@ -45,7 +45,9 @@ function places_(url) {
   const debug = url.searchParams.get("debug") === "1";
   const t = performance.now();
   index.setOpts(opts);           // sökningen är synkron, så inställningarna kan inte blandas mellan anrop
-  const res = index.search(q, limit);
+  // street=<id>: husnummer på en vald gata (gränssnittets "fyll i gatan"); q:s sista ord är nummerprefix
+  const street = url.searchParams.get("street");
+  const res = street ? index.streetNumbers(street, (q.match(/(\d+\s*[a-zåäö]?)\s*$/i) || ["", ""])[1], limit) : index.search(q, limit);
   index.setOpts(DEFAULTS);
   const took_ms = Math.round((performance.now() - t) * 100) / 100;
   if (debug) return { query: q, took_ms, results: res };   // samma fält som sökmotorn ger testbänken
@@ -56,7 +58,7 @@ function places_(url) {
       id: r.id, type: r.type === "street" ? "address" : r.type, name: r.name, hint: hintOf(r) || null,
       category: r.cat || undefined, extra: r.extra || undefined, modes: r.type === "stop" ? [...r.modes, ...r.sameModes] : undefined,
       nearbyModes: r.type === "stop" && r.linkModes.length ? r.linkModes : undefined,
-      alias: r.matchedAlias || undefined,
+      alias: r.matchedAlias || undefined, street: r.type === "street" ? r.id : r.street || undefined,
       lat: r.lat, lon: r.lon, score: r.score, typo: r.typo || undefined,
     })),
   };

@@ -89,6 +89,12 @@ table{width:100%;border-collapse:collapse;font-size:var(--fs-small);margin-top:1
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:625;color:var(--mute)}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fill{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;margin:-6px -6px -6px 2px;border-radius:4px;font-size:18px;color:var(--text-muted);cursor:pointer}
+.fill:hover{background:var(--border);color:var(--text)}
+#lb li[aria-selected=true] .fill{color:inherit}
+.help{margin:8px 0 0;font-size:var(--fs-small);color:var(--text-muted)}
+kbd{font:inherit;padding:0 5px;border:1px solid var(--border);border-radius:4px}
+.lockinfo{margin:8px 0 0;font-size:var(--fs-small);color:var(--link)}
 .pass{color:var(--ok);font-weight:625}.fail{color:var(--bad);font-weight:625}.info{color:var(--text)}
 .sum{font-size:18px;font-weight:625;margin:12px 0 0}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:900px}
@@ -114,10 +120,12 @@ code{font-size:.92em}.howto li{margin:4px 0}
     <label class="big" for="q" id="q-label">Sök hållplats, adress eller plats</label>
     <div class="wrap">
       <input id="q" type="text" autocomplete="off" spellcheck="false" disabled
-             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lb"
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lb" aria-describedby="q-help"
              placeholder="t.ex. skärh, kista galleria, storgatan 12">
       <ul id="lb" role="listbox" aria-labelledby="q-label"></ul>
     </div>
+    <p id="lockinfo" class="lockinfo" hidden></p>
+    <p id="q-help" class="help">Tips: markera en adress och tryck högerpil <kbd aria-hidden="true">→</kbd> (eller klicka på pilen <span aria-hidden="true">↖</span>) för att fylla i gatan och välja husnummer.</p>
     <div class="sr" aria-live="polite" id="live"></div>
     <div id="status"></div>
     <div class="ctl">
@@ -204,6 +212,8 @@ let DEFAULT_TESTS = "";
 const $ = id => document.getElementById(id);
 const q = $("q"), lb = $("lb"), status = $("status"), detail = $("detail");
 let API = "", items = [], active = -1, timer = null, open = false, ctrl = null, ready = false;
+let lock = null;   // {id, name, hint, count}: ifylld gata, listan visar dess husnummer
+const canFill = it => it && (it.type === "street" || (it.type === "address" && it.street)) && (it.type === "street" ? it.weight : it.numberCount) > 0;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const typeTag = it => it.type === "poi" ? it.cat : it.type === "address" ? "Adress" : it.type === "street" ? "Gata" : "Hållplats";
@@ -231,8 +241,9 @@ function hlName(name, ranges) {
 }
 
 // Sökningen görs av API:t (server.mjs). Prioriteringsreglagen skickas med som parametrar.
-function apiUrl(query, limit, tuned) {
+function apiUrl(query, limit, tuned, street) {
   const p = new URLSearchParams({ q: query, limit, debug: 1 });
+  if (street) p.set("street", street);
   if (tuned) {
     p.set("types", [["stop", "tStop"], ["poi", "tPoi"], ["address", "tAdr"], ["extra", "tExtra"]].filter(([, id]) => $(id).checked).map(([t]) => t).join(",") || "none");
     p.set("poi_penalty", $("pPoi").value); p.set("address_penalty", $("pAdr").value);
@@ -245,14 +256,21 @@ async function search() {
   if (ctrl) ctrl.abort();
   if (!s.trim() || !ready) { items = []; open = false; render(); status.textContent = ""; return; }
   if (!["tStop", "tPoi", "tAdr", "tExtra"].some(id => $(id).checked)) { items = []; open = true; active = -1; render(); status.textContent = "Ingen typ vald"; return; }
+  // låst till en gata så länge fältet börjar med gatunamnet + mellanslag
+  if (lock && !s.toLowerCase().startsWith(lock.name.toLowerCase() + " ")) setLock(null);
+  const num = lock ? s.slice(lock.name.length).trim() : "";
   ctrl = new AbortController();
   const t = performance.now();
   try {
-    const d = await fetch(apiUrl(s, +$("lim").value, true), { signal: ctrl.signal }).then(r => r.json());
+    const d = await fetch(apiUrl(s, lock ? Math.max(+$("lim").value, 12) : +$("lim").value, true, lock?.id), { signal: ctrl.signal }).then(r => r.json());
     if (s !== q.value) return;
-    items = d.results; open = true; active = items.length ? 0 : -1;
+    items = d.results; open = true; active = items.length && !(lock && !num) ? 0 : -1;
     status.textContent = `${items.length} träffar · API ${d.took_ms} ms · totalt ${Math.round(performance.now() - t)} ms`;
-    $("live").textContent = items.length ? `${items.length} förslag` : "Inga träffar";
+    $("live").textContent = lock
+      ? (lock.justFilled ? `${lock.name}${lock.hint ? ", " + lock.hint : ""} ifylld. ${lock.count} husnummer, skriv numret eller välj med pilarna.`
+         : items.length ? `${items.length} husnummer${num ? " som börjar på " + num : ""}` : `Inget husnummer ${num} på ${lock.name}`)
+      : items.length ? `${items.length} förslag` : "Inga träffar";
+    if (lock) lock.justFilled = false;
     render();
   } catch (e) {
     if (e.name !== "AbortError") status.textContent = "API:t svarar inte: " + e.message;
@@ -266,6 +284,7 @@ function render() {
       <span class="nm">${hlName(it.name, it.highlights)}${placeHint(it) ? ` <span class="hint">(${esc(placeHint(it))})</span>` : ""}${it.matchedAlias ? `<span class="sub">Kallas även ${hlName(it.matchedAlias, it.aliasHighlights || [])}</span>` : ""}
       <span class="sr">, ${it.type === "stop" ? [...it.modes, ...it.sameModes].map(m => LONG[m]).join(", ") + (it.linkModes.length ? ", byte till " + it.linkModes.map(m => LONG[m]).join(", ") : "") : esc(typeTag(it))}</span></span>
       <span class="modes" aria-hidden="true">${it.type === "stop" ? badges(it.modes, it.linkModes, it.links, it.sameModes) : `<span class="tag">${esc(typeTag(it))}</span>`}</span>
+      ${!lock && canFill(it) ? `<span class="fill" aria-hidden="true" data-fill="${i}" title="Fyll i ${esc(it.streetName || it.name)} och välj husnummer">↖</span>` : ""}
       ${dbg ? `<span class="sc">${it.score}${it.typo ? " ~" : ""}${it.distanceKm != null ? `<br>${it.distanceKm.toFixed(1)} km` : ""}</span>` : ""}</li>`).join("")
     : `<li class="none" role="option" aria-disabled="true">Inga träffar</li>`;
   q.setAttribute("aria-expanded", "true");
@@ -277,6 +296,22 @@ function setActive(i) {
   for (const li of lb.children) li.setAttribute("aria-selected", li.dataset.i == i);
   q.setAttribute("aria-activedescendant", "o" + i);
   lb.children[i]?.scrollIntoView({ block: "nearest" });
+}
+
+function setLock(l) {
+  lock = l;
+  const info = $("lockinfo");
+  info.hidden = !l;
+  info.textContent = l ? `Husnummer på ${l.name}${l.hint ? " (" + l.hint + ")" : ""} · ${l.count} st · ändra gatunamnet för att söka fritt` : "";
+}
+
+function fillStreet(it) {
+  const name = it.type === "street" ? it.name : it.streetName;
+  setLock({ id: it.type === "street" ? it.id : it.street, name, hint: it.hint, count: it.type === "street" ? it.weight : it.numberCount, justFilled: true });
+  q.value = name + " ";
+  q.setSelectionRange(q.value.length, q.value.length);
+  q.focus();
+  clearTimeout(timer); search();
 }
 
 function choose(it) {
@@ -292,6 +327,7 @@ function choose(it) {
       <dt>Matchning</dt><dd>${it.matchedAlias ? "via alias ”" + esc(it.matchedAlias) + "”" : "på namnet"}${it.typo ? ", med stavfel" : ""}</dd>
       <dt>Position</dt><dd><a href="https://www.openstreetmap.org/?mlat=${it.lat}&mlon=${it.lon}#map=17/${it.lat}/${it.lon}" target="_blank" rel="noopener">${it.lat.toFixed(5)}, ${it.lon.toFixed(5)}</a></dd>
     </dl>`;
+  setLock(null);
   q.value = it.name; items = []; open = false; status.textContent = ""; render();
 }
 
@@ -300,8 +336,15 @@ q.addEventListener("keydown", e => {
   if (e.key === "ArrowDown" && items.length) { e.preventDefault(); setActive((active + 1) % items.length); }
   else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); setActive((active - 1 + items.length) % items.length); }
   else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(items[active]); }
+  // högerpil fyller i gatan, men bara när ett adressförslag är markerat och markören redan står sist
+  else if (e.key === "ArrowRight" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && !lock && canFill(items[active])
+           && q.selectionStart === q.value.length && q.selectionEnd === q.value.length) { e.preventDefault(); fillStreet(items[active]); }
   else if (e.key === "Escape") { open = false; render(); }
 });
+lb.addEventListener("mousedown", e => {
+  const f = e.target.closest("[data-fill]");
+  if (f) { e.preventDefault(); e.stopImmediatePropagation(); fillStreet(items[+f.dataset.fill]); }
+}, true);
 lb.addEventListener("mousedown", e => { const li = e.target.closest("li[data-i]"); if (li) { e.preventDefault(); choose(items[+li.dataset.i]); } });
 lb.addEventListener("mousemove", e => { const li = e.target.closest("li[data-i]"); if (li && +li.dataset.i !== active) setActive(+li.dataset.i); });
 $("dbg").addEventListener("change", render);

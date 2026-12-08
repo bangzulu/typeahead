@@ -41,7 +41,6 @@ Appen (`app` i `fly.toml`) skapas automatiskt första gången.
 | `types` | `stop,poi,address` | Kommaseparerat: `stop`, `poi` (besöksmål), `address`, `extra` (POI utanför grundurvalet: restauranger, kaféer, butiker, kyrkor, vårdcentraler m.m.) |
 | `poi_penalty`, `address_penalty` | 250, 300 | Typavdrag (för att testa ranking) |
 | `debug` | – | `1` ger alla fält inklusive poängfördelning (`parts`), byten och vikter |
-| `street` | – | Gatans id (fältet `street` i en adressträff). Ger husnumren på just den gatan; ett nummer sist i `q` filtrerar (`q=Ältavägen 17&street=a1307`). Används av "fyll i gatan" |
 
 ```json
 {

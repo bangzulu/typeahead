@@ -204,6 +204,7 @@ let DEFAULT_TESTS = "";
 const $ = id => document.getElementById(id);
 const q = $("q"), lb = $("lb"), status = $("status"), detail = $("detail");
 let API = "", items = [], active = -1, timer = null, open = false, ctrl = null, ready = false;
+let chosenStreet = null;   // vald gata utan husnummer: nästa gång man skriver läggs ett mellanslag till
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const typeTag = it => it.type === "poi" ? it.cat : it.type === "address" ? "Adress" : it.type === "street" ? "Gata" : "Hållplats";
@@ -293,7 +294,23 @@ function choose(it) {
       <dt>Position</dt><dd><a href="https://www.openstreetmap.org/?mlat=${it.lat}&mlon=${it.lon}#map=17/${it.lat}/${it.lon}" target="_blank" rel="noopener">${it.lat.toFixed(5)}, ${it.lon.toFixed(5)}</a></dd>
     </dl>`;
   q.value = it.name; items = []; open = false; status.textContent = ""; render();
+  chosenStreet = it.type === "street" ? it.name : null;
 }
+
+// Efter vald gata: mellanslag före husnumret, så att "Storgatan" + "12" inte blir "Storgatan12".
+function spaceAfterStreet() {
+  if (chosenStreet && q.value === chosenStreet) {
+    q.value += " ";
+    q.setSelectionRange(q.value.length, q.value.length);
+  }
+  chosenStreet = null;
+}
+q.addEventListener("click", spaceAfterStreet);
+q.addEventListener("beforeinput", e => {
+  if (chosenStreet && q.value === chosenStreet && e.inputType === "insertText" && /^\S/.test(e.data || "")
+      && q.selectionStart === q.value.length) spaceAfterStreet();
+  else if (e.inputType !== "insertText" || !chosenStreet) chosenStreet = null;
+});
 
 q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 40); });
 q.addEventListener("keydown", e => {

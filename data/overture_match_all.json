@@ -2319,14 +2319,6 @@
 "datasets": "BrightQuery,meta",
 "updated": "2026-11-11"
 },
-"Ljusterö Post och Café|59.52362|18.60905": {
-"name": "Pizzeria Ljusterö",
-"dist": 28,
-"confidence": 0.92,
-"status": "open",
-"datasets": "BrightQuery,meta",
-"updated": "2026-11-11"
-},
 "Stora Blecktornet|59.30749|18.0851": {
 "name": "Stora Blecktornet Café Och Konferens",
 "dist": 13,

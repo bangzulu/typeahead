@@ -74,14 +74,13 @@ Par av hållplatser som ska räknas som samma station läggs i `pipeline/same_st
 
 `.github/workflows/data.yml` uppdaterar hållplatserna varje natt och allt (SL:s hållplatsregister, OSM, adresser, POI-kontroll) på söndagar,
 kör testsviten och committar bara om datan ändrats. Därefter deployas Fly om.
-Kräver repository secret **`TL`** med en Trafiklab-nyckel för statisk GTFS Regional.
+GTFS hämtas från navets datarelease (`bangzulu/navet`), så ingen Trafiklab-nyckel behövs.
 Kör manuellt under **Actions → Uppdatera data → Run workflow** (kryssa i *full* för allt).
 
 ### Lokalt
 
 ```bash
 make install                      # Python-beroenden (osmium, shapely, rapidfuzz, pyarrow, requests)
-export TRAFIKLAB_KEY=...          # statisk GTFS Regional-nyckel från Trafiklab
 make all                          # ~25 min: kommuner, hållplatser, OSM, POI-kvalitet
 npm test
 ```

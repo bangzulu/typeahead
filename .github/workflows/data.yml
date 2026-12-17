@@ -1,5 +1,5 @@
 # Uppdaterar datan automatiskt och deployar om testbänken och API:t (Fly) om något ändrats.
-#  - Varje natt: hållplatser från SL:s GTFS Regional (kräver secret TL = Trafiklab-nyckel för statisk GTFS Regional)
+#  - Varje natt: hållplatser från SL:s GTFS Regional, hämtad från navets datarelease (ingen egen Trafiklab-nyckel)
 #  - Söndagar (eller manuellt med "full"): även SL:s hållplatsregister (namn, alias), kommungränser,
 #    adresser och POI från OpenStreetMap
 #    samt POI-kontrollen mot Overture Maps och Skolverket (~40 min)
@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: "17 3 * * *"   # varje natt (UTC)
     - cron: "43 2 * * 0"   # söndagar: full uppdatering
+  push:
+    branches: [main]
+    paths: [".github/workflows/data.yml"]
   workflow_dispatch:
     inputs:
       full:
@@ -29,7 +32,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      TRAFIKLAB_KEY: ${{ secrets.TL }}
       FULL: ${{ github.event.schedule == '43 2 * * 0' || inputs.full == true }}
     steps:
       - uses: actions/checkout@v4
@@ -49,8 +51,9 @@ jobs:
 
       - name: Hållplatser (GTFS Regional)
         run: |
-          test -n "$TRAFIKLAB_KEY" || { echo "::error::Secret TL saknas"; exit 1; }
-          python pipeline/build_index.py --download
+          mkdir -p work
+          curl -fsSL --retry 3 -o work/sl.zip https://github.com/bangzulu/navet/releases/latest/download/gtfs.zip
+          python pipeline/build_index.py --gtfs work/sl.zip
           python pipeline/export_web.py
 
       - name: OSM, adresser och POI

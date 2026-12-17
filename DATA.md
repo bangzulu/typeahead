@@ -2,7 +2,7 @@
 
 | Data | Källa | Licens | Används till |
 |---|---|---|---|
-| Hållplatser, trafikslag, avgångar, byten | SL via Trafiklab, GTFS Regional (statisk) | CC0 1.0 (Trafiklabs GTFS-dataset; kontrollera aktuella villkor på trafiklab.se) | `web/places.json` |
+| Hållplatser, trafikslag, avgångar, byten | SL via Trafiklab, GTFS Regional (statisk), hämtad från navets datarelease (bangzulu/navet) | CC0 1.0 (Trafiklabs GTFS-dataset; kontrollera aktuella villkor på trafiklab.se) | `web/places.json` |
 | Hållplatsnamn och synonymer | SL:s hållplatsregister, export av siter och synonymer (`data/sl_register.json`, importeras med `import_sl_register.py`) | SL internt | visningsnamn och alias i `web/places.json` |
 | Stopområden per site, hållplatser utan avgångar | SL:s hållplatsregister, Transport-API `/v1/sites` (öppet, via Trafiklab) | SL:s villkor för öppna data (kontrollera på trafiklab.se) | koppling site–stopområde, kompletterande hållplatser |
 | Adresser och platser (POI) | © OpenStreetMap-bidragsgivare, via Geofabrik | ODbL 1.0 | `web/streets.json`, `web/pois.json` |
@@ -15,7 +15,7 @@
 - `web/streets.json` och `web/pois.json` är härledda databaser från OpenStreetMap och omfattas av **ODbL**:
   ange "© OpenStreetMap-bidragsgivare" (görs i testbänkens sidhuvud) och dela vidare under ODbL om filerna sprids.
 - `data/overture_match_all.json` innehåller namn på matchade Overture-platser. Den behövs bara för att kunna återskapa gallringen.
-- API-nycklar (`TRAFIKLAB_KEY`) ska bara ligga som miljövariabel, aldrig i repot.
+- Repot behöver ingen Trafiklab-nyckel längre: GTFS hämtas från navets datarelease. Nycklar ska aldrig ligga i repot.
 
 ## Kända begränsningar
 

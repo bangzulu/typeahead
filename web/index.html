@@ -35,7 +35,9 @@ a{color:var(--link)}
 .top{background:var(--header);color:var(--text)}
 .top .in{max-width:1200px;margin:0 auto;padding:22px max(5vw,16px) 26px}
 h1{font-weight:625;font-size:clamp(30.26px, calc(26.7px + 0.949vw), 40.94px);line-height:clamp(38px, calc(33px + 1.333vw), 50px);margin:0;text-wrap:balance}   /* heading-l 34→46 × 0,89 */
-.top .meta{color:var(--text);opacity:.92;margin:8px 0 0;font-size:var(--fs-small)}
+.top .meta{color:var(--text);opacity:.92;margin:8px 0 0;font-size:var(--fs-small);max-width:75ch;overflow-wrap:anywhere}
+p{text-wrap:pretty}
+#q::placeholder{color:var(--mute);opacity:1}
 h2{font-weight:625;font-size:clamp(21.36px, calc(20.77px + 0.1582vw), 23.14px);line-height:clamp(28px, calc(27.17px + 0.2222vw), 30px);margin:0 0 8px}   /* heading-s 24→26 × 0,89 */
 .band{padding:clamp(16px,3vw,32px) max(5vw,16px);max-width:1200px;margin:0 auto}
 .card{background:var(--card);border-radius:4px;padding:clamp(16px,2.5vw,32px)}

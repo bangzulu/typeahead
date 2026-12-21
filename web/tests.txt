@@ -11,7 +11,7 @@ sankt erik => Sankt Eriksplan
 kth => Tekniska högskolan
 gullmarsplna => Gullmarsplan
 fridhensplan => Fridhemsplan
-stockholm c => Stockholm City
+stockholm c => Stockholms central
 arlanda => Arlanda central
 kungsträ => Kungsträdgården
 oden => Odenplan
@@ -56,3 +56,11 @@ sk ~> Skanstull
 ga ~> Gamla stan
 ro ~> Ropsten
 sö ~> Södertälje centrum
+
+# platsuppslag, rättade 2026-12
+Arlanda terminal 5 => Sky City
+Arlanda terminal 2 => Arlanda terminal 2 och 3
+Tyresö centrum => Tyresö centrum
+Västertorpsvägen 101 => Västertorpsvägen 101
+Västertorpsvägen 100 => Västertorpsvägen 101
+Karolinska universitetssjukhuset Solna => Karolinska universitetssjukhuset

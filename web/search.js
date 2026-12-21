@@ -2,6 +2,7 @@
 // Index: sorterad array av (nyckel, platsindex) med binärsökning på prefix –
 // klarar ~50 000 platser utan att bygga miljontals prefix-set.
 const MAX_PREFIX = 25;
+const NEAR_NUM = 30; // närmaste husnummer högst så här långt bort
 const MODE_BONUS = { metro: 40, train: 40, tram: 20, ferry: 10, bus: 0 };
 const TYPE_RANK = { stop: 0, poi: 1, street: 2, address: 2 };
 const POP_SCALE = { stop: 200, poi: 120, street: 80 };
@@ -61,9 +62,9 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   const a = Math.sin(dp / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dl / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.sqrt(a));
 }
-function makeVariant(text, isAlias) {
+function makeVariant(text, isAlias, curated = false) {
   const f = fold(text), tokens = tokensWithPos(f);
-  return { text, lowered: lowerKeep(text), tokens, joined: tokens.map(t => t[0]).join(""), isAlias };
+  return { text, lowered: lowerKeep(text), tokens, joined: tokens.map(t => t[0]).join(""), isAlias, curated };
 }
 function autoAliases(name) {
   const out = [];
@@ -90,9 +91,11 @@ class PlaceIndex {
     this.places = records.map(r => {
       const p = { modes: [], weight: 0, ...r, variants: [makeVariant(r.name, false)] };
       p.aliasNames = [...(al[fold(r.name).trim()] || []), ...(r.aliases || [])];
-      if (p.type === "stop")
-        for (const a of [...autoAliases(r.name), ...(al[fold(r.name).trim()] || []), ...(r.aliases || [])])
-          p.variants.push(makeVariant(a, true));
+      if (p.type === "stop") {
+        // egna alias (aliases.json, S:t/Sankt) räknas som namnet vid exakt träff, registrets synonymer gör det inte
+        for (const a of [...autoAliases(r.name), ...(al[fold(r.name).trim()] || [])]) p.variants.push(makeVariant(a, true, true));
+        for (const a of r.aliases || []) p.variants.push(makeVariant(a, true));
+      }
       if (p.numbers) p.numbers = p.numbers.map(([n, lat, lon]) => [n, numKey(n), lat, lon]).sort((a, b) => numVal(a[0]) - numVal(b[0]) || a[1].localeCompare(b[1]));
       return p;
     });
@@ -117,6 +120,9 @@ class PlaceIndex {
     this.maxLogW = {};
     for (const p of this.places) this.maxLogW[p.type] = Math.max(this.maxLogW[p.type] || 1, Math.log1p(p.rankWeight ?? p.weight));
     this.cache = new Map();
+    // orter (ledtråd/kommun) för frågor som "Karolinska universitetssjukhuset Solna"
+    this.orter = new Set();
+    for (const p of this.places) for (const o of [p.hint, p.kommun]) if (o) this.orter.add(fold(o).trim());
     this.counts = this.places.reduce((c, p) => { const k = p.extra ? "extra" : p.type; c[k] = (c[k] || 0) + 1; return c; }, {});
   }
 
@@ -183,7 +189,7 @@ class PlaceIndex {
     const qstr = qtoks.join(" "), nstr = v.tokens.map(t => t[0]).join(" ");
     let s, m = ok ? matches : [];
     if (nstr === qstr || v.joined === qjoined) s = 1000;
-    else if (nstr.startsWith(qstr)) s = 600;
+    else if (nstr.startsWith(qstr)) s = nstr[qstr.length] === " " ? 640 : 600; // helt första ord: Arlanda terminal 4 före Arlandagymnasiet
     else if (v.joined.startsWith(qjoined)) {
       s = 550;
       if (!ok) m = v.tokens.length ? [[0, v.tokens[0][1], qjoined.length, 0]] : [];
@@ -221,10 +227,11 @@ class PlaceIndex {
     const out = [];
     for (const i of cands) {
       const p = this.places[i];
-      let best = null, nameHl = [];
+      let best = null, nameHl = [], exact = false;
       for (const v of p.variants) {
         const r = this.scoreVariant(v, qtoks, qlow);
         if (r && !v.isAlias) nameHl = r.hl;
+        if (r && (!v.isAlias || v.curated) && r.parts.match === 1000 && !r.edits) exact = true;
         if (r && (!best || r.s > best.r.s)) best = { r, v };
       }
       if (!best) continue;
@@ -241,7 +248,7 @@ class PlaceIndex {
       if (lat != null && lon != null) { dist = haversineKm(lat, lon, p.lat, p.lon); parts.near = 150 * Math.exp(-dist / 2); }
       const score = Object.values(parts).reduce((a, b) => a + b, 0);
       out.push({ p, score, parts, hl: nameHl, alias: best.v.isAlias ? best.v.text : null, aliasHl: best.v.isAlias ? best.r.hl : [],
-        typo: best.r.edits > 0, dist });
+        typo: best.r.edits > 0, exact, dist });
     }
     return out;
   }
@@ -249,7 +256,7 @@ class PlaceIndex {
   toResult(x, extra = {}) {
     const p = x.p;
     return { id: p.id, type: p.type, extra: p.extra || undefined, name: p.name, hint: p.hint || null, kommun: p.kommun || null, cat: p.cat || null, modes: p.modes, sameModes: p.sameModes || [], linkModes: p.linkModes || [], links: p.links || [], rankWeight: p.rankWeight ?? p.weight, lat: p.lat, lon: p.lon,
-      weight: p.weight, score: Math.round(x.score * 10) / 10, highlights: x.hl, matchedAlias: x.alias, aliasHighlights: x.aliasHl || [],
+      weight: p.weight, exact: x.exact || undefined, score: Math.round(x.score * 10) / 10, highlights: x.hl, matchedAlias: x.alias, aliasHighlights: x.aliasHl || [],
       aliases: p.aliasNames || [], typo: x.typo,
       distanceKm: x.dist, parts: x.parts, ...extra };
   }
@@ -260,6 +267,17 @@ class PlaceIndex {
     const qlow = tokensWithPos(lowerKeep(q)).map(t => t[0]);
     const results = this.rank(qtoks, qlow, lat, lon, false).map(x => this.toResult(x));
 
+    // sista ordet/orden är en ort: matcha resten mot namnet bland platser med den ledtråden eller kommunen
+    for (let k = 1; k <= 2 && k < qtoks.length; k++) {
+      const ort = qtoks.slice(-k).join(" ");
+      if (!this.orter.has(ort)) continue;
+      for (const x of this.rank(qtoks.slice(0, -k), qlow.slice(0, -k), lat, lon, false)) {
+        const p = x.p;
+        if (![p.hint, p.kommun].some(o => o && fold(o).trim() === ort)) continue;
+        results.push(this.toResult(x, { score: Math.round((x.score - 20) * 10) / 10, parts: { ...x.parts, ort: -20 } }));
+      }
+    }
+
     // gata + husnummer -> adressträffar
     const hn = splitHouseNumber(qtoks);
     if (hn && this.opts.types.address !== false) {
@@ -268,24 +286,34 @@ class PlaceIndex {
         const exact = nums.filter(n => n[1] === hn.num);
         // som Ruter/Entur: bara exakt husnummer, inga förslag på andra nummer som börjar likadant.
         // Finns bara bokstavsnummer (171A, 171B) visas de när man skrivit 171.
-        const pick = exact.length ? exact.slice(0, 1) : nums.filter(n => /^\d+[a-zåäö]$/.test(n[1]) && n[1].slice(0, -1) === hn.num).slice(0, 3);
+        let pick = exact.length ? exact.slice(0, 1) : nums.filter(n => /^\d+[a-zåäö]$/.test(n[1]) && n[1].slice(0, -1) === hn.num).slice(0, 3);
+        // numret saknas i OSM: närmaste nummer på gatan, helst på samma sida (samma paritet)
+        let near = false;
+        if (!pick.length && !x.typo && /^\d+$/.test(hn.num)) {
+          const want = numVal(hn.num), d = n => Math.abs(numVal(n[0]) - want) * 2 + (numVal(n[0]) % 2 !== want % 2 ? 1 : 0);
+          const best = nums.filter(n => numVal(n[0]) && Math.abs(numVal(n[0]) - want) <= NEAR_NUM).sort((a, b) => d(a) - d(b))[0];
+          if (best) { pick = [best]; near = true; }
+        }
         // gatan finns men inte numret i OSM: visa gatan hellre än en felstavad gata med numret
         if (!pick.length && !x.typo) { results.push(this.toResult(x, { score: Math.round((x.score - 40) * 10) / 10, parts: { ...x.parts, num: -40 } })); continue; }
         for (const [disp, key, nlat, nlon] of pick) {
-          const name = `${p.name} ${disp}`, start = p.name.length + 1;
+          const name = `${p.name} ${disp}`, start = p.name.length + 1, bonus = key === hn.num ? 60 : near ? 0 : 20;
           results.push(this.toResult(x, {
-            id: `${p.id}:${key}`, type: "address", name, lat: nlat, lon: nlon,
-            score: Math.round((x.score + (key === hn.num ? 60 : 20)) * 10) / 10, parts: { ...x.parts, num: key === hn.num ? 60 : 20 },
-            highlights: [...x.hl, [start, start + Math.min(disp.length, hn.num.length)]],
+            id: `${p.id}:${key}`, type: "address", name, lat: nlat, lon: nlon, nearestNumber: near || undefined, exact: (!near && x.exact) || undefined,
+            score: Math.round((x.score + bonus) * 10) / 10, parts: { ...x.parts, num: bonus },
+            highlights: near ? x.hl : [...x.hl, [start, start + Math.min(disp.length, hn.num.length)]],
           }));
         }
       }
     }
-    const seen = new Set();
-    const uniq = results.filter(r => !seen.has(r.id) && seen.add(r.id));
+    // samma plats från flera vägar (hela frågan, utan ort): behåll bästa poängen
+    const byId = new Map();
+    for (const r of results) { const o = byId.get(r.id); if (!o || r.score > o.score) byId.set(r.id, r); }
+    const uniq = [...byId.values()];
     // Hållplatsföreträde: hållplatser som matchar utan stavfel sorteras före POI och adresser;
     // felstavade hållplatser konkurrerar på poäng med allt annat.
-    const tier = r => r.type !== "stop" ? 1 : this.opts.stopsFirst === "all" || (this.opts.stopsFirst === "clean" && !r.typo) ? 0 : 1;
+    // Exakt namnträff på hållplats (namnet eller eget alias, inga stavfel) går före andra hållplatser.
+    const tier = r => r.type !== "stop" ? 1 : r.exact ? -1 : this.opts.stopsFirst === "all" || (this.opts.stopsFirst === "clean" && !r.typo) ? 0 : 1;
     uniq.sort(this.opts.stopsFirst === "none" ? (a, b) => b.score - a.score : (a, b) => tier(a) - tier(b) || b.score - a.score);
     return uniq.slice(0, limit);
   }

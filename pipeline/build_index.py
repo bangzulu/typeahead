@@ -115,7 +115,13 @@ def build(gtfs_path: Path) -> list[dict]:
     for sid, r in stops.items():
         # stopområden utan avgångar i datasetet (evenemang, säsong, ersättningstrafik) tas med
         # om de finns i SL:s hållplatsregister – annars är de troligen inaktuella
-        if weight[sid] == 0 and not (sl and area_num(sid) in sl):
+        lat_, lon_ = float(r[sh["stop_lat"]]), float(r[sh["stop_lon"]])
+        s_ = sl.get(area_num(sid)) if sl else None
+        # numret ska peka på en site i närheten, eller så ska en site med samma namn ligga nära (Arenastaden,
+        # Riddarholmen: numren pekar på andra siter, men siter med samma namn ligger intill)
+        if weight[sid] == 0 and not (s_ and (site_near(s_, lat_, lon_) or any(
+                haversine_km(lat_, lon_, x["lat"], x["lon"]) <= SITE_NAME_KM
+                for x in by_site_name.get(fold(r[sh["stop_name"]]).strip(), []) if x.get("lat") is not None))):
             continue
         areas.append({
             "id": sid,
@@ -165,6 +171,10 @@ def build(gtfs_path: Path) -> list[dict]:
                 clusters.append({**a, "ids": [a["id"]] + a.get("extra_ids", [])})
         merged += clusters
 
+    reg_by_first = defaultdict(list)
+    for s_ in reg:
+        if s_["lat"] is not None:
+            reg_by_first[first(s_["name"])].append(s_)
     order = ["metro", "train", "tram", "ferry", "bus", "other"]
     for m in merged:
         m["type"] = "stop"
@@ -184,8 +194,14 @@ def build(gtfs_path: Path) -> list[dict]:
             m["site"] = site["number"]
         for gid in m["ids"] if sl else []:
             s_ = sl.get(area_num(gid))
-            if s_ and s_["name"]:
+            if s_ and s_["name"] and site_near(s_, m["lat"], m["lon"]):
                 names += [s_["name"]] + s_["aliases"]
+        # siten på samma plats med samma första ord, när numren inte stämmer (Sky City = Sky City/Terminal 4 och 5)
+        own = fold(m["name"]).strip()
+        same = [s_ for s_ in reg_by_first.get(first(m["name"]), [])
+                if fold(s_["name"]).strip().startswith(own + " ") and haversine_km(m["lat"], m["lon"], s_["lat"], s_["lon"]) <= SITE_SAME_KM]
+        for s_ in same:
+            names += [s_["name"]] + s_["synonyms"]
         own, al = fold(m["name"]).strip(), []
         for a in names:
             if fold(a).strip() != own and fold(a).strip() not in {fold(x).strip() for x in al}:
@@ -289,12 +305,21 @@ def load_sl_sites():
         ns = nums(site["number"])
         target = ns[0] if len(ns) == 1 else (site["number"] if site["number"] in ns else None)
         if target is not None:
-            out[target] = {"name": site["name"], "aliases": site["synonyms"]}
+            out[target] = {"name": site["name"], "aliases": site["synonyms"], "lat": site.get("lat"), "lon": site.get("lon")}
     print(f"SL-register: {len(reg)} siter, {len(out)} stopområden")
     return out, reg
 
 
 SITE_NAME_KM = 0.5
+# GTFS-stopområdets nummer är oftast SL-sitens nummer, men inte alltid: område 5006 är Knivsta medan site 5006
+# är Sky City/Terminal 4 och 5, område 8000 är Nybroplan medan site 8000 är Tyresö centrum. Sitens namn och
+# synonymer tas därför bara om siten ligger nära stopområdet.
+SITE_AREA_KM = 1.0
+SITE_SAME_KM = 0.1
+
+
+def site_near(site, lat, lon):
+    return site.get("lat") is None or haversine_km(lat, lon, site["lat"], site["lon"]) <= SITE_AREA_KM
 
 
 def site_names(reg):

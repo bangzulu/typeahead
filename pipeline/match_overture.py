@@ -1,6 +1,6 @@
 """Steg 3: matcha POI mot Overture Maps (work/overture_sthlm.tsv från overture_fetch.py).
 Skriver data/overture_match.json för gallrade och data/overture_closed.json för kvarvarande POI som Overture säger är stängda."""
-import csv, json, sys, re
+import csv, json, sys
 from collections import defaultdict
 from rapidfuzz import fuzz
 from pathlib import Path

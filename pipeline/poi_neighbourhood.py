@@ -5,7 +5,6 @@ För varje gallrad plats: hur många andra taggade OSM-objekt inom 30 m har änd
 """
 import json
 import math
-import sys
 from collections import defaultdict
 
 import osmium

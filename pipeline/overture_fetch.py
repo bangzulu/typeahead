@@ -5,8 +5,8 @@ Kräver nätverksåtkomst till overturemaps-us-west-2.s3.us-west-2.amazonaws.com
   pip install pyarrow requests
   python overture_fetch.py [release]      # t.ex. 2026-11-18.0, annars senaste
 """
-import csv, io, re, sys, time
-import pyarrow as pa, pyarrow.compute as pc, pyarrow.parquet as pq, requests
+import csv, io, re, sys
+import pyarrow.compute as pc, pyarrow.parquet as pq, requests
 from paths import WORK
 
 BASE = "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/"

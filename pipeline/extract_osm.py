@@ -7,7 +7,6 @@ Länsgränsen tas från relationen med ISO3166-2=SE-AB i samma fil.
 """
 import sys
 import time
-from array import array  # noqa: F401
 
 import osmium
 from shapely.geometry import LineString, Point

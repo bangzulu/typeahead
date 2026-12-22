@@ -6,7 +6,7 @@ name: Fly
 on:
   push:
     branches: [main]
-    paths: [vidarekoppling.mjs, Dockerfile, fly.toml, .github/workflows/fly.yml]
+    paths: [vidarekoppling.mjs, Dockerfile, .dockerignore, fly.toml, .github/workflows/fly.yml]
   workflow_dispatch:
 
 concurrency:

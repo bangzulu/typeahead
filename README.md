@@ -1,9 +1,10 @@
 # Platsuppslag – testbänk och typeahead-API
 
-**Testbänk:** https://platsuppslag.fly.dev/ · **API:** https://platsuppslag.fly.dev/api/places?q=skärh
+**Testbänk:** https://navet-api.fly.dev/platsuppslag/ · **API:** https://navet-api.fly.dev/api/places?q=skärh
+(gamla adressen platsuppslag.fly.dev skickas vidare dit, se `vidarekoppling.mjs`)
 
 Prototyp för platsuppslag (typeahead) som på sl.se: hållplatser, adresser och platser (POI) i Stockholms län.
-Sökmotorn (`web/search.js`) körs i ett litet Node-API på Fly, som också serverar testbänken.
+Sökmotorn (`web/search.js`) och datan i `web/` läses av navet-api, som kör API:t och serverar testbänken. Lokalt: `npm start` (server.mjs).
 
 - **Testbänk** (`web/`): sökfält, poängfördelning per träff, testsvit och beskrivning av rankningen. API-adressen står i `web/config.json`
   (lokalt på `localhost` används samma server).
@@ -21,14 +22,15 @@ npm test           # testsviten i web/tests.txt mot sökmotorn
 
 ## Publicera
 
-### Fly.io (testbänk + API)
+### Fly.io (vidarekoppling)
 
-Deployas automatiskt av `.github/workflows/fly.yml` vid varje push till `main`. Kräver repository secret **`FLY`**
+`platsuppslag.fly.dev` skickar bara vidare till navet-api (`vidarekoppling.mjs`): `/api/…` till samma sökväg där,
+allt annat till testbänken. Deployas av `.github/workflows/fly.yml` när vidarekopplingen ändras. Kräver repository secret **`FLY`**
 (Settings → Secrets and variables → Actions) med en Fly-organisationsnyckel (`fly tokens create org`).
 Appen (`app` i `fly.toml`) skapas automatiskt första gången.
 
 `fly.toml` kör i Stockholm (`arn`), stänger av maskinen när den inte används och startar den vid nästa anrop
-(första anropet efter vila tar några sekunder). Indexet använder ~220 MB, så maskinen har 512 MB.
+(första anropet efter vila tar några sekunder). Vidarekopplingen behöver bara 256 MB.
 
 ## API
 
@@ -73,7 +75,7 @@ Par av hållplatser som ska räknas som samma station läggs i `pipeline/same_st
 ### Automatiskt (GitHub Actions)
 
 `.github/workflows/data.yml` uppdaterar hållplatserna varje natt och allt (SL:s hållplatsregister, OSM, adresser, POI-kontroll) på söndagar,
-kör testsviten och committar bara om datan ändrats. Därefter deployas Fly om.
+kör testsviten och committar bara om datan ändrats. navet-api läser den nya datan härifrån.
 GTFS hämtas från navets datarelease (`bangzulu/navet`), så ingen Trafiklab-nyckel behövs.
 Kör manuellt under **Actions → Uppdatera data → Run workflow** (kryssa i *full* för allt).
 

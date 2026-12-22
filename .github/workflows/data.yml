@@ -1,4 +1,4 @@
-# Uppdaterar datan automatiskt och deployar om testbänken och API:t (Fly) om något ändrats.
+# Uppdaterar datan automatiskt. navet-api läser den härifrån varje natt (platsuppslaget och testbänken finns i navet).
 #  - Varje natt: hållplatser från SL:s GTFS Regional, hämtad från navets datarelease (ingen egen Trafiklab-nyckel)
 #  - Söndagar (eller manuellt med "full"): även SL:s hållplatsregister (namn, alias), kommungränser,
 #    adresser och POI från OpenStreetMap
@@ -87,5 +87,4 @@ jobs:
           if git diff --cached --quiet; then echo "Ingen ändring i datan"; exit 0; fi
           git commit -m "Data uppdaterad $(date -u +%Y-%m-%d)"
           git push
-          # push med GITHUB_TOKEN startar inte andra workflows, så Fly-deployen startas uttryckligen
-          gh workflow run fly.yml --ref "${GITHUB_REF_NAME}"
+          # navet-api läser den nya datan härifrån (packages/places), så ingen egen deploy behövs
